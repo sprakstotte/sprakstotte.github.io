@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setningsstartere</title>
+<meta name="description" content="Hva skal du gjøre? Velg beskrive, forklare, sammenligne, drøfte og mer, og få setningsstartere med oversettelse til morsmålet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Lyst fjordtema som Ordbro. Layout: én kolonne med fargekodede valg; detaljvisning med liste over startere. */
+  --bg:#EEF5F3; --surface:#FFFFFF; --ink:#13222E; --muted:#56697A; --line:#D5E2E1; --accent:#0E7C6B; --soft:#E3EFEC;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0D171D;--surface:#15232B;--ink:#E6EFF0;--muted:#97AAB3;--line:#24363F;--accent:#3BC7AE;--soft:#1A2C34;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0D171D;--surface:#15232B;--ink:#E6EFF0;--muted:#97AAB3;--line:#24363F;--accent:#3BC7AE;--soft:#1A2C34;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--accent);display:grid;place-items:center;flex:none}
+.brand h1{font-size:24px;font-weight:800}
+.brand small{display:block;color:var(--muted);font-size:13px}
+.langpick{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--muted)}
+.langpick select{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:15px;max-width:230px}
+main{padding:20px 0 40px}
+.view{display:none;flex-direction:column;gap:16px}
+.view.on{display:flex}
+
+/* Start */
+.intro h2{font-size:30px;font-weight:800;letter-spacing:-.01em}
+.intro p{color:var(--muted);margin-top:6px}
+.choices{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){.choices{grid-template-columns:1fr 1fr}}
+.choice{display:flex;align-items:center;gap:14px;text-align:left;background:var(--surface);border:1px solid var(--line);border-left:10px solid var(--c);border-radius:16px;padding:14px 16px;min-height:78px;transition:transform .1s}
+.choice:hover{border-color:var(--c)}
+.choice:active{transform:scale(.98)}
+.choice .ico{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--c) 16%,var(--surface));color:var(--c);display:grid;place-items:center;flex:none}
+.choice .ico svg{width:24px;height:24px}
+.choice .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.choice b{font-size:19px;line-height:1.25}
+.choice .sub{font-size:14px;color:var(--muted)}
+.choice .tr{font-size:15px;color:var(--ink);opacity:.8}
+.sep{grid-column:1/-1;margin:10px 0 0;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.choice .arrow{color:var(--muted);font-size:22px;flex:none}
+
+/* Detalj */
+.back{align-self:flex-start;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px}
+.head{background:var(--c);color:#fff;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden}
+.head.dk{color:#1E1A00}
+.head::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.13)}
+.head h2{font-size:28px;font-weight:800}
+.head p{font-size:17px;max-width:60ch}
+.head .tr{opacity:.92;font-size:16px}
+.status{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:18px;display:flex;align-items:center;gap:8px}
+.card h3::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--c)}
+.list{display:flex;flex-direction:column;gap:8px}
+.st{display:flex;gap:10px;align-items:flex-start;border:1px solid color-mix(in srgb,var(--c) 30%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--surface));border-radius:12px;padding:10px 12px}
+.st .t{flex:1;min-width:0}
+.st .no{font-size:18px;font-weight:700;line-height:1.35}
+.st .tr{font-size:16px;color:var(--muted);margin-top:3px}
+.st .tr:empty{display:none}
+.st .acts{display:flex;gap:4px;flex:none}
+.ib{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);text-decoration:none}
+.ib svg{width:19px;height:19px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:15px}
+.btn{border:none;border-radius:12px;padding:10px 14px;font-weight:700;background:var(--accent);color:#fff;display:inline-flex;gap:8px;align-items:center;text-decoration:none}
+.trbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.trbar .small{font-size:14px;color:var(--muted)}
+.trbtn svg{width:18px;height:18px}
+.btn{white-space:nowrap}.btn svg{width:18px;height:18px;flex:none}
+.recrow{display:flex;gap:12px;align-items:center}
+.btn.live{background:#D9483B}
+.rectime{font-variant-numeric:tabular-nums;color:#D9483B;font-weight:700}
+.recmsg{font-size:14px;color:var(--muted)}.recmsg:empty{display:none}
+.takes{display:flex;flex-direction:column;gap:8px}
+.take{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:8px 10px}
+.take .tn{font-weight:700;font-size:14px;min-width:110px}
+.take audio{flex:1;min-width:180px;height:38px}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:p 1s infinite alternate}
+@keyframes p{from{opacity:.3}to{opacity:1}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+footer{color:var(--muted);font-size:13px;padding:8px 0 28px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand">
+    <div class="logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h7"/><path d="m16 15 2 2 4-4"/></svg></div>
+    <div><h1>Setningsstartere</h1><small>for yrkesfag</small></div>
+  </div>
+  <label class="langpick" for="lang">Mitt språk<select id="lang"></select></label>
+</div></header>
+
+<main class="wrap">
+  <section class="view on" id="v-start">
+    <div class="intro">
+      <h2>Hva skal du gjøre i oppgaven?</h2>
+      <p>Velg en boks, så får du setningsstartere som hjelper deg å skrive og snakke.</p>
+      <p id="introTr" dir="auto"></p>
+      <div id="startTr"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+  </section>
+  <section class="view" id="v-fn"></section>
+</main>
+<div class="wrap"><footer>Trykk på høyttaleren for å høre setningen på norsk. Trykk på kopier for å lime den inn i teksten din.</footer></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const LANGS=[["","Ingen oversettelse",""],["ar","العربية (arabisk)","Arabic"],["so","Soomaali (somali)","Somali"],["ti","ትግርኛ (tigrinja)","Tigrinya"],["uk","Українська (ukrainsk)","Ukrainian"],["fa-AF","دری (dari)","Dari"],["fa","فارسی (persisk)","Persian"],["ps","پښتو (pashto)","Pashto"],["ku","Kurmancî (kurdisk)","Kurdish (Kurmanji)"],["ckb","سۆرانی (sorani)","Kurdish (Sorani)"],["ru","Русский (russisk)","Russian"],["pl","Polski (polsk)","Polish"],["lt","Lietuvių (litauisk)","Lithuanian"],["tr","Türkçe (tyrkisk)","Turkish"],["ur","اردو (urdu)","Urdu"],["am","አማርኛ (amharisk)","Amharic"],["om","Afaan Oromoo (oromo)","Oromo"],["sw","Kiswahili (swahili)","Swahili"],["my","မြန်မာ (burmesisk)","Burmese"],["vi","Tiếng Việt (vietnamesisk)","Vietnamese"],["th","ไทย (thai)","Thai"],["tl","Tagalog","Tagalog"],["sq","Shqip (albansk)","Albanian"],["bs","Bosanski (bosnisk)","Bosnian"],["ro","Română (rumensk)","Romanian"],["es","Español (spansk)","Spanish"],["fr","Français (fransk)","French"],["en","English (engelsk)","English"]];
+const GT={"fa-AF":"fa","ckb":"ckb"};
+const IC={
+ eye:'<circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',
+ book:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H20v16H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M8 7h8M8 11h5"/>',
+ why:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/>',
+ scale:'<path d="M12 3v18M5 21h14M5 7h14"/><path d="m5 7-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+ star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+ bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+ talk:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8 12h8M8 9h5"/>',
+ split:'<path d="M12 3v6M12 9l-6 6M12 9l6 6"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>'
+};
+const F=[
+ {id:"beskrive",c:"#2F6FED",ic:"eye",t:"Jeg skal beskrive noe",sub:"beskriv, presenter, fortell om",
+  def:"Du forteller hvordan noe ser ut, hva det består av eller hva som skjer.",
+  g:[["Start",["Dette er …","… brukes til å …","Jeg skal beskrive …"]],["Detaljer",["… består av …","… er delt inn i …","Den/det har …","Kjennetegn ved … er …","… ser ut som …","Øverst / nederst / til venstre er det …"]]],
+  bo:["og","også","i tillegg","for eksempel","blant annet"]},
+ {id:"dokumentere",c:"#1E93B0",ic:"list",t:"Jeg skal fortelle hvordan jeg gjorde en jobb",sub:"dokumenter, arbeidslogg, arbeidsprosess",
+  def:"Du skriver ned hva du gjorde, steg for steg: plan, utstyr, sikkerhet og resultat.",
+  g:[["Plan",["Oppdraget var å …","Jeg trengte dette utstyret: …","For å jobbe trygt måtte jeg …"]],["Steg for steg",["Først … . Så … . Til slutt … .","Det oppstod et problem da …","Jeg løste problemet ved å …"]],["Resultat",["Resultatet ble …","Arbeidet tok … timer."]],["Hva lærte jeg?",["Jeg har lært at …","Neste gang vil jeg …"]]],
+  bo:["først","så","etterpå","til slutt","før","etter at","mens"]},
+ {id:"ord",c:"#0F9D74",ic:"book",t:"Jeg skal forklare et ord",sub:"hva betyr …, forklar begrepet",
+  def:"Du forteller hva et ord eller et fagbegrep betyr, gjerne med et eksempel.",
+  g:[["Hva betyr det?",["… betyr …","… er et ord for …","Med … mener vi …","… er en type …"]],["Gjør det tydelig",["Et eksempel på … er …","Det vil si at …","Med andre ord …","… brukes når …"]]],
+  bo:["det vil si","med andre ord","for eksempel","altså"]},
+ {id:"forklare",c:"#0B8A5A",ic:"why",t:"Jeg skal forklare hvorfor eller hvordan",sub:"forklar, gjør rede for, hvorfor",
+  def:"Du viser årsak og følge, eller hvordan noe virker.",
+  g:[["Hvorfor?",["… gjør at …","Det er viktig å … fordi …","Grunnen til at … er at …","Dette fører til at …","Hvis vi ikke …, kan …","Vi …, slik at …"]],["Hvordan?",["Når …, skjer det at …","… fungerer slik: …","… sørger for at …"]]],
+  bo:["fordi","derfor","slik at","på grunn av","hvis","når"]},
+ {id:"sammenligne",c:"#7A4FE0",ic:"scale",t:"Jeg skal sammenligne",sub:"sammenlign, likheter og forskjeller",
+  def:"Du finner det som er likt og det som er ulikt.",
+  g:[["Likt",["Både … og …","En likhet er at …","… er like … som …","På samme måte som …, …"]],["Ulikt",["En forskjell er at …","Mens …, …","… er større / sterkere / billigere enn …","I motsetning til …, …"]],["Avslutning",["Den største forskjellen er …"]]],
+  bo:["både … og","men","mens","derimot","enn"]},
+ {id:"vurdere",c:"#E04638",ic:"star",t:"Jeg skal vurdere",sub:"vurder, evaluer, hva gikk bra",
+  def:"Du sier hvor godt noe er: hva som er bra, hva som kan bli bedre og hva du konkluderer med.",
+  g:[["Bra",["Det som fungerte bra, var …","Jeg er fornøyd med … fordi …","En styrke ved … er …"]],["Kan bli bedre",["Det som kunne vært bedre, var …","En svakhet ved … er …"]],["Konklusjon",["Ut fra kriteriene …","Samlet sett vurderer jeg … som …","Neste gang bør jeg …"]]],
+  bo:["fordi","men","likevel","til tross for","samlet sett"]},
+ {id:"reflektere",c:"#DD4479",ic:"bulb",t:"Jeg skal reflektere",sub:"reflekter over, hva har du lært",
+  def:"Du tenker over egne erfaringer og hva du har lært.",
+  g:[["Erfaring",["Jeg har lært at …","Det som overrasket meg, var …","Det var vanskelig å … fordi …"]],["Tanker",["Jeg tenker at …","Jeg lurer på …","Før trodde jeg at …, men nå forstår jeg at …"]],["Framover",["Hvis jeg skulle gjort det på nytt, ville jeg …","Neste gang vil jeg …"]]],
+  bo:["fordi","da","når","etter hvert","egentlig"]},
+ {id:"begrunne",c:"#E8B100",dk:true,ic:"talk",t:"Jeg skal begrunne eller si min mening",sub:"begrunn, argumenter, ta stilling",
+  def:"Du sier hva du mener eller hva du valgte, og viser hvorfor.",
+  g:[["Mening",["Jeg mener at …","Jeg er enig / uenig i at … fordi …"]],["Faglig valg",["Jeg valgte … fordi …","Dette er nødvendig for å …","Ifølge reglene må man …"]],["Grunner",["For det første …","For det andre …","Et godt eksempel er …","Derfor mener jeg at …"]]],
+  bo:["fordi","for å","i tillegg","dessuten","derfor","altså"]},
+ {id:"drofte",c:"#EE7417",ic:"split",t:"Jeg skal drøfte",sub:"drøft, diskuter, for og imot",
+  def:"Du ser på en sak fra flere sider før du konkluderer.",
+  g:[["Innledning",["Spørsmålet er om …"]],["For",["På den ene siden …","Et argument for … er at …"]],["Imot",["På den andre siden …","Et motargument er at …","Samtidig må man huske at …"]],["Konklusjon",["Selv om …, mener jeg at …","Alt i alt mener jeg at …"]]],
+  bo:["på den ene siden","på den andre siden","likevel","selv om","alt i alt"]}
+];
+const ORDER=["beskrive","ord","forklare","sammenligne","vurdere","reflektere","begrunne","drofte","dokumentere"];F.sort((x,y)=>ORDER.indexOf(x.id)-ORDER.indexOf(y.id));
+const FMAP={};F.forEach(f=>FMAP[f.id]=f);
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("ss."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ss."+k,JSON.stringify(v))}catch(e){}}};
+let lang=store.get("lang",""), sample=null, tts=null, cur=null, busy=false;
+const cache=store.get("tr",{}); // cache[lang][norsk]=oversettelse
+const L=()=>LANGS.find(l=>l[0]===lang)||LANGS[0];
+const trRaw=s=>(cache[lang]||{})[s]||"";
+let showTr={};const vid=()=>cur||"start";
+const tr=s=>showTr[vid()]?trRaw(s):"";
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),1600)}
+if(window.claude&&window.claude.use){
+  window.claude.use("sample").then(s=>{sample=s;rerender()}).catch(()=>{});
+  window.claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+}
+const INTRO="Hva skal du gjøre i oppgaven? Velg en boks, så får du setningsstartere som hjelper deg å skrive og snakke.";
+
+/* ---------- oversettelse ---------- */
+async function translate(list){
+  if(!lang||!sample)return false;
+  const need=[...new Set(list)].filter(s=>!trRaw(s));
+  if(!need.length)return true;
+  if(busy)return false;busy=true;setStatus(true);
+  try{
+    const prompt=`Translate each Norwegian sentence starter or phrase into ${L()[2]}. These are sentence starters for vocational students learning Norwegian. Keep every "…" placeholder exactly where it belongs in the translation. Use natural, simple language. Return ONLY a JSON array of strings, the same length and order as the input.\nInput:\n${JSON.stringify(need)}`;
+    const r=await sample(prompt,{modelTier:"quick"});
+    let arr;try{arr=JSON.parse(r.text.slice(r.text.indexOf("["),r.text.lastIndexOf("]")+1))}catch(e){arr=null}
+    if(Array.isArray(arr)&&arr.length===need.length){cache[lang]=cache[lang]||{};need.forEach((s,i)=>cache[lang][s]=String(arr[i]));store.set("tr",cache);return true}
+    toast("Oversettelsen feilet. Prøv igjen.");return false;
+  }catch(e){toast(e&&e.code==="rate_limited"?"Vent litt og prøv igjen.":e&&e.code==="not_granted"?"KI-oversettelse er slått av.":"Oversettelsen feilet.");return false}
+  finally{busy=false;setStatus(false)}
+}
+function setStatus(on){document.querySelectorAll(".trbtn").forEach(b=>{b.disabled=on;if(on)b.innerHTML='<span class="dot"></span> Oversetter …'})}
+function langShort(){return L()[1].replace(/\s*\(.*\)/,"")}
+function trBar(list){
+  const on=showTr[vid()];
+  if(!sample){return `<div class="trbar"><a class="btn ghost trbtn" href="${lang?gurl(list.join("\n")):"#"}" ${lang?'target="_blank" rel="noopener"':'data-needlang'}>${svg(IC.globe)} Oversett${lang?" til "+esc(langShort()):""}</a>${lang?'<span class="small">Åpner Google Oversetter</span>':""}</div>`}
+  return `<div class="trbar"><button class="btn ${on?"ghost":""} trbtn" type="button" data-tr>${svg(IC.globe)} ${on?"Skjul oversettelse":"Oversett"+(lang?" til "+esc(langShort()):"")}</button>${on?'<span class="small">Oversatt med KI. Kan ha feil.</span>':""}</div>`;
+}
+function gurl(t){return`https://translate.google.com/?sl=no&tl=${GT[lang]||lang}&text=${encodeURIComponent(t.replace(/…/g,"..."))}&op=translate`}
+
+/* ---------- visninger ---------- */
+const svg=(p,w)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+function renderStart(){
+  $("#introTr").textContent=tr(INTRO);
+  $("#startTr").innerHTML=trBar([INTRO,...F.map(f=>f.t)]);
+  $("#choices").innerHTML=F.map(f=>`${f.id==="dokumentere"?`<p class="sep">Fra praktisk arbeid i faget</p>`:""}<button class="choice" style="--c:${f.c}" data-go="${f.id}">
+    <span class="ico">${svg(IC[f.ic])}</span>
+    <span class="txt"><b>${esc(f.t)}</b>${lang&&tr(f.t)?`<span class="tr" dir="auto">${esc(tr(f.t))}</span>`:""}<span class="sub">${esc(f.sub)}</span></span>
+    <span class="arrow" aria-hidden="true">›</span></button>`).join("");
+}
+function renderFn(f){
+  const v=$("#v-fn");v.style.setProperty("--c",f.c);
+  const all=f.g.flatMap(x=>x[1]);
+  v.innerHTML=`<button class="back" data-go="start">‹ Tilbake</button>
+  <div class="head${f.dk?" dk":""}"><h2>${esc(f.t)}</h2><p>${esc(f.def)}</p>${lang&&tr(f.def)?`<p class="tr" dir="auto">${esc(tr(f.def))}</p>`:""}</div>
+  ${trBar(all)}
+  ${f.g.map(([h,items])=>`<div class="card"><h3>${esc(h)}${lang&&tr(h)?` <span class="muted" style="font-weight:400;font-size:15px;color:var(--muted)" dir="auto">· ${esc(tr(h))}</span>`:""}</h3><div class="list">${items.map(s=>`<div class="st">
+     <div class="t"><p class="no">${esc(s)}</p><p class="tr" dir="auto">${lang?esc(tr(s)):""}</p></div>
+     <div class="acts">
+       <button class="ib" data-say="${esc(s)}" aria-label="Lytt">${svg('<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>')}</button>
+       <button class="ib" data-copy="${esc(s)}" aria-label="Kopier">${svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>')}</button>
+     </div></div>`).join("")}</div></div>`).join("")}
+  ${f.id==="dokumentere"?recCard():""}
+  <div class="card"><h3>Nyttige bindeord</h3><div class="chips">${f.bo.map(b=>`<button class="chip" data-say="${esc(b)}">${esc(b)}${lang&&tr(b)?` <span style="color:var(--muted)" dir="auto">· ${esc(tr(b))}</span>`:""}</button>`).join("")}</div></div>
+`;
+}
+function rerender(){renderStart();if(cur)renderFn(FMAP[cur])}
+function pageList(){return cur?[FMAP[cur].def,...FMAP[cur].g.map(x=>x[0]),...FMAP[cur].g.flatMap(x=>x[1]),...FMAP[cur].bo]:[INTRO,...F.map(f=>f.t)]}
+async function toggleTr(){
+  if(!lang){toast("Velg språket ditt øverst først");$("#lang").focus();return}
+  if(showTr[vid()]){showTr[vid()]=false;rerender();return}
+  if(await translate(pageList())){showTr[vid()]=true}
+  rerender();
+}
+function go(id){
+  cur=FMAP[id]?id:null;
+  $("#v-start").classList.toggle("on",!cur);$("#v-fn").classList.toggle("on",!!cur);
+  if(cur)renderFn(FMAP[cur]);else renderStart();
+  try{history.replaceState(null,"",cur?"#"+cur:location.pathname)}catch(e){}
+  window.scrollTo({top:0});
+}
+
+
+/* ---------- lydopptak (arbeidslogg) ---------- */
+let mr=null,chunks=[],takes=[],recT0=0,recTimer=null,recStream=null;
+function recCard(){return `<div class="card" id="rec"><h3>Lydopptak: Fortell hvordan du gjorde jobben</h3>
+  <p style="color:var(--muted);font-size:15px">Trykk på «Ta opp» og fortell med egne ord. Bruk setningsstarterne over. Hør på opptaket etterpå.</p>
+  <div class="row recrow"><button class="btn" type="button" id="recbtn" data-rec>${svg('<circle cx="12" cy="12" r="6" fill="currentColor"/>')} Ta opp</button><span id="rectime" class="rectime"></span></div>
+  <p id="recmsg" class="recmsg"></p>
+  <div id="takes" class="takes">${takesHTML()}</div></div>`}
+function takesHTML(){return takes.map((t,i)=>`<div class="take"><span class="tn">Opptak ${i+1} · ${t.len}</span><audio controls src="${t.url}"></audio><a class="ib" href="${t.url}" download="arbeidslogg-opptak-${i+1}.${t.ext}" aria-label="Last ned opptak ${i+1}">${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')}</a><button class="ib" data-del="${i}" aria-label="Slett opptak ${i+1}">${svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>')}</button></div>`).join("")}
+const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+async function toggleRec(){
+  const btn=$("#recbtn"),msg=$("#recmsg");
+  if(mr&&mr.state==="recording"){mr.stop();return}
+  if(!navigator.mediaDevices||!window.MediaRecorder){msg.textContent="Lydopptak virker ikke i denne nettleseren.";return}
+  try{recStream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  catch(e){msg.innerHTML=e&&e.name==="NotAllowedError"&&!/claude\.ai|claudeusercontent/.test(location.host)?"Du må gi appen lov til å bruke mikrofonen. Sjekk innstillingene i nettleseren.":"Mikrofonen er ikke tilgjengelig her. Lydopptak virker når appen åpnes fra skolens nettside (GitHub) i en vanlig nettleser.";return}
+  const type=["audio/webm","audio/mp4","audio/ogg"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
+  mr=new MediaRecorder(recStream,type?{mimeType:type}:undefined);chunks=[];
+  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{clearInterval(recTimer);recStream.getTracks().forEach(t=>t.stop());
+    const blob=new Blob(chunks,{type:mr.mimeType||type||"audio/webm"});
+    const ext=/mp4/.test(blob.type)?"m4a":/ogg/.test(blob.type)?"ogg":"webm";
+    takes.push({url:URL.createObjectURL(blob),len:fmt(Date.now()-recT0),ext});
+    const b=$("#recbtn");if(b){b.classList.remove("live");b.innerHTML=svg('<circle cx="12" cy="12" r="6" fill="currentColor"/>')+" Ta opp igjen"}
+    const tm=$("#rectime");if(tm)tm.textContent="";const tk=$("#takes");if(tk)tk.innerHTML=takesHTML();
+    msg.textContent="Opptakene forsvinner når du lukker siden. Last ned de du vil ta vare på.";};
+  mr.start();recT0=Date.now();msg.textContent="";
+  btn.classList.add("live");btn.innerHTML=svg('<rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/>')+" Stopp";
+  recTimer=setInterval(()=>{const tm=$("#rectime");if(tm)tm.textContent="● "+fmt(Date.now()-recT0)},250);
+}
+/* ---------- lyd og kopi ---------- */
+async function say(t){t=t.replace(/…/g," ").replace(/\s+/g," ").trim();
+  if(tts){try{await tts.speak(t,{language:"nb"});return}catch(e){}}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="nb-NO";u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^(nb|no|nn)/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast("Opplesning virker ikke her")}}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("Kopiert")}catch(e){toast("Kunne ikke kopiere")}}
+
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
+  if(e.target.closest("[data-rec]")){toggleRec();return}
+  const dl=e.target.closest("[data-del]");if(dl){const i=+dl.dataset.del;URL.revokeObjectURL(takes[i].url);takes.splice(i,1);$("#takes").innerHTML=takesHTML();return}
+  if(e.target.closest("[data-tr]")){toggleTr();return}
+  const nl=e.target.closest("[data-needlang]");if(nl){e.preventDefault();toast("Velg språket ditt øverst først");$("#lang").focus();return}
+  const s=e.target.closest("[data-say]");if(s){say(s.dataset.say);return}
+  const c=e.target.closest("[data-copy]");if(c){copy(c.dataset.copy);return}
+});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
+$("#lang").innerHTML=LANGS.map(l=>`<option value="${l[0]}">${esc(l[1])}</option>`).join("");
+$("#lang").value=lang;
+$("#lang").onchange=e=>{lang=e.target.value;store.set("lang",lang);showTr={};rerender()};
+go(location.hash.slice(1));
+</script>
+</body>
+</html>

@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ordbro – språkfunksjoner</title>
+<meta name="description" content="Øv på setningsstartere og bindeord for å beskrive, dokumentere, forklare, sammenligne, vurdere, reflektere, begrunne og drøfte i yrkesfag. Modelltekster på A2 og B1 for alle utdanningsprogram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Lyst, friskt «fjord»-tema. Layout: sticky fanerad øverst, én kolonne med kort, bunnark for hjelp. */
+  --bg:#EEF5F3; --surface:#FFFFFF; --ink:#13222E; --muted:#56697A; --line:#D5E2E1; --accent:#0E7C6B; --accent-ink:#FFFFFF;
+  --soft:#E3EFEC;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --r:16px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D171D; --surface:#15232B; --ink:#E6EFF0; --muted:#97AAB3; --line:#24363F; --accent:#3BC7AE; --accent-ink:#06231E; --soft:#1A2C34;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D171D; --surface:#15232B; --ink:#E6EFF0; --muted:#97AAB3; --line:#24363F; --accent:#3BC7AE; --accent-ink:#06231E; --soft:#1A2C34;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;padding-bottom:96px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+h1{font-size:30px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px;font-weight:800;letter-spacing:-.01em}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:8px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+
+/* Header */
+header.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.toprow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px 10px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:12px;background:var(--accent);display:grid;place-items:center}
+.logo svg{width:24px;height:24px}
+.brand small{display:block;color:var(--muted);font-size:13px;line-height:1.2}
+.settings{display:flex;gap:8px;flex-wrap:wrap}
+.settings label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:2px}
+.settings select{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:15px;max-width:200px}
+
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabrow{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;max-width:860px;margin:0 auto;scrollbar-width:none}
+.tabrow::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:7px;white-space:nowrap}
+.tab .dot{width:10px;height:10px;border-radius:50%;background:var(--c,var(--accent))}
+.tab[aria-selected="true"]{background:var(--c,var(--accent));border-color:var(--c,var(--accent));color:#fff}
+.tab[aria-selected="true"] .dot{background:#fff}
+
+main{padding-top:18px}
+section.view{display:none;flex-direction:column;gap:16px}
+section.view.on{display:flex}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.eyebrow{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+
+/* Function hero */
+.hero{border:none;color:#fff;background:var(--c);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero .eyebrow{color:rgba(255,255,255,.85)}
+.hero h2{font-size:32px}
+.hero .def{font-size:18px;max-width:60ch}
+.hero .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.hero .fact{background:rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;font-size:15px}
+.hero .fact b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.9}
+.hero.dark-text{color:#1E1A00}
+.hero.dark-text .eyebrow{color:rgba(30,26,0,.75)}
+.hero.dark-text .fact{background:rgba(255,255,255,.35)}
+.btn{border:none;border-radius:12px;padding:10px 14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.white{background:#fff;color:#13222E}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.recipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;counter-reset:s}
+.recipe span{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;font-size:15px;counter-increment:s}
+.recipe span::before{content:counter(s) " ";color:var(--c);font-family:var(--display)}
+.recipe i{color:var(--muted);font-style:normal}
+
+.aim{border-left:4px solid var(--c,var(--accent));padding:6px 0 6px 12px;font-size:15px}
+.aim q{font-style:italic}
+
+/* Chips */
+.group h3{margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.group h3::before{content:"";width:6px;height:18px;border-radius:3px;background:var(--c,var(--accent))}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 13px;font-size:16px;text-align:left;line-height:1.3;transition:transform .1s}
+.chip:hover{border-color:var(--c,var(--accent))}
+.chip:active{transform:scale(.97)}
+.chip.ss{background:color-mix(in srgb,var(--c) 9%,var(--surface));border-color:color-mix(in srgb,var(--c) 30%,var(--line))}
+.chip .tag{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;background:var(--soft);color:var(--muted)}
+.chip.saved{box-shadow:inset 0 0 0 2px var(--c,var(--accent))}
+
+/* Model text */
+.model{font-size:18px;line-height:1.7;max-width:65ch}
+.model .ss{font-weight:700}
+.model mark.bo{background:none;color:inherit}
+.model.hl .ss{background:color-mix(in srgb,var(--c) 18%,transparent);border-radius:4px;padding:0 3px}
+.model.hl mark.bo{background:#FFE066;color:#13222E;border-radius:4px;padding:0 3px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+
+/* Writing */
+textarea{width:100%;min-height:150px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:17px;line-height:1.5;resize:vertical}
+.tasks{display:flex;flex-direction:column;gap:6px}
+.task{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;text-align:left}
+.task[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));font-weight:700}
+.insert{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.insert .chip{flex:none;font-size:14px;padding:6px 10px}
+.result{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;font-size:16px}
+.result:empty{display:none}
+.ok{color:#0E7C4B}.warn{color:#B4540A}
+:root[data-theme="dark"] .ok{color:#5BD69A} :root[data-theme="dark"] .warn{color:#F2A35E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ok{color:#5BD69A}:root:not([data-theme="light"]) .warn{color:#F2A35E}}
+
+/* Start */
+.verbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.verb{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:2px;border-left:6px solid var(--c)}
+.verb b{font-size:17px}
+.verb span{font-size:13px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.fcard{border:none;border-radius:14px;padding:14px;text-align:left;color:#fff;background:var(--c);display:flex;flex-direction:column;gap:4px;min-height:96px}
+.fcard b{font-family:var(--display);font-size:20px}
+.fcard.dark-text{color:#1E1A00}
+
+/* Bindeord */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rule{background:var(--soft);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.rule .ex{font-size:16px}
+.rule .bad{text-decoration:line-through;color:var(--muted)}
+.v{font-weight:700;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.typekey{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.typekey span{background:var(--soft);border-radius:6px;padding:2px 8px}
+
+/* Quiz */
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;flex-wrap:wrap}
+.seg button{flex:1;border:none;background:none;border-radius:9px;padding:8px 10px;font-weight:700;font-size:15px;min-width:120px}
+.seg button[aria-pressed="true"]{background:var(--surface);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.q{font-size:20px;font-weight:700;line-height:1.4}
+.q .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--accent)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 14px;text-align:left;font-size:17px}
+.opt.right{border-color:#1A9E60;background:color-mix(in srgb,#1A9E60 14%,var(--surface))}
+.opt.wrong{border-color:#D9483B;background:color-mix(in srgb,#D9483B 12%,var(--surface))}
+.score{font-variant-numeric:tabular-nums;font-weight:700}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+
+/* Ordbank */
+.bank{display:flex;flex-direction:column;gap:8px}
+.bitem{display:flex;gap:10px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 12px;border-left:6px solid var(--c,var(--accent))}
+.bitem button{border:none;background:none;color:var(--muted);font-size:14px;text-decoration:underline}
+
+/* Sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:none}
+.sheet.on{display:block}
+.sheet .back{position:absolute;inset:0;background:rgba(5,15,20,.45)}
+.sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:18px 18px 28px;display:flex;flex-direction:column;gap:12px;max-width:720px;margin:0 auto;box-shadow:0 -10px 30px rgba(0,0,0,.2)}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);align-self:center}
+.big{font-family:var(--display);font-size:26px;font-weight:800;line-height:1.2}
+.ai{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:17px}
+.ai:empty{display:none}
+.ai p{margin:0}
+.close{position:absolute;right:14px;top:12px;border:none;background:var(--soft);border-radius:50%;width:36px;height:36px;font-size:20px;line-height:1}
+.panel{position:relative}
+
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;border:none;border-radius:999px;background:var(--ink);color:var(--bg);padding:12px 18px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:8px;align-items:center}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:15px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+a{color:var(--accent)}
+.lp{border-top:1px solid var(--line);padding:10px 2px 0;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+.lp summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--muted)}
+.lp .aim{font-size:14px}
+footer{color:var(--muted);font-size:13px;padding:24px 0}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media (max-width:420px){h1{font-size:26px}.hero h2{font-size:28px}.settings select{max-width:150px}}
+
+/* Stor skjerm (PC): bruk bredden */
+@media (min-width:1100px){
+  .wrap,.tabrow{max-width:1320px}
+  section.fnv.on{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+  .fnv>:nth-child(1){grid-column:1/-1}
+  .fnv>:nth-child(2){grid-column:1;grid-row:2/span 2}
+  .fnv>:nth-child(3){grid-column:2;grid-row:2}
+  .fnv>:nth-child(4){grid-column:2;grid-row:3/span 2}
+  .fnv>:nth-child(5){grid-column:1;grid-row:4}
+  .fnv>:nth-child(n+6){grid-column:1/-1}
+  .fnv .model{max-width:none}
+  #v-bindeord.on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  #v-bindeord>:nth-child(-n+2),#v-bindeord>:last-child{grid-column:1/-1}
+  #v-start.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+  #v-start>:nth-child(1){grid-column:1/-1}
+  #v-start>:last-child{grid-column:1/-1}
+  #v-ov,#v-ordbank{max-width:860px;margin:0 auto;width:100%}
+  .rules{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap toprow">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M2 17c4-7 16-7 20 0"/><path d="M6 13v5M12 11v7M18 13v5"/></svg></div>
+      <div><h1>Ordbro</h1><small>Verktøykassa for å skrive og snakke om faget ditt</small></div>
+    </div>
+    <div class="settings">
+      <label for="lang">Mitt språk<select id="lang"></select></label>
+      <label for="prog">Programmet mitt<select id="prog"></select></label>
+    </div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Faner"><div class="tabrow" id="tabrow" role="tablist"></div></nav>
+<main class="wrap" id="main"></main>
+<div class="wrap"><footer>Bygget på læreplanen i norsk (NOR01-08), kompetansemål etter Vg2 yrkesfaglige utdanningsprogram, Utdanningsdirektoratet. Gjelder fra 1. august 2026.</footer></div>
+
+<button class="fab" id="fab" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>Hjelp på mitt språk</button>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="back" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="grab"></div>
+    <button class="close" type="button" data-close aria-label="Lukk">×</button>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------------- DATA ---------------- */
+const LANGS=[
+ ["nb-enkel","Enkel norsk","Simple Norwegian",null],
+ ["ar","العربية (arabisk)","Arabic","ar"],
+ ["so","Soomaali (somali)","Somali","so"],
+ ["ti","ትግርኛ (tigrinja)","Tigrinya","ti"],
+ ["uk","Українська (ukrainsk)","Ukrainian","uk"],
+ ["prs","دری (dari)","Dari","fa"],
+ ["fa","فارسی (persisk)","Persian","fa"],
+ ["ps","پښتو (pashto)","Pashto","ps"],
+ ["ku","Kurmancî (kurdisk)","Kurdish (Kurmanji)","ku"],
+ ["ckb","سۆرانی (sorani)","Kurdish (Sorani)","ckb"],
+ ["ru","Русский (russisk)","Russian","ru"],
+ ["pl","Polski (polsk)","Polish","pl"],
+ ["lt","Lietuvių (litauisk)","Lithuanian","lt"],
+ ["tr","Türkçe (tyrkisk)","Turkish","tr"],
+ ["ur","اردو (urdu)","Urdu","ur"],
+ ["am","አማርኛ (amharisk)","Amharic","am"],
+ ["om","Afaan Oromoo (oromo)","Oromo","om"],
+ ["sw","Kiswahili (swahili)","Swahili","sw"],
+ ["my","မြန်မာ (burmesisk)","Burmese","my"],
+ ["vi","Tiếng Việt (vietnamesisk)","Vietnamese","vi"],
+ ["th","ไทย (thai)","Thai","th"],
+ ["tl","Tagalog","Tagalog (Filipino)","tl"],
+ ["sq","Shqip (albansk)","Albanian","sq"],
+ ["bs","Bosanski (bosnisk)","Bosnian","bs"],
+ ["ro","Română (rumensk)","Romanian","ro"],
+ ["es","Español (spansk)","Spanish","es"],
+ ["fr","Français (fransk)","French","fr"],
+ ["en","English (engelsk)","English","en"]
+];
+const PROGS=["Bygg- og anleggsteknikk","Elektro og datateknologi","Helse- og oppvekstfag","Frisør, blomster, interiør og eksponeringsdesign","Håndverk, design og produktutvikling","Informasjonsteknologi og medieproduksjon","Naturbruk","Restaurant- og matfag","Salg, service og reiseliv","Teknologi- og industrifag"];
+
+const TYPES={
+ K:{n:"Konjunksjon",s:"vanlig rekkefølge",r:"Binder sammen to helsetninger. Etter ordet kommer vanlig rekkefølge: subjekt + verb.",ex:"Jobben var hard, men <u>jeg</u> <span class='v'>lærte</span> mye."},
+ S:{n:"Subjunksjon",s:"leddsetning",r:"Starter en leddsetning. I leddsetningen står «ikke» før verbet. Står leddsetningen først, kommer verbet rett etter kommaet.",ex:"Hvis det regner, <span class='v'>jobber</span> vi inne."},
+ A:{n:"Adverb",s:"verb på plass 2",r:"Står ordet først i setningen, kommer verbet på plass 2 – før subjektet (inversjon).",ex:"Derfor <span class='v'>er</span> det viktig å bruke hjelm."},
+ P:{n:"Preposisjon",s:"+ substantiv",r:"Etter ordet kommer et substantiv (eller «å» + verb) – ikke en hel setning.",ex:"Vi stoppet på grunn av <u>regnet</u>."},
+ C:{n:"Sammenligning",s:"etter adjektiv",r:"Brukes etter adjektiv i komparativ: større, lettere, bedre … enn.",ex:"Tre er lettere enn betong."},
+ U:{n:"Uttrykk",s:"fast uttrykk",r:"Et fast uttrykk som starter eller binder en setning. Etter «at» kommer vanlig rekkefølge.",ex:"Det fører til at maskinen <span class='v'>stopper</span>."}
+};
+
+/* [visning, type, eksempel, nøkkel?] */
+const BO=[
+ {cat:"Legge til",d:"Når du vil si mer om det samme.",w:[
+  ["og","K","Jeg målte planken og kuttet den."],
+  ["både … og","K","Både elektrikere og rørleggere jobber på byggeplassen."],
+  ["også","A","Vi må også rydde verkstedet."],
+  ["i tillegg","A","I tillegg må du bruke vernebriller."],
+  ["dessuten","A","Dessuten er tre et fornybart materiale."],
+  ["for det første","A","For det første er hjelm påbudt på de fleste byggeplasser."],
+  ["for det andre","A","For det andre beskytter den mot fallende gjenstander."],
+  ["blant annet","A","Vi lærte blant annet å bruke momentnøkkel."]]},
+ {cat:"Motsetning",d:"Når noe er annerledes eller overraskende.",w:[
+  ["men","K","Jobben var hard, men jeg lærte mye."],
+  ["likevel","A","Det regnet. Likevel jobbet vi ute."],
+  ["derimot","A","Tre er lett. Betong er derimot tungt."],
+  ["selv om","S","Selv om jobben var hard, likte jeg den."],
+  ["til tross for","P","Til tross for regnet jobbet vi ute."],
+  ["på den ene siden","A","På den ene siden er mobilen et nyttig verktøy."],
+  ["på den andre siden","A","På den andre siden kan den forstyrre arbeidet."]]},
+ {cat:"Årsak",d:"Svarer på «hvorfor?».",w:[
+  ["fordi","S","Jeg bruker hjelm fordi jeg vil beskytte hodet."],
+  ["siden","S","Siden det var glatt, brukte vi brodder."],
+  ["ettersom","S","Ettersom kunden hadde dårlig tid, jobbet vi raskt."],
+  ["for","K","Vi tok en pause, for vi var slitne."],
+  ["på grunn av","P","Vi stoppet arbeidet på grunn av regnet."]]},
+ {cat:"Følge",d:"Hva skjer som et resultat?",w:[
+  ["derfor","A","Derfor er det viktig å bruke hjelm."],
+  ["dermed","A","Dermed ble jobben ferdig i tide."],
+  ["så","K","Det var kaldt, så vi tok på oss jakker."],
+  ["slik at","S","Vi satte opp skilt, slik at alle kunne se faren."],
+  ["fører til at","U","Feil bruk fører til at maskinen blir ødelagt."]]},
+ {cat:"Tid og rekkefølge",d:"Når skjer det? I hvilken rekkefølge?",w:[
+  ["først","A","Først vasker jeg hendene."],
+  ["så","A","Så tar jeg på hansker.","så-tid"],
+  ["etterpå","A","Etterpå rydder vi verkstedet."],
+  ["til slutt","A","Til slutt kontrollerer jeg arbeidet."],
+  ["før","S","Før jeg begynner, tar jeg på verneutstyr."],
+  ["etter at","S","Etter at jeg hadde spist, gikk jeg tilbake til jobben."],
+  ["når","S","Når jeg kommer på jobb, skifter jeg til arbeidsklær."],
+  ["da","S","Da jeg var i praksis, lærte jeg mye."],
+  ["mens","S","Jeg sager mens du måler."],
+  ["underveis","A","Underveis kontrollerte jeg målene."],
+  ["samtidig","A","Samtidig må vi passe på sikkerheten."],
+  ["etter hvert","A","Etter hvert ble jeg tryggere på jobben."],
+  ["neste gang","A","Neste gang skal jeg planlegge bedre."]]},
+ {cat:"Eksempel og forklaring",d:"Når du vil vise eller forklare tydeligere.",w:[
+  ["for eksempel","A","For eksempel må vi bruke hjelm og vernesko."],
+  ["det vil si","U","Anlegget er spenningsløst, det vil si at det ikke er strøm i det."],
+  ["med andre ord","A","Med andre ord må vi alltid måle først."],
+  ["altså","A","Det er altså viktig å følge reglene."],
+  ["nemlig","A","Vi mangler én ting, nemlig tid."]]},
+ {cat:"Sammenligning",d:"Likheter og forskjeller.",w:[
+  ["enn","C","Tre er lettere enn betong."],
+  ["like … som","C","Den nye maskinen er like rask som den gamle."],
+  ["akkurat som","P","Stål må beskyttes mot fukt, akkurat som tre."],
+  ["på samme måte","A","På samme måte må stål beskyttes mot fukt."],
+  ["i motsetning til","P","I motsetning til tre råtner ikke betong."],
+  ["sammenlignet med","P","Sammenlignet med betong er tre lett."]]},
+ {cat:"Betingelse",d:"Hva må til? «Hvis det skjer, så …»",w:[
+  ["hvis","S","Hvis strømmen ikke er slått av, kan du få støt."],
+  ["dersom","S","Dersom du er usikker, må du spørre veilederen."],
+  ["med mindre","S","Du får ikke bruke maskinen med mindre du har fått opplæring."]]},
+ {cat:"Formål",d:"Hvorfor gjør du det? Hva er målet?",w:[
+  ["for å","P","Jeg bruker hansker for å beskytte huden."]]},
+ {cat:"Mening og holdning",d:"Når du viser hva du mener eller føler.",w:[
+  ["etter min mening","A","Etter min mening er praksis det viktigste."],
+  ["egentlig","A","Egentlig liker jeg best å jobbe ute."],
+  ["heldigvis","A","Heldigvis ble ingen skadet."],
+  ["dessverre","A","Dessverre ble vi ikke ferdige."]]},
+ {cat:"Oppsummering",d:"Når du avslutter og konkluderer.",w:[
+  ["alt i alt","A","Alt i alt var det en god praksisperiode."],
+  ["samlet sett","A","Samlet sett er resultatet godt."],
+  ["kort sagt","A","Kort sagt må vi jobbe tryggere."],
+  ["konklusjonen er at","U","Konklusjonen er at hjelm må brukes."]]}
+];
+const BOMAP={};BO.forEach(c=>c.w.forEach(w=>{const k=w[3]||w[0];if(!BOMAP[k])BOMAP[k]={word:w[0],type:w[1],ex:w[2],cat:c.cat,key:k}}));
+
+const AIM={
+ a2:"reflektere over hvordan tekster framstiller møter mellom ulike kulturer",
+ a4:"lytte til andre, bygge opp saklig argumentasjon og bruke retoriske appellformer i diskusjoner",
+ a6:"kommunisere klart og forståelig muntlig og skriftlig i yrkesrelevante sjangre",
+ a7:"bruke relevant fagspråk til å presentere, gjøre rede for og dokumentere faglige emner og arbeidsprosesser fra eget utdanningsprogram",
+ a8:"orientere seg i faglitteratur fra eget yrkesfaglig område for å finne, kombinere og vurdere relevant informasjon",
+ a10:"vurdere og bearbeide egne tekster ut fra tilbakemeldinger og faglige kriterier",
+ a11:"skrive tekster med god struktur og tekstbinding og mestre tegnsetting og rettskriving på hovedmål",
+ a12:"sammenligne særtrekk ved norsk med andre språk og vise hvordan språklige møter kan skape språkendringer"
+};
+
+const F=[
+{id:"beskrive",name:"Beskrive",c:"#2F6FED",short:"Hvordan er det?",
+ def:"Fortelle hvordan noe ser ut, hva det består av eller hva som skjer. Du gir fakta, ikke din mening.",
+ qs:"Hva er det? Hvordan ser det ut? Hva består det av? Hva skjer?",
+ words:"beskriv, presenter, fortell om, gjør greie for hvordan",
+ recipe:["Si hva det er","Del for del","Rekkefølge"],
+ aims:["a7"],
+ groups:[
+  {t:"Start",i:["Dette er …", "… brukes til å …"]},
+  {t:"Detaljer",i:["… består av …", "… er delt inn i …", "Den/det har …", "Kjennetegn ved … er …"]},
+  {t:"Prosess",i:["Først … . Så … . Til slutt … ."]}],
+ noq:["Først … . Så … . Til slutt … ."],
+ bo:["og","i tillegg","dessuten","også","for eksempel","blant annet","først","så-tid","til slutt","mens"],
+ tasks:["Beskriv et verktøy eller en maskin du bruker i faget ditt.","Beskriv verkstedet, kjøkkenet eller arbeidsplassen på skolen.","Beskriv verneutstyret du må bruke, og hva det brukes til."]},
+{id:"forklare",name:"Forklare",c:"#0F9D74",short:"Hvorfor? Hvordan henger det sammen?",
+ def:"Fortelle hvorfor noe skjer, eller hvordan noe virker. Du viser årsak og følge.",
+ qs:"Hvorfor? Hvordan virker det? Hva fører det til?",
+ words:"forklar, gjør rede for, redegjør for, hvorfor",
+ recipe:["Påstand","Årsak (fordi)","Følge (derfor)","Eksempel"],
+ aims:["a7"],
+ groups:[
+  {t:"Hvorfor? (årsak og følge)",i:["… gjør at …", "Det er viktig å … fordi …", "Grunnen til at … er at …", "Dette fører til at …", "Hvis vi ikke …, kan …"]},
+  {t:"Hvordan? (virkemåte og prosess)",i:["Når …, skjer det at …", "… fungerer slik: …"]},
+  {t:"Hva betyr det? (fagord)",i:["… betyr …", "Med andre ord …"]}],
+ noq:[],
+ bo:["fordi","siden","ettersom","derfor","dermed","slik at","på grunn av","det vil si","med andre ord","for eksempel","når","hvis"],
+ tasks:["Forklar hvorfor HMS (helse, miljø og sikkerhet) er viktig i yrket ditt.","Forklar hvordan et verktøy, en maskin eller et program virker.","Forklar hva som kan skje hvis man ikke følger hygiene- eller sikkerhetsregler."]},
+{id:"sammenligne",name:"Sammenligne",c:"#7A4FE0",short:"Likt og ulikt",
+ def:"Finne likheter og forskjeller mellom to eller flere ting.",
+ qs:"Hva er likt? Hva er ulikt? Hva passer best til hva?",
+ words:"sammenlign, finn likheter og forskjeller, hva er forskjellen",
+ recipe:["Presenter begge","Likheter","Forskjeller","Konklusjon"],
+ aims:["a12"],
+ groups:[
+  {t:"Likheter",i:["Både … og …", "En likhet er at …"]},
+  {t:"Forskjeller",i:["En forskjell er at …", "Mens …, …", "… er større / sterkere / billigere enn …"]},
+  {t:"Avslutning",i:["Den største forskjellen er …"]}],
+ noq:[],
+ bo:["både … og","også","på samme måte","akkurat som","men","mens","derimot","i motsetning til","enn","sammenlignet med"],
+ tasks:["Sammenlign to materialer, produkter eller verktøy fra faget ditt.","Sammenlign å lære på skolen og å lære i praksis eller i lærebedrift.","Sammenlign arbeidslivet i Norge med arbeidslivet i et annet land du kjenner."]},
+{id:"drofte",name:"Drøfte",c:"#EE7417",short:"For og imot",
+ def:"Se på en sak fra flere sider. Du skriver argumenter for og imot før du konkluderer.",
+ qs:"Hva taler for? Hva taler imot? Hva mener du til slutt?",
+ words:"drøft, diskuter, ta stilling til, fordeler og ulemper",
+ recipe:["Problemstilling","For","Imot","Konklusjon"],
+ aims:["a4"],
+ groups:[
+  {t:"Innledning",i:["Spørsmålet er om …"]},
+  {t:"For",i:["På den ene siden …", "Et argument for … er at …"]},
+  {t:"Imot",i:["På den andre siden …", "Et motargument er at …", "Samtidig må man huske at …"]},
+  {t:"Konklusjon",i:["Selv om …, mener jeg at …", "Alt i alt mener jeg at …"]}],
+ noq:[],
+ bo:["på den ene siden","på den andre siden","men","likevel","derimot","samtidig","selv om","til tross for","dessuten","alt i alt"],
+ tasks:["Drøft: Er det lurt å ta fagbrev i stedet for studiekompetanse?","Drøft: Bør det være lov å bruke mobil på arbeidsplassen?","Drøft fordeler og ulemper ved å jobbe skift eller turnus."]},
+{id:"argumentere",name:"Begrunne og argumentere",c:"#E8B100",dark:true,short:"Mening eller valg + hvorfor",
+ def:"Si hva du mener eller hva du valgte i arbeidet, og vis hvorfor med grunner, eksempler eller regler.",
+ qs:"Hva mener du, eller hva valgte du? Hvorfor? Har du et eksempel eller en regel som støtter deg?",
+ words:"argumenter, begrunn, si din mening, ta stilling, begrunn valget ditt, hvorfor valgte du",
+ recipe:["Mening eller valg","Grunn 1","Grunn 2","Eksempel","Avslutning"],
+ aims:["a4","a7"],
+ groups:[
+  {t:"Mening",i:["Jeg mener at …","Jeg er enig/uenig i at … fordi …"]},
+  {t:"Faglig valg",i:["Jeg valgte … fordi …","Dette er nødvendig for å …","Ifølge reglene må man …"]},
+  {t:"Begrunnelse",i:["For det første …","For det andre …","Et godt eksempel er …"]},
+  {t:"Avslutning",i:["Derfor mener jeg at …"]}],
+ noq:[],
+ bo:["fordi","for å","for det første","for det andre","dessuten","i tillegg","for eksempel","derfor","altså","dermed"],
+ tasks:["Hvorfor bør flere unge velge ditt yrke? Argumenter.","Begrunn valget av verktøy, materiale eller metode i en oppgave du har gjort.","Er verneutstyr alltid nødvendig? Ta stilling og gi argumenter."]},
+{id:"reflektere",name:"Reflektere",c:"#DD4479",short:"Hva lærte jeg?",
+ def:"Tenke over egne erfaringer og hva du har lært. Du skriver om dine tanker og hva det betyr for deg.",
+ qs:"Hva lærte jeg? Hva tenker jeg om det? Hva gjør jeg annerledes neste gang?",
+ words:"reflekter over, tenk over, hva har du lært, hva betyr det for deg",
+ recipe:["Hva skjedde","Hva lærte jeg","Hva betyr det for meg","Neste gang"],
+ aims:["a2"],
+ groups:[
+  {t:"Erfaring",i:["Jeg har lært at …", "Det som overrasket meg, var …", "Det var vanskelig å … fordi …"]},
+  {t:"Tanker",i:["Jeg tenker at …", "Før trodde jeg at …, men nå forstår jeg at …"]},
+  {t:"Framover",i:["Hvis jeg skulle gjort det på nytt, ville jeg …", "Neste gang vil jeg …"]}],
+ noq:[],
+ bo:["fordi","da","når","etter hvert","likevel","samtidig","derfor","hvis","egentlig"],
+ tasks:["Reflekter over hva du har lært i praksis, i lærebedrift eller på verkstedet.","Hva er vanskelig og hva er lett med å lære et yrke på norsk?","Reflekter over hvordan språk og kultur kan påvirke kommunikasjon på jobb."]},
+{id:"vurdere",name:"Vurdere",c:"#E04638",short:"Hvor godt er det?",
+ def:"Si hvor godt noe er, ut fra kriterier. Du ser på styrker og svakheter og gir en begrunnet konklusjon.",
+ qs:"Hva er bra? Hva kan bli bedre? Hvordan er kvaliteten samlet sett?",
+ words:"vurder, evaluer, gi en vurdering av, hva fungerte",
+ recipe:["Kriterier","Styrker","Svakheter","Samlet vurdering"],
+ aims:["a10","a8"],
+ groups:[
+  {t:"Det som var bra",i:["Det som fungerte bra, var …", "Jeg er fornøyd med … fordi …"]},
+  {t:"Det som kan bli bedre",i:["Det som kunne vært bedre, var …"]},
+  {t:"Konklusjon",i:["Ut fra kriteriene …", "Samlet sett vurderer jeg … som …", "Neste gang bør jeg …"]}],
+ noq:[],
+ bo:["fordi","men","likevel","til tross for","derfor","samlet sett","alt i alt","enn","neste gang"],
+ tasks:["Vurder et arbeid du har gjort nylig. Hva gikk bra, og hva kan bli bedre?","Vurder hvilket verktøy, produkt eller materiale som passer best til en bestemt jobb.","Vurder en tekst du har skrevet, ut fra kriteriene læreren har gitt."]},
+{id:"dokumentere",name:"Dokumentere",c:"#1E93B0",short:"Arbeidsprosess steg for steg",
+ def:"Skrive ned hvordan du planla og gjorde en arbeidsoppgave, steg for steg. Dette er viktig i praksis og til fagprøven.",
+ qs:"Hva var oppdraget? Hva gjorde jeg, i hvilken rekkefølge? Hvilket utstyr og hvilken HMS? Hva ble resultatet?",
+ words:"dokumenter, lag en arbeidslogg, planlegg, gjennomfør, beskriv arbeidsprosessen",
+ recipe:["Oppdrag og plan","Utstyr og HMS","Steg for steg","Resultat"],
+ aims:["a7","a6"],
+ groups:[
+  {t:"Plan",i:["Oppdraget var å …", "Jeg trengte følgende verktøy og utstyr: …", "For å jobbe trygt måtte jeg …"]},
+  {t:"Gjennomføring",i:["Først … . Så … . Til slutt … .", "Det oppstod et problem da …", "Jeg løste problemet ved å …"]},
+  {t:"Resultat",i:["Resultatet ble …"]}],
+ noq:["Først … . Så … . Til slutt … ."],
+ bo:["først","så-tid","etterpå","før","etter at","mens","underveis","til slutt","for å"],
+ tasks:["Skriv en arbeidslogg fra en praktisk oppgave du har gjort.","Lag en plan for et oppdrag: hva skal gjøres, hvilket utstyr trenger du, og hvilken HMS gjelder?","Beskriv en arbeidsprosess fra faget ditt steg for steg."]}
+];
+const FORDER=["beskrive","dokumentere","forklare","sammenligne","vurdere","reflektere","argumentere","drofte"];F.sort((x,y)=>FORDER.indexOf(x.id)-FORDER.indexOf(y.id));
+const FMAP={};F.forEach(f=>FMAP[f.id]=f);
+
+/* Modelltekster per språkfunksjon og utdanningsprogram (samme rekkefølge som PROGS):
+   [tittel, tekst, skriveoppgave]. {{…}} = setningsstarter, [[…]] = bindeord */
+const MODELS={
+beskrive:[
+ ["Vateret","{{Dette er}} et vater. Et vater {{er et}} verktøy {{som}} {{brukes til å}} sjekke om noe er vannrett eller loddrett. {{Det består av}} en lang, rett profil av aluminium [[og]] to eller tre små glassrør med væske. [[I tillegg]] har hvert glassrør en luftboble. [[Når]] boblen ligger midt mellom de to strekene, er flaten i vater. {{Kjennetegn ved}} et godt vater {{er at}} det er helt rett [[og]] tåler støt.","Beskriv et verktøy du bruker på byggeplassen, og hva det brukes til."],
+ ["Sikringsskapet","{{Jeg skal beskrive}} et sikringsskap i en vanlig bolig. Sikringsskapet {{er et}} skap {{som}} fordeler strømmen til de ulike kursene i huset. {{Det består av}} en hovedbryter, flere automatsikringer [[og]] jordfeilvern. [[I tillegg]] har hver sikring en merkelapp som viser hvilken kurs den styrer, [[for eksempel]] kjøkken eller bad. [[Når]] en kurs blir overbelastet, slår sikringen seg av.","Beskriv et elektrisk anlegg, en komponent eller et måleinstrument du har brukt."],
+ ["Hjertet","{{Jeg skal beskrive}} hjertet. Hjertet er en muskel {{som}} pumper blod rundt i kroppen. {{Det består av}} fire rom: to forkamre [[og]] to hjertekamre. [[I tillegg]] har hjertet klaffer som sørger for at blodet går riktig vei. [[Først]] kommer blodet fra kroppen inn i høyre forkammer. [[Så]] pumper høyre hjertekammer blodet til lungene, der det tar opp oksygen. [[Til slutt]] går blodet tilbake til venstre side av hjertet [[og]] pumpes ut i kroppen.","Beskriv et organ i kroppen, eller en arbeidsplass i helse- eller oppvekstsektoren."],
+ ["Hårstrået","{{Jeg skal beskrive}} hvordan et hårstrå er bygd opp. Håret {{består av}} en hårrot under huden [[og]] et hårstrå over huden. Selve hårstrået {{er delt inn i}} tre lag. Ytterst er skjellaget, som beskytter håret. Under skjellaget ligger barklaget, der pigmentene som gir hårfargen, finnes. Innerst er margen, [[men]] den mangler ofte i tynt hår. {{Kjennetegn ved}} sunt hår {{er at}} skjellaget ligger tett, [[slik at]] håret blir blankt.","Beskriv hår, et blomsterarrangement eller et rom du har jobbet med."],
+ ["Symaskinen","{{Dette er}} en symaskin. Den {{brukes til å}} sy sammen stoff raskt [[og]] jevnt. {{Den har}} en nål, en trykkfot [[og]] en spole med undertråd. Overtråden går fra en snelle {{øverst}} på maskinen og ned til nålen. {{Ved siden av}} nålen er trykkfoten, som holder stoffet på plass. [[I tillegg]] har maskinen et hjul der man velger sting, [[for eksempel]] rettsøm eller sikksakk.","Beskriv et verktøy, en maskin eller et materiale du bruker i verkstedet."],
+ ["Inni datamaskinen","{{Jeg skal beskrive}} de viktigste delene i en datamaskin. {{Den består av}} et hovedkort, en prosessor, minne (RAM), lagring [[og]] en strømforsyning. Prosessoren {{er en}} brikke {{som}} utfører beregningene. RAM {{brukes til å}} lagre data midlertidig [[mens]] maskinen er på. Lagringen, [[for eksempel]] en SSD, tar vare på filene [[når]] maskinen er slått av. [[I tillegg]] har mange maskiner et eget grafikkort.","Beskriv utstyr du bruker i faget, for eksempel en PC, et kamera eller et nettverk."],
+ ["Motorsagen","{{Dette er}} en motorsag. Den {{brukes til å}} felle og kappe trær. {{Den består av}} en motor, et sverd [[og]] en kjede med skarpe tenner. [[I tillegg]] har den en kjedebrems som stopper kjedet raskt [[hvis]] sagen slår bakover. {{Kjennetegn ved}} en trygg motorsag {{er at}} kjedebremsen virker [[og]] at kjedet er riktig strammet.","Beskriv en maskin, et dyr eller et arbeidssted fra naturbruk."],
+ ["Skolekjøkkenet","{{Jeg skal beskrive}} kjøkkenet på skolen. Kjøkkenet {{er delt inn i}} flere soner: en sone for råvarer, en for tilberedning [[og]] en for oppvask. {{Ved siden av}} komfyrene står en kombidamper. [[I tillegg]] har vi skjærebrett i ulike farger, [[for eksempel]] rødt for rått kjøtt [[og]] grønt for grønnsaker. Fargene brukes [[for å]] hindre at bakterier spres fra én råvare til en annen.","Beskriv et kjøkken, en råvare eller en rett du har laget."],
+ ["Butikken min","{{Jeg skal beskrive}} butikken der jeg har praksis. Butikken {{er delt inn i}} tre avdelinger: klær, sko [[og]] tilbehør. {{Ved siden av}} inngangen står kampanjevarene, [[slik at]] kundene ser dem med en gang. Kassen ligger innerst i butikken. [[I tillegg]] har vi et lager der vi tar imot nye varer. {{Kjennetegn ved}} en god butikk {{er at}} den er ryddig [[og]] at det er lett å finne varene.","Beskriv en butikk, et hotell eller en annen arbeidsplass i service."],
+ ["Momentnøkkelen","{{Dette er}} en momentnøkkel. Den {{brukes til å}} trekke til bolter og muttere med riktig kraft. {{Den består av}} et håndtak, en skala [[og]] et hode der man setter på en pipe. {{Kjennetegn ved}} en momentnøkkel {{er at}} den klikker [[når]] man har nådd riktig moment. Momentet måles i newtonmeter (Nm), [[og]] riktig verdi står i produsentens dokumentasjon.","Beskriv et verktøy eller en maskin fra verkstedet."]
+],
+forklare:[
+ ["Hvorfor dampsperre?","{{Jeg skal forklare hvorfor}} vi bruker dampsperre i yttervegger. Inne i et hus er luften varm [[og]] inneholder fuktighet. [[Når]] varm, fuktig luft kommer inn i en kald vegg, blir fuktigheten til vann. {{Dette fører til at}} isolasjonen blir våt [[og]] at treverket kan råtne. Dampsperren er en plastfolie som stopper fuktigheten. [[Derfor]] må den være tett i alle skjøter.","Forklar hvorfor en arbeidsmetode eller et materiale brukes i byggfaget."],
+ ["Hvorfor slår vi av strømmen?","Det er viktig å slå av strømmen før man jobber med et elektrisk anlegg. {{Grunnen til dette er at}} strøm kan gi alvorlige skader. [[Når]] strøm går gjennom kroppen, kan hjertet slutte å slå normalt. [[Derfor]] bruker elektrikere en spenningstester [[for å]] kontrollere at anlegget er spenningsløst. {{Det betyr at}} man alltid måler [[før]] man rører ledningene. [[I tillegg]] låser man sikringen, [[slik at]] ingen andre kan slå på strømmen ved en feil.","Forklar hvorfor en sikkerhetsregel er viktig i elektrofaget."],
+ ["Hvorfor håndhygiene?","{{Jeg skal forklare hvorfor}} håndhygiene er så viktig i helsetjenesten. {{Årsaken til at}} vi vasker hendene ofte, {{er at}} bakterier og virus spres lett via hendene. [[Når]] en helsefagarbeider hjelper mange pasienter, kan smitte gå fra én person til en annen. {{Dette fører til at}} sårbare pasienter kan bli alvorlig syke. [[Derfor]] skal vi vaske eller sprite hendene før og etter kontakt med pasienter. {{Med andre ord}} er håndhygiene et av de viktigste tiltakene mot smitte.","Forklar hvorfor en rutine eller regel er viktig i helse- eller oppvekstsektoren."],
+ ["Hvorfor varmebeskyttelse?","{{Jeg skal forklare hvorfor}} vi bruker varmebeskyttelse før vi bruker rettetang. En rettetang kan bli over 200 grader varm. {{Dette fører til at}} skjellaget i håret blir skadet. Håret blir [[dermed]] tørt [[og]] knekker lett. Varmebeskyttelse legger en tynn hinne rundt hårstrået, [[slik at]] varmen skader mindre. {{Det betyr at}} håret holder seg sunnere, [[selv om]] kunden bruker varmeverktøy ofte.","Forklar hvorfor du bruker et bestemt produkt eller en bestemt teknikk i faget ditt."],
+ ["Hvorfor forvaske stoffet?","{{Jeg skal forklare hvorfor}} man bør vaske stoffet før man syr. {{Grunnen til dette er at}} mange stoffer krymper i den første vasken, [[for eksempel]] bomull. [[Hvis]] man syr et plagg av uvasket stoff, kan plagget bli for lite etter vask. {{Det betyr at}} mye av arbeidet kan være bortkastet. [[Derfor]] vasker man stoffet på samme måte som det ferdige plagget skal vaskes.","Forklar hvorfor en arbeidsmetode eller et materiale brukes i håndverksfaget."],
+ ["Hvorfor tofaktor?","{{Jeg skal forklare hvorfor}} tofaktorautentisering gjør en konto sikrere. {{Med}} tofaktorautentisering {{mener vi}} at man må bruke to ting for å logge inn, [[for eksempel]] et passord og en kode på mobilen. [[Selv om]] noen stjeler passordet, kommer de ikke inn uten koden. {{Dette fører til at}} det blir mye vanskeligere å bryte seg inn. [[Derfor]] anbefaler IT-ansvarlige at alle bruker det.","Forklar hvordan et program, et nettverk eller et sikkerhetstiltak virker."],
+ ["Hvorfor kalke jorda?","{{Jeg skal forklare hvorfor}} bønder kalker jorda. Mye jord i Norge er sur, {{det vil si at}} den har lav pH. {{Dette fører til at}} plantene ikke klarer å ta opp næringsstoffene godt. Kalk gjør jorda mindre sur. {{Resultatet blir at}} plantene vokser bedre [[og]] gir større avling. [[Derfor]] tar mange bønder jordprøver [[for å]] finne ut hvor mye kalk de trenger.","Forklar hvorfor man gjør en bestemt oppgave i jordbruk, skogbruk eller dyrehold."],
+ ["Kjølekjeden","{{Jeg skal forklare hvorfor}} vi må holde kjølekjeden. {{Med}} kjølekjeden {{mener vi}} at maten holdes kald hele veien fra produsent til kunde. Bakterier vokser raskt [[når]] maten blir varm. {{Dette fører til at}} maten kan gi matforgiftning. [[Derfor]] skal kjølevarer oppbevares ved høyst 4 grader.","Forklar hvorfor en hygieneregel er viktig på kjøkkenet."],
+ ["Varer i øyehøyde","{{Jeg skal forklare hvorfor}} butikker plasserer noen varer i øyehøyde. {{Årsaken til at}} de gjør det, {{er at}} kundene ser mest på hyllene i øyehøyde. {{Dette fører til at}} varene der selger mer. [[Derfor]] setter butikkene varer de vil selge mye av, akkurat der. Varer for barn plasseres [[derimot]] lavere, [[slik at]] barna ser dem.","Forklar hvorfor en butikk, et hotell eller et reisemål gjør noe på en bestemt måte."],
+ ["Hvorfor bytte motorolje?","{{Jeg skal forklare hvorfor}} man må bytte motorolje. Motoroljen smører de bevegelige delene i motoren, [[slik at]] de ikke slites mot hverandre. [[Etter hvert]] blir oljen skitten [[og]] smører dårligere. {{Dette fører til at}} motoren slites raskere [[og]] kan bli ødelagt. [[Derfor]] skal oljen byttes etter intervallene produsenten oppgir.","Forklar hvorfor vedlikehold eller en sikkerhetsregel er viktig i verkstedet."]
+],
+sammenligne:[
+ ["Tre og betong","{{Både}} tre {{og}} betong er vanlige byggematerialer i Norge. {{En likhet er at}} begge er sterke og holder lenge. {{En forskjell er at}} tre er mye lettere [[enn]] betong. [[Mens]] tre er et fornybart materiale, krever produksjon av betong mye energi. [[I motsetning til]] tre råtner ikke betong. Tre kan [[derimot]] råtne [[hvis]] det blir utsatt for fukt over tid. [[Derfor]] må man velge materiale ut fra hva bygget skal brukes til.","Sammenlign to materialer eller verktøy fra byggfaget."],
+ ["LED og glødepære","{{Både}} LED-pærer {{og}} gamle glødepærer gir lys. {{En likhet er at}} begge kan brukes i vanlige lampeholdere. {{En forskjell er at}} LED bruker mye mindre strøm [[enn]] glødepæren. [[Mens]] en glødepære blir veldig varm, blir mer av strømmen i en LED til lys. [[I tillegg]] varer LED-pærer mye lenger. {{Den største forskjellen er}} [[altså]] strømforbruket.","Sammenlign to komponenter, kabler eller løsninger fra elektrofaget."],
+ ["Barnehage og sykehjem","{{Både}} barnehagen {{og}} sykehjemmet er arbeidsplasser for helse- og oppvekstfag. {{En likhet er at}} man jobber med mennesker som trenger omsorg. {{En forskjell er at}} barna i barnehagen skal leke, lære [[og]] utvikle seg, [[mens]] mange beboere på sykehjemmet trenger hjelp til stell og medisiner. {{I motsetning til}} barnehagen er sykehjemmet åpent hele døgnet. [[Derfor]] jobber mange på sykehjem i turnus. {{Begge har fordeler, men}} begge krever tålmodighet og god kommunikasjon.","Sammenlign to arbeidsplasser eller to arbeidsoppgaver i helse- og oppvekstfag."],
+ ["Snittblomster og potteplanter","{{Både}} snittblomster {{og}} potteplanter er populære gaver. {{En likhet er at}} begge trenger vann og lys. {{En forskjell er at}} snittblomster bare varer i én til to uker, [[mens]] en potteplante kan leve i mange år. {{I motsetning til}} potteplanter må snittblomster få nytt snitt og friskt vann ofte. {{Begge har fordeler, men}} potteplanter er et mer varig valg.","Sammenlign to produkter, teknikker eller materialer fra faget ditt."],
+ ["Håndsøm og maskinsøm","{{Både}} håndsøm {{og}} maskinsøm brukes for å sy sammen stoff. {{En likhet er at}} begge krever nøyaktighet. {{En forskjell er at}} maskinsøm er mye raskere [[enn]] håndsøm. Håndsøm er [[derimot]] lettere å bruke på små detaljer og ved reparasjoner. {{Sammenlignet med}} håndsøm blir maskinsøm også jevnere. {{Begge har fordeler, men}} til de fleste plagg bruker man maskin.","Sammenlign to teknikker eller materialer fra håndverksfaget."],
+ ["Bærbar og stasjonær PC","{{Både}} bærbare {{og}} stasjonære PC-er brukes i medieproduksjon. {{En likhet er at}} begge kan kjøre de samme programmene. {{En forskjell er at}} den bærbare er lett å ta med seg, [[mens]] den stasjonære står fast på pulten. {{Sammenlignet med}} en bærbar PC til samme pris har en stasjonær PC som regel kraftigere deler. {{I motsetning til}} den bærbare er den stasjonære også lett å oppgradere. [[Derfor]] velger mange som redigerer video, en stasjonær maskin.","Sammenlign to programmer, enheter eller løsninger fra IT- og mediefaget."],
+ ["Ku og geit","{{Både}} kyr {{og}} geiter gir melk som brukes i norsk matproduksjon. {{En likhet er at}} begge er drøvtyggere. {{En forskjell er at}} en ku er mye større [[enn]] en geit [[og]] gir mer melk. [[Mens]] kumelk brukes til det meste, brukes mye geitemelk til ost. {{I motsetning til}} kyr klatrer geiter gjerne i bratt terreng. {{Begge har fordeler, men}} hvilket dyr som passer best, avhenger av gården.","Sammenlign to dyr, maskiner eller driftsformer i naturbruk."],
+ ["Steking og koking","{{Både}} steking {{og}} koking er vanlige tilberedningsmetoder. {{En likhet er at}} begge bruker varme til å gjøre maten ferdig. {{En forskjell er at}} man steker i fett, [[mens]] man koker i vann. Steking gir brun skorpe og mye smak. Koking er [[derimot]] skånsomt [[og]] passer godt til poteter, ris og supper. {{Begge har fordeler, men}} valget avhenger av råvaren.","Sammenlign to tilberedningsmetoder, råvarer eller retter."],
+ ["Netthandel og butikk","{{Både}} nettbutikker {{og}} vanlige butikker selger klær. {{En likhet er at}} begge må gi god kundeservice. {{En forskjell er at}} kunden kan prøve klærne i butikken, [[mens]] netthandel skjer hjemme på skjermen. {{Sammenlignet med}} butikken er nettbutikken åpen hele døgnet. Butikken kan [[derimot]] gi personlig veiledning. {{Begge har fordeler, men}} mange kunder bruker begge deler.","Sammenlign to butikker, salgskanaler eller reisemål."],
+ ["Sveising og skruing","{{Både}} sveising {{og}} skruing brukes for å sette sammen metalldeler. {{En likhet er at}} begge kan gi en sterk forbindelse. {{En forskjell er at}} en sveis er permanent, [[mens]] en skrueforbindelse kan tas fra hverandre. {{I motsetning til}} skruing krever sveising mye verneutstyr, [[for eksempel]] sveisemaske og hansker. {{Den største forskjellen er}} [[altså]] om delene skal kunne demonteres senere.","Sammenlign to metoder, maskiner eller materialer fra verkstedet."]
+],
+drofte:[
+ ["Ferdighus fra fabrikk?","{{Spørsmålet er om}} det er lurt å bygge hus av ferdige moduler fra fabrikk. {{På den ene siden}} går byggingen raskere, [[fordi]] delene lages innendørs. {{Et argument for}} moduler {{er at}} materialene ikke blir våte av regn. {{På den andre siden}} gir moduler mindre frihet til å tilpasse huset. {{Andre mener derimot at}} fagarbeidere på byggeplassen gir bedre kvalitet. {{Etter å ha sett på begge sider, mener jeg at}} moduler passer godt til enkle boliger, [[men]] ikke til alle bygg.","Drøft: Bør flere hus bygges av ferdige moduler fra fabrikk?"],
+ ["Solceller på alle tak?","{{Spørsmålet er om}} alle nye hus bør ha solcellepanel. {{Et argument for}} solceller {{er at}} de gir fornybar strøm [[og]] lavere strømregning. {{På den andre siden}} er panelene dyre å kjøpe [[og]] montere. {{Samtidig må man huske at}} det er lite sol i Norge om vinteren. [[Selv om]] investeringen er stor, kan den lønne seg over tid. {{Alt i alt}} mener jeg at solceller er lurt på tak som får mye sol.","Drøft: Bør alle nye hus ha solcellepanel?"],
+ ["Teknologi i eldreomsorgen","{{Spørsmålet er om}} velferdsteknologi kan erstatte noe av arbeidet til helsefagarbeidere. {{På den ene siden}} kan [[for eksempel]] medisindispensere og trygghetsalarmer gjøre eldre mer selvstendige. {{Det som taler for}} teknologien, {{er at}} den kan gi helsearbeiderne mer tid. {{På den andre siden}} kan eldre bli ensomme [[hvis]] de møter færre mennesker. {{Et motargument er at}} ikke alle eldre klarer å bruke teknologien. {{Konklusjonen min er at}} teknologi er et godt hjelpemiddel, [[men]] den kan ikke erstatte menneskelig kontakt.","Drøft: Kan velferdsteknologi erstatte noe av arbeidet til helsefagarbeidere?"],
+ ["Salongen på sosiale medier?","{{Spørsmålet er om}} en frisørsalong må være på sosiale medier. {{På den ene siden}} kan salongen vise fram arbeidet sitt [[og]] nå nye kunder gratis. {{Noen mener at}} bilder av fine frisyrer er den beste reklamen. {{På den andre siden}} tar det mye tid å lage godt innhold. {{Det kan også være et problem at}} kundene må gi samtykke før man legger ut bilder av dem. {{Etter å ha sett på begge sider, mener jeg at}} sosiale medier er nyttig, [[men]] salongen må ha en plan for det.","Drøft: Må en salong eller blomsterbutikk være på sosiale medier?"],
+ ["Reparere eller kjøpe nytt?","{{Spørsmålet er om}} det lønner seg å reparere klær og møbler. {{Et argument for}} reparasjon {{er at}} det er bra for miljøet. [[I tillegg]] kan man spare penger. {{Andre mener derimot at}} nye produkter ofte er så billige at reparasjon ikke lønner seg. {{Samtidig må man huske at}} billige produkter ofte går fort i stykker. {{Selv om}} reparasjon kan koste mer, {{mener jeg at}} vi bør reparere mer, [[fordi]] det gir mindre avfall.","Drøft: Bør vi reparere mer i stedet for å kjøpe nytt?"],
+ ["KI i medieproduksjon","{{Spørsmålet er om}} medieprodusenter bør bruke kunstig intelligens i arbeidet. {{På den ene siden}} kan KI spare tid, [[for eksempel]] når man skal lage undertekster. {{Et argument for}} KI {{er at}} små bedrifter kan lage mer innhold med færre folk. {{På den andre siden}} kan KI gjøre feil [[og]] lage bilder som ikke er ekte. {{Det kan også være et problem at}} det er uklart hvem som eier innholdet. {{Alt i alt}} mener jeg at KI er et nyttig verktøy, [[men]] et menneske må alltid kontrollere resultatet.","Drøft: Bør medieprodusenter bruke kunstig intelligens i arbeidet?"],
+ ["Melkerobot på gården?","{{Spørsmålet er om}} melkeroboter er bra for gården. {{Det som taler for}} melkeroboten, {{er at}} bonden får friere arbeidstid. [[I tillegg]] kan kuene bli melket når de selv vil. {{På den andre siden}} koster en melkerobot mye penger. {{Samtidig må man huske at}} roboten må overvåkes, [[og]] at det kan bli driftsstans. {{Konklusjonen min er at}} melkerobot lønner seg best på gårder med mange kyr.","Drøft: Er melkeroboter og annen ny teknologi bra for gården?"],
+ ["Mer vegetarmat?","{{Spørsmålet er om}} restauranter bør servere mer vegetarmat. {{På den ene siden}} ønsker mange gjester flere grønne retter. {{Et argument for}} vegetarmat {{er at}} det ofte gir lavere klimautslipp. {{På den andre siden}} vil mange gjester fortsatt ha kjøtt [[og]] fisk. {{Samtidig må man huske at}} restauranten må tjene penger. {{Etter å ha sett på begge sider, mener jeg at}} restauranter bør ha minst én god vegetarrett på menyen.","Drøft: Bør restauranter servere mer vegetarmat?"],
+ ["Mobil i arbeidstiden?","{{Spørsmålet er om}} ansatte i en butikk bør få bruke mobilen i arbeidstiden. {{På den ene siden}} kan mobilen være et nyttig verktøy. Man kan [[for eksempel]] sjekke lagerstatus eller svare på meldinger fra kollegaer. {{På den andre siden}} kan mobilen ta oppmerksomheten bort fra kundene. {{Noen mener at}} kundene opplever det som uhøflig [[når]] de ansatte ser på skjermen. [[Selv om]] mobilen kan være nyttig, er god kundeservice det viktigste. {{Alt i alt}} mener jeg at mobilen bør brukes til jobb, [[men]] ikke til private ting når det er kunder i butikken.","Drøft: Bør ansatte i butikk få bruke mobilen i arbeidstiden?"],
+ ["Satse på elbiler?","{{Spørsmålet er om}} bilverksteder bør satse mer på elbiler. {{Et argument for}} dette {{er at}} det selges svært mange elbiler i Norge. {{På den andre siden}} krever elbiler nytt utstyr [[og]] egen opplæring. {{Det kan også være et problem at}} elbiler har færre deler som slites, [[slik at]] verkstedet kan få mindre arbeid. {{Alt i alt}} mener jeg at verkstedene må satse på elbiler for å klare seg i framtiden.","Drøft: Bør verksteder og industri satse mer på ny teknologi?"]
+],
+argumentere:[
+ ["Hjelm på byggeplassen","{{Jeg mener at}} alle som jobber på en byggeplass, alltid må bruke hjelm. {{For det første}} kan ting falle ned fra stillaser og kraner. {{For det andre}} kan man slå hodet mot bjelker og rør. {{Et godt eksempel er}} en liten skrue som faller fra ti meters høyde. Den kan gi en alvorlig skade [[fordi]] den treffer med stor fart. [[Dessuten]] er hjelm påbudt på de fleste byggeplasser. {{Derfor mener jeg at}} hjelm aldri bør være et valg.","Er verneutstyr alltid nødvendig på byggeplassen? Ta stilling og argumenter."],
+ ["Smarthus i opplæringen","{{Jeg mener at}} alle elektrikerlærlinger bør lære om smarthus. {{For det første}} har mange nye boliger styring av lys og varme via app. {{For det andre}} vil kundene ha råd om hvordan de kan spare strøm. {{Et godt eksempel er}} varmestyring som senker temperaturen [[når]] ingen er hjemme. {{Dette viser at}} faget endrer seg. {{Derfor mener jeg at}} smarthus bør være en fast del av opplæringen.","Hva bør alle elektrikere lære i framtiden? Si din mening og begrunn."],
+ ["Flere menn i omsorgsyrker","{{Jeg mener at}} flere menn bør velge helse- og oppvekstfag. {{For det første}} trengs det mange flere helsefagarbeidere i årene som kommer. {{For det andre}} er det bra for barn og eldre å møte både kvinner og menn. {{Et godt eksempel er}} barn i barnehagen som får en mannlig rollemodell. [[Dessuten]] er det et yrke med trygge jobber. {{Derfor mener jeg at}} skolene bør informere mer om yrket til gutter.","Hvorfor bør flere velge helse- og oppvekstfag? Argumenter."],
+ ["Et kreativt yrke","{{Jeg mener at}} frisør er et av de mest kreative yrkene. {{For det første}} lager frisøren noe nytt for hver kunde. {{For det andre}} må frisøren følge med på trender [[og]] lære nye teknikker hele tiden. {{Et godt eksempel er}} fargearbeid, der man blander farger [[for å]] få akkurat riktig nyanse. {{Dette viser at}} yrket krever både kunnskap og kreativitet. {{Derfor mener jeg at}} flere unge burde velge dette faget.","Hvorfor bør flere unge velge ditt yrke? Argumenter."],
+ ["Ta vare på håndverket","{{Etter min mening}} er det viktig å ta vare på gamle håndverkstradisjoner. {{For det første}} er håndlagde produkter ofte av høy kvalitet [[og]] varer lenge. {{For det andre}} er håndverk en del av kulturen vår. {{Et godt eksempel er}} bunadsøm, der teknikkene har gått i arv i mange generasjoner. [[Dessuten]] trengs det fagfolk som kan reparere gamle ting. {{Derfor mener jeg at}} skolene må fortsette å lære bort tradisjonelle teknikker.","Hvorfor er håndverk viktig i dag? Si din mening og begrunn."],
+ ["Ta sikkerhetskopi!","{{Jeg mener at}} alle bedrifter må ta sikkerhetskopi av dataene sine. {{Det viktigste argumentet er}} at data kan forsvinne når som helst. {{For det første}} kan en harddisk slutte å virke. {{For det andre}} kan bedriften bli rammet av løsepengevirus. {{Et godt eksempel er}} en bedrift som mister alle kundeopplysninger på én dag. {{Dette viser at}} sikkerhetskopi ikke er et valg. {{Det er altså viktig at}} bedriftene tar backup jevnlig.","Hva er det viktigste en bedrift må gjøre for IT-sikkerhet? Argumenter."],
+ ["Dyrevelferd lønner seg","{{Jeg mener at}} god dyrevelferd lønner seg for bonden. {{For det første}} blir dyr som har det bra, sjeldnere syke. {{For det andre}} gir friske dyr bedre produksjon. {{Et godt eksempel er}} kyr som har en myk og ren liggeplass, [[fordi]] de får færre skader på bein og klauver. [[Dessuten]] vil mange forbrukere kjøpe mat fra dyr som har hatt et godt liv. {{Derfor mener jeg at}} dyrevelferd må komme først på gården.","Hvorfor er dyrevelferd eller miljø viktig i naturbruk? Argumenter."],
+ ["Lokale råvarer","{{Jeg mener at}} restauranter bør bruke flere lokale råvarer. {{For det første}} er lokale råvarer ferske, [[fordi]] de har kort vei til kjøkkenet. {{For det andre}} støtter restauranten bøndene og fiskerne i området. {{Et godt eksempel er}} en restaurant ved kysten som kjøper fisk rett fra båten. [[Dessuten]] liker gjestene å høre historien bak maten. {{Derfor mener jeg at}} lokale råvarer gir både bedre mat og bedre reklame.","Bør restauranter bruke flere lokale råvarer? Si din mening og begrunn."],
+ ["Hils på kunden","{{Jeg mener at}} ansatte i butikk alltid bør hilse på kundene. {{For det første}} føler kunden seg sett og velkommen. {{For det andre}} blir det lettere for kunden å spørre om hjelp. {{Et godt eksempel er}} en kunde som er usikker på størrelsen, [[men]] som ikke tør å spørre. [[Hvis]] den ansatte hilser, blir det lettere å ta kontakt. {{Dette viser at}} et enkelt «hei» kan gi mer salg. {{Derfor mener jeg at}} god kundeservice starter med et smil.","Hva er god kundeservice? Si din mening og gi eksempler."],
+ ["Læretid i bedrift","{{Jeg mener at}} læretiden i bedrift er den viktigste delen av utdanningen. {{For det første}} lærer man å bruke ekte maskiner og verktøy. {{For det andre}} får man erfaring med å jobbe i et team. {{Et godt eksempel er}} feilsøking på en maskin som har stoppet. Det lærer man best ved å gjøre det selv. {{Derfor mener jeg at}} lærlingene bør få prøve seg på mange ulike oppgaver.","Bør skolen ha mer praksis og mindre teori? Si din mening og begrunn."]
+],
+reflektere:[
+ ["Første uke på byggeplassen","Den første uka i praksis jobbet jeg på en stor byggeplass. {{Før trodde jeg at}} tømrerarbeid mest handlet om hammer og sag, [[men]] {{nå forstår jeg at}} planlegging og måling er like viktig. {{Det som overrasket meg, var}} hvor mange ulike fag som samarbeider. {{Det var vanskelig å}} forstå alle faguttrykkene, [[fordi]] mange av dem var nye for meg. {{Jeg har lært at}} det er lurt å spørre [[når]] jeg er usikker. {{Neste gang vil jeg}} skrive ned nye ord i en notatbok.","Reflekter over hva du har lært i praksis eller på byggeplassen."],
+ ["Feilsøking","I går skulle jeg finne en feil på en lyskurs. {{Det var vanskelig å}} finne feilen, [[fordi]] jeg ikke visste hvor jeg skulle begynne. Instruktøren viste meg hvordan jeg kunne måle systematisk, punkt for punkt. {{Jeg har lært at}} feilsøking krever tålmodighet og en plan. {{Dette fikk meg til å tenke på}} hvor viktig det er å forstå teorien. {{Hvis jeg skulle gjort det på nytt, ville jeg}} lest koblingsskjemaet nøye [[før]] jeg startet.","Reflekter over en oppgave i elektrofaget som var vanskelig, og hva du lærte."],
+ ["Praksis på sykehjem","I praksisperioden på sykehjemmet lærte jeg mye om kommunikasjon. {{Før trodde jeg at}} det viktigste var å gjøre oppgavene raskt, [[men]] {{nå forstår jeg at}} det er like viktig å ta seg tid til å snakke med beboerne. {{Det som overrasket meg, var}} hvor mye et smil og noen vennlige ord betyr. [[Samtidig]] var det vanskelig å forstå dialekten til noen av beboerne. {{Dette fikk meg til å tenke på}} hvor viktig det er å spørre [[når]] man ikke forstår. {{Hvis jeg skulle gjort det på nytt, ville jeg}} lært meg noen vanlige dialektord på forhånd.","Reflekter over hva du har lært i praksis i helse- eller oppvekstsektoren."],
+ ["Min første kunde","Denne uka hadde jeg min første ekte kunde i salongen. {{Jeg kjenner meg igjen i}} det mange lærlinger sier: Man blir nervøs første gang. {{Det som overrasket meg, var}} hvor mye av jobben som handler om å snakke med kunden. [[Først]] måtte jeg finne ut hva kunden egentlig ønsket. {{Jeg har lært at}} gode spørsmål er like viktige som god teknikk. {{Neste gang vil jeg}} vise kunden bilder [[for å]] være sikker på at vi forstår hverandre.","Reflekter over et møte med en kunde, og hva du lærte av det."],
+ ["Vesken i skinn","I dette prosjektet laget jeg en veske i skinn. {{Det var vanskelig å}} sy rette sømmer, [[fordi]] skinnet var tykt og glatt. {{Før trodde jeg at}} det gikk raskt å lage en veske, [[men]] {{nå forstår jeg at}} det tar mange timer. {{Jeg tenker at}} håndverk lærer meg tålmodighet. {{Hvis jeg skulle gjort det på nytt, ville jeg}} testet sømmene på en skinnbit først.","Reflekter over et produkt du har laget, og hva du lærte i prosessen."],
+ ["Reklamefilmen","I prosjektet lagde gruppa vår en reklamefilm for en lokal bedrift. {{Det som overrasket meg, var}} hvor mye tid planleggingen tok. {{Jeg har lært at}} et godt manus gjør filmingen mye enklere. [[Samtidig]] var det vanskelig å bli enige i gruppa. {{Dette fikk meg til å tenke på}} hvor viktig det er å fordele oppgavene tydelig. {{Neste gang vil jeg}} lage en plan med frister [[før]] vi begynner.","Reflekter over et gruppeprosjekt i IT- eller mediefaget."],
+ ["Min første kalving","I praksis på gården var jeg med på en kalving for første gang. {{Det som overrasket meg, var}} hvor rolig bonden var hele tiden. {{Jeg har lært at}} man må følge nøye med på kua, [[men]] at man ikke skal hjelpe for tidlig. {{Før trodde jeg at}} gårdsarbeid mest var fysisk arbeid, [[men]] {{nå forstår jeg at}} man også trenger mye kunnskap om dyr. {{Dette er viktig for meg som framtidig}} agronom, [[fordi]] dyrehelse er en stor del av jobben.","Reflekter over noe du har opplevd i praksis i naturbruk."],
+ ["En travel kveld","Fredag jobbet jeg på kjøkkenet i en travel restaurant. {{Det var vanskelig å}} holde oversikten, [[fordi]] bestillingene kom veldig raskt. {{Jeg kjenner meg igjen i}} det kokkene sier om at stress er en del av jobben. {{Jeg har lært at}} god forberedelse gjør kvelden mye roligere. {{Jeg lurer på}} hvordan erfarne kokker klarer å holde roen. {{Neste gang vil jeg}} forberede alle råvarene [[før]] serveringen starter.","Reflekter over en dag på kjøkkenet, og hva du lærte."],
+ ["Den sinte kunden","I praksis møtte jeg en kunde som var sint fordi en vare var ødelagt. {{Før trodde jeg at}} jeg måtte forsvare butikken, [[men]] {{nå forstår jeg at}} det viktigste er å lytte. {{Det som overrasket meg, var}} at kunden ble rolig [[da]] jeg sa at jeg forsto problemet. {{Jeg har lært at}} en rolig stemme kan gjøre en vanskelig situasjon bedre. {{Dette er viktig for meg som framtidig}} butikkmedarbeider, [[fordi]] jeg kommer til å møte mange slike kunder.","Reflekter over et møte med en kunde eller gjest, og hva du lærte."],
+ ["Første gang jeg sveiset","Denne uka sveiset jeg for første gang. {{Det var vanskelig å}} holde jevn avstand og fart med sveisepistolen. {{Det som overrasket meg, var}} hvor varmt og lyst det ble. {{Jeg har lært at}} riktig verneutstyr er helt nødvendig. [[Etter hvert]] ble sveisene mine jevnere. {{Hvis jeg skulle gjort det på nytt, ville jeg}} øvd mer på bevegelsen [[før]] jeg startet.","Reflekter over noe nytt du har lært i verkstedet."]
+],
+vurdere:[
+ ["Vurdering av en vegg","Oppgaven var å bygge en enkel bindingsverksvegg. {{Det som fungerte bra, var}} målingen, [[fordi]] alle stenderne fikk riktig avstand. {{Jeg er fornøyd med}} at veggen ble helt i lodd. {{Det som kunne vært bedre, var}} tempoet. Jeg brukte en time lenger [[enn]] planlagt. {{Ut fra kriteriene}} om kvalitet, HMS og tid var arbeidet bra. {{Samlet sett vurderer jeg}} veggen {{som}} godt utført. {{Neste gang bør jeg}} kappe alle stenderne [[før]] jeg begynner å montere.","Vurder et arbeid du har gjort i byggfaget. Hva gikk bra, og hva kan bli bedre?"],
+ ["Vurdering av en installasjon","Jeg skulle montere en ny stikkontakt i et klasserom. {{En styrke ved}} arbeidet mitt {{er at}} jeg målte at kursen var spenningsløs [[før]] jeg begynte. {{Det som fungerte bra, var}} tilkoblingen, [[og]] kontrollmålingen viste at alt var riktig. {{En svakhet ved}} arbeidet {{er at}} kablene ikke ble festet pent nok. {{Samlet sett vurderer jeg}} jobben {{som}} god, [[men]] {{neste gang bør jeg}} bruke mer tid på finishen.","Vurder en installasjon eller et arbeid du har gjort i elektrofaget."],
+ ["Vurdering av morgenstell","Jeg skulle hjelpe en beboer med morgenstell. {{Det som fungerte bra, var}} kommunikasjonen, [[fordi]] jeg forklarte hva jeg skulle gjøre hele tiden. {{Jeg er fornøyd med}} at beboeren fikk gjøre mest mulig selv. {{Det som kunne vært bedre, var}} hygienen. Jeg glemte å sprite hendene mellom to oppgaver. {{Samlet sett vurderer jeg}} stellet {{som}} godt, [[men]] {{neste gang bør jeg}} legge fram alt utstyret [[før]] jeg starter.","Vurder en arbeidsoppgave du har gjort i praksis. Hva gikk bra, og hva kan bli bedre?"],
+ ["Vurdering av en herreklipp","Oppgaven min var å klippe en kort herreklipp. {{Det som fungerte bra, var}} overgangen i nakken, [[fordi]] jeg brukte riktig teknikk med maskin og kam. {{Det som kunne vært bedre, var}} symmetrien over ørene. Den ene siden ble litt kortere [[enn]] den andre. [[Til tross for]] dette ble kunden fornøyd. {{Samlet sett vurderer jeg}} arbeidet {{som}} godt, [[men]] {{neste gang bør jeg}} sjekke begge sider i speilet [[før]] jeg avslutter.","Vurder et arbeid du har gjort for en kunde. Hva gikk bra, og hva kan bli bedre?"],
+ ["Vurdering av en pute","Jeg har laget en pute med broderi. {{En styrke ved}} puten {{er at}} fargene passer godt sammen. {{Jeg er fornøyd med}} broderiet, [[fordi]] stingene ble jevne. {{En svakhet ved}} puten {{er at}} glidelåsen sitter litt skjevt. [[Til tross for]] dette fungerer puten godt. {{Samlet sett vurderer jeg}} produktet {{som}} godt, [[men]] {{neste gang bør jeg}} feste glidelåsen med nåler først.","Vurder et produkt du har laget. Hva er styrker og svakheter?"],
+ ["Vurdering av en nettside","Jeg har laget en nettside for en lokal fotballklubb. {{Det som fungerte bra, var}} menyen, [[fordi]] den var enkel å bruke. {{En styrke ved}} siden {{er at}} den fungerer både på mobil og PC. {{Det som kunne vært bedre, var}} bildene. De var store, [[slik at]] siden lastet sakte. {{Ut fra kriteriene}} om design, brukervennlighet og universell utforming var siden god. {{Neste gang bør jeg}} komprimere bildene [[før]] jeg publiserer.","Vurder en nettside, en film eller et program du har laget."],
+ ["Hvilken traktor passer best?","Jeg skulle vurdere hvilken traktor som passer best til en liten gård. {{En styrke ved}} den minste traktoren {{er at}} den er billig [[og]] lett å manøvrere. {{En svakhet ved}} den {{er at}} den ikke klarer tunge redskaper. Den største traktoren er [[derimot]] sterk, [[men]] den koster mye mer. {{Ut fra kriteriene}} pris, kraft og størrelse er den mellomstore best. Den {{passer best til}} denne gården, {{fordi}} den er sterk nok [[og]] ikke for dyr.","Vurder hvilken maskin, metode eller løsning som passer best til en oppgave i naturbruk."],
+ ["Vurdering av fiskesuppe","Jeg laget fiskesuppe til 20 gjester. {{Det som fungerte bra, var}} smaken, [[fordi]] jeg brukte hjemmelaget kraft. {{Jeg er fornøyd med}} at suppen ble ferdig til riktig tid. {{Det som kunne vært bedre, var}} konsistensen. Suppen ble litt for tynn. {{Samlet sett vurderer jeg}} retten {{som}} god. {{Neste gang bør jeg}} smake og justere suppen tidligere.","Vurder en rett du har laget. Hva gikk bra, og hva kan bli bedre?"],
+ ["Vurdering av en salgssamtale","Jeg skulle vurdere en salgssamtale jeg hadde med en kunde. {{Det som fungerte bra, var}} at jeg stilte åpne spørsmål om hva kunden trengte. {{En styrke ved}} samtalen {{er at}} kunden fikk prøve flere produkter. {{Det som kunne vært bedre, var}} at jeg glemte å foreslå tilbehør. [[Dermed]] ble salget mindre [[enn]] det kunne blitt. {{Samlet sett vurderer jeg}} samtalen {{som}} god. {{Neste gang bør jeg}} huske å foreslå produkter som passer sammen.","Vurder hvordan du møtte en kunde eller gjest. Hva gikk bra, og hva kan bli bedre?"],
+ ["Vurdering av en aksel","Oppgaven var å dreie en aksel etter en arbeidstegning. {{Det som fungerte bra, var}} overflaten, [[fordi]] jeg brukte riktig turtall. {{Jeg er ikke helt fornøyd med}} diameteren, {{fordi}} den ble 0,05 mm for liten. {{Ut fra kriteriene}} på tegningen er det utenfor toleransen. {{Samlet sett vurderer jeg}} arbeidet {{som}} middels godt. {{Neste gang bør jeg}} måle oftere med mikrometer [[underveis]].","Vurder et arbeid du har gjort i verkstedet ut fra tegning eller kriterier."]
+],
+dokumentere:[
+ ["Montere gipsplater","{{Oppdraget var å}} kle en vegg med gipsplater. {{Jeg trengte følgende verktøy og utstyr:}} gipskniv, skrutrekker, vater og gipsskruer. {{For å jobbe trygt måtte jeg}} bruke vernebriller og støvmaske. [[Først]] målte jeg veggen og kuttet platene. [[Så]] skrudde jeg platene fast med jevn avstand mellom skruene. {{Det oppstod et problem da}} en plate ble for kort, [[så]] jeg måtte kutte en ny. [[Til slutt]] kontrollerte jeg at alle skruene var skrudd litt inn i platen. {{Arbeidet tok}} fire {{timer.}}","Skriv en arbeidslogg fra en oppgave du har gjort i byggfaget."],
+ ["Montere stikkontakt","{{Oppdraget var å}} montere en ny dobbel stikkontakt på et kjøkken. {{Før jeg startet,}} slo jeg av kursen [[og]] låste sikringen. [[Først]] målte jeg med spenningstester at kursen var spenningsløs. [[Så]] avisolerte jeg ledningene og koblet dem til stikkontakten. [[Underveis]] sjekket jeg at jordledningen var koblet riktig. [[Til slutt]] slo jeg på kursen [[og]] kontrollmålte stikkontakten. {{Resultatet ble}} en sikker installasjon.","Skriv en arbeidslogg fra en installasjon du har gjort."],
+ ["Måle blodtrykk","{{Oppdraget var å}} måle blodtrykket til en beboer. {{Jeg trengte følgende verktøy og utstyr:}} blodtrykksapparat, mansjett og skjema for dokumentasjon. {{Før jeg startet,}} vasket jeg hendene [[og]] forklarte beboeren hva jeg skulle gjøre. [[Først]] lot jeg beboeren sitte i ro i fem minutter. [[Så]] satte jeg mansjetten på overarmen. [[Etter at]] jeg hadde målt, skrev jeg resultatet inn i journalen. {{Resultatet ble}} 130/85, og jeg ga beskjed til sykepleieren.","Dokumenter en arbeidsoppgave du har gjort i praksis, steg for steg."],
+ ["Binde en bukett","{{Oppdraget var å}} lage en håndbundet bukett til en bursdag. {{Jeg trengte følgende verktøy og utstyr:}} blomsterkniv, bindetråd og papir. [[Først]] fjernet jeg bladene nederst på stilkene [[for å]] hindre råte i vannet. [[Så]] bandt jeg buketten i spiral. [[Underveis]] snudde jeg buketten, [[slik at]] den ble rund og jevn. [[Til slutt]] kuttet jeg stilkene skrått og pakket buketten inn. {{Arbeidet tok}} 30 minutter.","Skriv en arbeidslogg fra et oppdrag for en kunde."],
+ ["Lage en skjærefjøl","{{Oppdraget var å}} lage en skjærefjøl i eik. {{Jeg trengte følgende verktøy og utstyr:}} sag, høvel, slipepapir og matolje. {{For å jobbe trygt måtte jeg}} bruke hørselvern [[og]] vernebriller ved sagen. [[Først]] tegnet jeg formen på emnet. [[Så]] saget jeg ut fjøla og høvlet kantene. [[Etter at]] jeg hadde slipt overflaten, smurte jeg den med matolje. {{Resultatet ble}} en glatt og pen skjærefjøl.","Dokumenter hvordan du laget et produkt, steg for steg."],
+ ["Sette opp en ny PC","{{Oppdraget var å}} sette opp en ny PC til en ansatt. {{Før jeg startet,}} sjekket jeg hvilke programmer den ansatte trengte. [[Først]] installerte jeg operativsystemet [[og]] oppdateringene. [[Så]] koblet jeg PC-en til bedriftens nettverk. {{Det oppstod et problem da}} skriveren ikke ville koble seg til. Jeg løste det ved å installere en ny driver. [[Til slutt]] testet jeg alt sammen med den ansatte. {{Arbeidet tok}} to {{timer.}}","Skriv en arbeidslogg fra en IT- eller medieoppgave."],
+ ["Planting av gran","{{Oppdraget var å}} plante 200 granplanter på et hogstfelt. {{Jeg trengte følgende verktøy og utstyr:}} plantehakke, plantepose og vernesko. [[Først]] fordelte vi feltet mellom oss i laget. [[Så]] plantet jeg med cirka to meters avstand mellom plantene. [[Underveis]] passet jeg på at røttene kom godt ned i jorda. [[Til slutt]] gikk vi over feltet [[for å]] kontrollere arbeidet. {{Arbeidet tok}} hele dagen.","Skriv en arbeidslogg fra en oppgave i jordbruk, skogbruk eller dyrehold."],
+ ["Bake brød","{{Oppdraget var å}} bake 20 grove brød. {{Før jeg startet,}} vasket jeg hendene [[og]] tok på hårnett og forkle. [[Først]] veide jeg opp alle ingrediensene. [[Så]] eltet jeg deigen i maskin i ti minutter. [[Etter at]] deigen hadde hevet, formet jeg brødene. {{Det oppstod et problem da}} ovnen ikke var varm nok. [[Til slutt]] målte jeg kjernetemperaturen [[for å]] sjekke at brødene var ferdige. {{Resultatet ble}} 20 fine brød.","Dokumenter hvordan du laget en rett eller et bakverk, steg for steg."],
+ ["Varemottak","{{Oppdraget var å}} ta imot en vareleveranse i butikken. [[Først]] kontrollerte jeg at antall kolli stemte med følgeseddelen. [[Så]] åpnet jeg kassene og sjekket at varene ikke var skadet. {{Det oppstod et problem da}} tre varer manglet. Jeg noterte avviket [[og]] ga beskjed til butikksjefen. [[Etter at]] varene var registrert i systemet, satte jeg dem på plass i hyllene. [[Til slutt]] ryddet jeg lageret. {{Arbeidet tok}} to {{timer.}}","Skriv en arbeidslogg fra en arbeidsoppgave i butikk, hotell eller reiseliv."],
+ ["Bytte bremseklosser","{{Oppdraget var å}} bytte bremseklosser foran på en personbil. {{Jeg trengte følgende verktøy og utstyr:}} jekk, bukker, momentnøkkel og nye bremseklosser. {{Før jeg startet,}} tok jeg på meg vernehansker. [[Først]] løsnet jeg hjulboltene litt. [[Så]] jekket jeg opp bilen, satte den på bukker og sjekket at den stod stødig. [[Etter at]] jeg hadde tatt av hjulet og demontert bremsekaliperen, byttet jeg klossene. [[Underveis]] kontrollerte jeg bremseskivene for slitasje. [[Til slutt]] trakk jeg til hjulboltene med momentnøkkel og pumpet bremsepedalen [[for å]] kontrollere at bremsene virket.","Skriv en arbeidslogg fra en oppgave i verkstedet."]
+]};
+function progIndex(){const i=PROGS.indexOf(settings.prog);return i<0?0:i}
+function getModel(f){const m=MODELS[f.id][progIndex()];return{prog:PROGS[progIndex()],title:m[0],t:cleanMarks(f,level()==="A2"?MODELS_A2[f.id][progIndex()]:m[1]),task:m[2],lvl:level()}}
+function starterSegs(f){const out=[];f.groups.forEach(g=>g.i.forEach(s=>{let first=true;s.split("…").forEach(x=>{x=x.trim().toLowerCase().replace(/^[,.:\s]+|[,.:\s]+$/g,"");if(!x)return;const vs=[x];const m=x.match(/(\S+)\/(\S+)/);if(m){vs.push(x.replace(m[0],m[1]),x.replace(m[0],m[2]))}vs.forEach(v=>out.push({x:v,first}));first=false})}));return out}
+function cleanMarks(f,t){const segs=starterSegs(f);let prevKept=false,lastEnd=0;
+  return t.replace(/\{\{(.+?)\}\}/g,(all,inner,off)=>{
+    if(/[.!?]/.test(t.slice(lastEnd,off)))prevKept=false;lastEnd=off+all.length;
+    const w=inner.trim().toLowerCase().replace(/[,.:\s]+$/,"");
+    const hits=segs.filter(s=>w===s.x||(w.includes(" ")&&s.x.startsWith(w+" "))||w.startsWith(s.x+" ")||w.endsWith(" "+s.x)||w.includes(" "+s.x+" "));
+    const keep=hits.some(h=>h.first)||(prevKept&&hits.length>0);
+    prevKept=keep;return keep?all:inner;});}
+function getTasks(f){return [getModel(f).task].concat(f.tasks.slice(1))}
+
+/* A2-versjoner (enklere): samme rekkefølge som PROGS */
+const MODELS_A2={
+beskrive:[
+ "{{Dette er}} et vater. Et vater {{brukes til å}} sjekke om noe er rett. {{Det består av}} en lang metallstang [[og]] små glassrør. I glassrørene er det en luftboble. [[Når]] boblen er i midten, er det rett.",
+ "{{Dette er}} et sikringsskap. Det finnes i alle hus. {{Det består av}} en hovedbryter [[og]] mange sikringer. Hver sikring har en lapp med navn, [[for eksempel]] «kjøkken». [[Hvis]] det blir for mye strøm, slår sikringen seg av.",
+ "{{Dette er}} hjertet. Hjertet er en muskel. Det pumper blod rundt i kroppen. {{Det består av}} fire rom. [[Først]] går blodet til lungene. [[Så]] går det ut i kroppen.",
+ "{{Dette er}} et hårstrå. Håret har en rot under huden. Hårstrået {{består av}} tre lag. Det ytterste laget beskytter håret. [[Når]] håret er sunt, er det blankt.",
+ "{{Dette er}} en symaskin. Den {{brukes til å}} sy stoff. {{Den har}} en nål [[og]] to tråder. Trykkfoten holder stoffet på plass. Du kan velge mange sting, [[for eksempel]] rett søm.",
+ "{{Dette er}} en datamaskin. {{Den består av}} mange deler. Prosessoren er «hjernen» i maskinen. Minnet husker data [[mens]] maskinen er på. Disken lagrer filene dine, [[også]] når maskinen er av.",
+ "{{Dette er}} en motorsag. Den {{brukes til å}} felle trær. {{Den har}} en motor [[og]] en kjede med skarpe tenner. Den har [[også]] en brems. Bremsen stopper kjedet [[hvis]] sagen slår bakover.",
+ "{{Dette er}} kjøkkenet på skolen. Kjøkkenet {{er delt inn i}} tre deler: råvarer, matlaging [[og]] oppvask. Vi har skjærebrett i mange farger. Rødt er for kjøtt, [[og]] grønt er for grønnsaker. Det er viktig [[for å]] unngå bakterier.",
+ "{{Dette er}} butikken der jeg jobber. Butikken {{er delt inn i}} to avdelinger: klær [[og]] sko. Tilbudene står ved døra. Kassen er innerst i butikken. Butikken er ryddig, [[så]] det er lett å finne varene.",
+ "{{Dette er}} en momentnøkkel. Den {{brukes til å}} skru bolter med riktig kraft. {{Den har}} et håndtak [[og]] en skala. [[Når]] kraften er riktig, sier nøkkelen «klikk». Riktig kraft står i manualen."
+],
+forklare:[
+ "{{Det er viktig å}} bruke dampsperre {{fordi}} luften inne i huset er varm [[og]] fuktig. [[Hvis]] fuktig luft kommer inn i veggen, blir det vann der. {{Dette fører til at}} treet kan råtne. [[Derfor]] setter vi plast i veggen.",
+ "Vi slår alltid av strømmen før vi jobber. {{Grunnen til at}} vi gjør det, {{er at}} strøm er farlig. Strøm kan skade hjertet. [[Derfor]] måler vi [[før]] vi tar på ledningene. Vi låser [[også]] sikringen.",
+ "Vi vasker hendene mange ganger hver dag. {{Grunnen til at}} vi gjør det, {{er at}} det er bakterier på hendene. Bakterier kan gjøre pasientene syke. [[Derfor]] vasker vi hendene før og etter at vi hjelper en pasient.",
+ "{{Det er viktig å}} bruke varmebeskyttelse {{fordi}} en rettetang er veldig varm. Varmen {{gjør at}} håret blir tørt. [[Derfor]] bruker vi varmebeskyttelse [[før]] vi bruker rettetang.",
+ "Vi vasker stoffet før vi syr. {{Grunnen til at}} vi gjør det, {{er at}} noe stoff krymper i vask, [[for eksempel]] bomull. {{Hvis vi ikke}} vasker først, {{kan}} plagget bli for lite. [[Derfor]] vasker vi alltid stoffet først.",
+ "Tofaktor {{betyr at}} du trenger to ting for å logge inn: et passord [[og]] en kode på mobilen. [[Hvis]] noen stjeler passordet, kommer de ikke inn. [[Derfor]] er kontoen sikrere.",
+ "Mye jord i Norge er sur. Sur jord {{gjør at}} plantene vokser dårlig. Kalk gjør jorda mindre sur. {{Dette fører til at}} plantene vokser bedre. [[Derfor]] kalker bøndene jorda.",
+ "Kjølevarer må alltid være kalde. {{Når}} maten blir varm, {{skjer det at}} bakterier vokser fort. Bakterier kan gjøre folk syke. [[Derfor]] har vi kjølevarer i kjøleskapet, under 4 grader.",
+ "Noen varer står i øyehøyde. {{Grunnen til at}} butikken gjør det, {{er at}} kundene ser mest der. {{Dette fører til at}} disse varene selger mer. Varer for barn står lavere, [[fordi]] barna er små.",
+ "Vi må bytte olje i motoren. Oljen {{gjør at}} delene ikke slites. [[Etter hvert]] blir oljen skitten. {{Hvis vi ikke}} bytter olje, {{kan}} motoren bli ødelagt. [[Derfor]] bytter vi oljen ofte."
+],
+sammenligne:[
+ "Vi bygger med tre [[og]] betong. {{En likhet er at}} begge er sterke. {{En forskjell er at}} tre er lett, [[men]] betong er tungt. Tre kan råtne, [[men]] betong råtner ikke.",
+ "{{Både}} LED-pærer {{og}} glødepærer gir lys. {{En forskjell er at}} LED bruker mindre strøm. Glødepæren blir veldig varm. LED-pæren varer [[også]] lenger [[enn]] glødepæren.",
+ "Jeg sammenligner barnehagen [[og]] sykehjemmet. {{En likhet er at}} vi hjelper mennesker. {{En forskjell er at}} i barnehagen er det barn, [[men]] på sykehjemmet er det eldre. Sykehjemmet er åpent hele døgnet. Barnehagen er bare åpen om dagen.",
+ "{{Både}} snittblomster {{og}} potteplanter er fine gaver. {{En likhet er at}} begge trenger vann. {{En forskjell er at}} snittblomster lever i én eller to uker. En potteplante kan leve i mange år.",
+ "Vi kan sy for hånd eller med maskin. {{En likhet er at}} vi må være nøyaktige. {{En forskjell er at}} maskinen er raskere [[enn]] hånden. Å sy for hånd er bra for små detaljer.",
+ "{{Både}} bærbare {{og}} stasjonære PC-er kan kjøre de samme programmene. {{En forskjell er at}} den bærbare er lett å ta med. Den stasjonære står på pulten. Den stasjonære er ofte sterkere, [[men]] den er tung.",
+ "{{Både}} kyr {{og}} geiter gir melk. {{En likhet er at}} begge spiser gress. {{En forskjell er at}} kua er større [[enn]] geita. Kua gir [[også]] mer melk.",
+ "Vi kan steke eller koke mat. {{En likhet er at}} begge bruker varme. {{En forskjell er at}} vi steker i fett, [[men]] vi koker i vann. Stekt mat blir brun. Kokt mat blir ikke brun.",
+ "{{Både}} nettbutikker {{og}} vanlige butikker selger klær. {{En forskjell er at}} i butikken kan du prøve klærne. Nettbutikken er åpen hele døgnet. I butikken kan du [[også]] få hjelp av en selger.",
+ "Vi kan sveise eller skru metall sammen. {{En likhet er at}} begge holder godt. {{En forskjell er at}} en sveis er permanent. Skruer kan vi ta ut igjen. For å sveise trenger vi mye verneutstyr."
+],
+drofte:[
+ "{{Spørsmålet er om}} vi skal bygge hus i fabrikk. {{Et argument for}} det {{er at}} det går fort. Materialene blir heller ikke våte. {{På den andre siden}} blir husene ofte like. {{Alt i alt}} mener jeg at fabrikkhus er bra for enkle hus.",
+ "{{Spørsmålet er om}} alle hus bør ha solceller. {{På den ene siden}} gir solceller ren strøm. {{På den andre siden}} er de dyre å kjøpe. Det er [[også]] lite sol om vinteren. {{Alt i alt}} mener jeg at solceller er lurt [[hvis]] taket får mye sol.",
+ "{{Spørsmålet er om}} teknologi kan hjelpe eldre. {{På den ene siden}} kan eldre bo hjemme lenger med en trygghetsalarm. {{På den andre siden}} kan eldre bli ensomme. {{Alt i alt}} mener jeg at teknologi er bra, [[men]] eldre trenger [[også]] mennesker.",
+ "{{Spørsmålet er om}} salongen skal være på sosiale medier. {{På den ene siden}} er det gratis reklame. {{På den andre siden}} tar det mye tid. Kunden må [[også]] si ja til bildene. {{Alt i alt}} mener jeg at det er lurt.",
+ "{{Spørsmålet er om}} vi skal reparere eller kjøpe nytt. {{På den ene siden}} er reparasjon bra for miljøet. {{På den andre siden}} er nye ting ofte billige. {{Alt i alt}} mener jeg at vi bør reparere mer, [[fordi]] det gir mindre søppel.",
+ "{{Spørsmålet er om}} vi skal bruke KI i jobben. {{På den ene siden}} sparer KI tid. {{På den andre siden}} kan KI gjøre feil. {{Alt i alt}} mener jeg at KI er nyttig, [[men]] et menneske må sjekke resultatet.",
+ "{{Spørsmålet er om}} en melkerobot er bra. {{På den ene siden}} får bonden mer fri. Kuene kan [[også]] bli melket når de vil. {{På den andre siden}} koster roboten mye penger. {{Alt i alt}} mener jeg at roboten er bra på store gårder.",
+ "{{Spørsmålet er om}} restauranter skal ha mer vegetarmat. {{På den ene siden}} vil mange gjester ha grønn mat. {{På den andre siden}} vil mange [[også]] ha kjøtt og fisk. {{Alt i alt}} mener jeg at alle restauranter bør ha én vegetarrett.",
+ "{{Spørsmålet er om}} ansatte kan bruke mobilen på jobb. {{På den ene siden}} er mobilen nyttig, [[for eksempel]] for å sjekke lageret. {{På den andre siden}} kan kundene synes det er uhøflig. {{Alt i alt}} mener jeg at mobilen bare skal brukes til jobb.",
+ "{{Spørsmålet er om}} verkstedet skal jobbe med elbiler. {{På den ene siden}} er det mange elbiler i Norge. {{På den andre siden}} trenger vi nytt utstyr [[og]] kurs. {{Alt i alt}} mener jeg at verkstedet må lære om elbiler."
+],
+argumentere:[
+ "{{Jeg mener at}} alle må bruke hjelm på byggeplassen. {{For det første}} kan ting falle ned. {{For det andre}} kan vi slå hodet. Hjelm er [[også]] påbudt. {{Derfor mener jeg at}} hjelm er viktig.",
+ "{{Jeg mener at}} elektrikere må lære om smarthus. {{For det første}} har mange hus app for lys og varme. {{For det andre}} vil kundene spare strøm. {{Derfor mener jeg at}} smarthus er viktig i opplæringen.",
+ "{{Jeg mener at}} flere gutter bør jobbe i helse. {{For det første}} trenger vi mange flere ansatte. {{For det andre}} er det bra for barn å møte menn [[og]] kvinner. {{Derfor mener jeg at}} gutter bør velge helse- og oppvekstfag.",
+ "{{Jeg mener at}} frisør er et kreativt yrke. {{For det første}} er hver kunde forskjellig. {{For det andre}} må frisøren lære nye trender. {{Derfor mener jeg at}} frisør er en spennende jobb.",
+ "{{Jeg mener at}} håndverk er viktig. {{For det første}} varer håndlagde ting lenge. {{For det andre}} er håndverk en del av kulturen, [[for eksempel]] bunad. {{Derfor mener jeg at}} vi må lære håndverk på skolen.",
+ "{{Jeg mener at}} alle bedrifter må ta backup. {{For det første}} kan en disk bli ødelagt. {{For det andre}} kan et virus slette filene. {{Derfor mener jeg at}} backup er veldig viktig.",
+ "{{Jeg mener at}} dyrene må ha det godt på gården. {{For det første}} blir dyrene sjeldnere syke. {{For det andre}} gir friske dyr mer melk og kjøtt. {{Derfor mener jeg at}} dyrevelferd er viktig.",
+ "{{Jeg mener at}} restauranter bør kjøpe lokal mat. {{For det første}} er maten fersk. {{For det andre}} hjelper vi bøndene [[og]] fiskerne. {{Derfor mener jeg at}} lokal mat er best.",
+ "{{Jeg mener at}} vi alltid skal hilse på kundene. {{For det første}} blir kunden glad. {{For det andre}} er det lettere for kunden å spørre om hjelp. {{Derfor mener jeg at}} et «hei» er viktig.",
+ "{{Jeg mener at}} praksis i bedrift er viktig. {{For det første}} bruker vi ekte maskiner. {{For det andre}} lærer vi å jobbe sammen med andre. {{Derfor mener jeg at}} lærlinger bør prøve mange oppgaver."
+],
+reflektere:[
+ "Jeg var i praksis på en byggeplass. {{Jeg har lært at}} måling er veldig viktig. {{Det var vanskelig å}} forstå alle ordene, [[fordi]] de var nye. {{Neste gang vil jeg}} skrive nye ord i en bok.",
+ "I dag skulle jeg finne en feil. {{Det var vanskelig å}} finne feilen. Læreren viste meg hvordan jeg skulle måle. {{Jeg har lært at}} jeg må jobbe steg for steg. {{Neste gang vil jeg}} lese tegningen [[før]] jeg starter.",
+ "Jeg var i praksis på et sykehjem. {{Jeg har lært at}} det er viktig å snakke med beboerne. {{Det som overrasket meg, var}} at et smil betyr mye. {{Det var vanskelig å}} forstå dialekten. {{Neste gang vil jeg}} spørre mer [[når]] jeg ikke forstår.",
+ "I dag hadde jeg min første kunde. Jeg var nervøs. {{Jeg har lært at}} jeg må spørre kunden hva hun vil. {{Neste gang vil jeg}} vise kunden bilder.",
+ "Jeg har laget en veske. {{Det var vanskelig å}} sy rett, [[fordi]] skinnet var tykt. {{Jeg har lært at}} håndverk tar tid. {{Neste gang vil jeg}} øve [[før]] jeg syr vesken.",
+ "Vi laget en film i gruppa. {{Jeg har lært at}} planlegging er viktig. {{Det var vanskelig å}} bli enige. {{Neste gang vil jeg}} lage en plan [[før]] vi starter.",
+ "Jeg så en kalv bli født. {{Det som overrasket meg, var}} at bonden var så rolig. {{Jeg har lært at}} vi må se godt på kua. {{Jeg tenker at}} dyr er en viktig del av jobben min.",
+ "Jeg jobbet på en restaurant på fredag. Det var mange gjester. {{Det var vanskelig å}} jobbe fort. {{Jeg har lært at}} jeg må forberede maten. {{Neste gang vil jeg}} gjøre alt klart [[før]] gjestene kommer.",
+ "En kunde var sint i butikken. {{Før trodde jeg at}} jeg måtte krangle, [[men]] {{nå forstår jeg at}} jeg må lytte. Kunden ble rolig. {{Jeg har lært at}} en rolig stemme hjelper.",
+ "I dag sveiset jeg for første gang. {{Det var vanskelig å}} holde hånden stødig. {{Jeg har lært at}} verneutstyr er veldig viktig. [[Etter hvert]] ble det bedre. {{Neste gang vil jeg}} øve mer."
+],
+vurdere:[
+ "Jeg har bygd en vegg. {{Det som fungerte bra, var}} målingen. Veggen ble helt rett. {{Det som kunne vært bedre, var}} tiden. Jeg brukte for lang tid. {{Neste gang bør jeg}} planlegge bedre.",
+ "Jeg har montert en stikkontakt. {{Det som fungerte bra, var}} at jeg målte strømmen først. {{Det som kunne vært bedre, var}} kablene. De ble ikke pene. {{Neste gang bør jeg}} bruke mer tid.",
+ "Jeg hjalp en beboer med morgenstell. {{Det som fungerte bra, var}} at jeg snakket med beboeren hele tiden. {{Det som kunne vært bedre, var}} hygienen. Jeg glemte å sprite hendene. {{Neste gang bør jeg}} huske det.",
+ "Jeg klippet en herreklipp. {{Det som fungerte bra, var}} nakken. {{Det som kunne vært bedre, var}} sidene. Den ene siden ble kortere [[enn]] den andre. [[Men]] kunden var fornøyd.",
+ "Jeg har laget en pute. {{Jeg er fornøyd med}} fargene. {{Det som kunne vært bedre, var}} glidelåsen. Den ble litt skjev. {{Neste gang bør jeg}} feste den med nåler først.",
+ "Jeg har laget en nettside. {{Det som fungerte bra, var}} menyen. Den er enkel å bruke. {{Det som kunne vært bedre, var}} bildene. De var for store, [[så]] siden var treg.",
+ "Jeg skal velge traktor til en liten gård. Den lille traktoren er billig, [[men]] den er svak. Den store er sterk, [[men]] dyr. {{Samlet sett vurderer jeg}} den mellomstore {{som}} best, [[fordi]] den er sterk nok [[og]] ikke for dyr.",
+ "Jeg laget fiskesuppe. {{Det som fungerte bra, var}} smaken. {{Det som kunne vært bedre, var}} at suppen var for tynn. {{Neste gang bør jeg}} smake på suppen tidligere.",
+ "Jeg hjalp en kunde i butikken. {{Det som fungerte bra, var}} at jeg spurte hva kunden trengte. {{Det som kunne vært bedre, var}} at jeg glemte å vise tilbehør. {{Neste gang bør jeg}} huske det.",
+ "Jeg dreide en aksel. {{Det som fungerte bra, var}} overflaten. Den ble fin [[og]] glatt. {{Det som kunne vært bedre, var}} målet. Akselen ble litt for tynn. {{Neste gang bør jeg}} måle oftere."
+],
+dokumentere:[
+ "{{Oppdraget var å}} sette opp gipsplater. Jeg brukte vernebriller og maske. [[Først]] målte jeg veggen. [[Så]] kuttet jeg platene. [[Etterpå]] skrudde jeg platene fast. [[Til slutt]] sjekket jeg skruene.",
+ "{{Oppdraget var å}} montere en stikkontakt. [[Først]] slo jeg av strømmen. [[Så]] målte jeg at det ikke var strøm. [[Etterpå]] koblet jeg ledningene. [[Til slutt]] slo jeg på strømmen [[og]] testet.",
+ "{{Oppdraget var å}} måle blodtrykket til en beboer. [[Først]] vasket jeg hendene. [[Så]] satte jeg mansjetten på armen. [[Etterpå]] målte jeg blodtrykket. [[Til slutt]] skrev jeg svaret i journalen.",
+ "{{Oppdraget var å}} lage en bukett. [[Først]] tok jeg bort bladene nederst. [[Så]] bandt jeg blomstene. [[Etterpå]] kuttet jeg stilkene. [[Til slutt]] pakket jeg inn buketten.",
+ "{{Oppdraget var å}} lage en skjærefjøl. Jeg brukte hørselvern ved sagen. [[Først]] tegnet jeg formen. [[Så]] saget jeg. [[Etterpå]] slipte jeg fjøla. [[Til slutt]] smurte jeg den med olje.",
+ "{{Oppdraget var å}} sette opp en ny PC. [[Først]] installerte jeg operativsystemet. [[Så]] koblet jeg PC-en til nettet. Skriveren virket ikke. [[Etterpå]] installerte jeg en ny driver. [[Til slutt]] testet jeg alt.",
+ "{{Oppdraget var å}} plante grantrær. [[Først]] fordelte vi området. [[Så]] plantet vi trærne med to meter mellom. [[Til slutt]] sjekket vi arbeidet. {{Arbeidet tok}} hele dagen.",
+ "{{Oppdraget var å}} bake brød. [[Først]] vasket jeg hendene. [[Så]] veide jeg ingrediensene. [[Etterpå]] eltet jeg deigen. [[Til slutt]] stekte jeg brødene i ovnen.",
+ "{{Oppdraget var å}} ta imot varer. [[Først]] telte jeg kassene. [[Så]] sjekket jeg varene. Tre varer manglet, [[så]] jeg sa fra til sjefen. [[Til slutt]] satte jeg varene i hyllene.",
+ "{{Oppdraget var å}} bytte bremseklosser. [[Først]] løsnet jeg hjulboltene. [[Så]] jekket jeg opp bilen. [[Etterpå]] tok jeg av hjulet [[og]] byttet klossene. [[Til slutt]] skrudde jeg hjulet på igjen."
+]};
+function level(){return settings.level==="A2"?"A2":"B1"}
+
+/* Øvesetninger per utdanningsprogram (samme rekkefølge som PROGS).
+   QZB: [setning med ___, riktig, feil1, feil2]  QZW: [riktig, feil, regel, nøkkelord] */
+const QEXPL={
+ "fordi":"«Fordi» viser årsak og starter en leddsetning.",
+ "derfor":"«Derfor» viser følge. Etter «Derfor» kommer verbet på plass 2.",
+ "mens":"«Mens» viser en motsetning mellom to ting.",
+ "etter at":"«Etter at» starter en leddsetning. Etter kommaet kommer verbet først.",
+ "likevel":"«Likevel» viser at noe skjer selv om noe annet taler imot.",
+ "hvis":"«Hvis» viser en betingelse: Hvis det skjer, så …",
+ "på grunn av":"«På grunn av» står foran et substantiv. «Fordi» må ha en hel setning etter seg.",
+ "selv om":"«Selv om» starter en leddsetning og viser motsetning.",
+ "men":"«Men» binder sammen to helsetninger med motsetning.",
+ "for eksempel":"«For eksempel» viser konkrete eksempler.",
+ "først":"«Først» viser det første steget i en rekkefølge.",
+ "for å":"«For å» + verb i infinitiv viser formålet: hvorfor du gjør noe.",
+ "slik at":"«Slik at» viser resultatet og starter en leddsetning.",
+ "når":"«Når» viser tid: hver gang noe skjer.",
+ "enn":"«Enn» brukes når vi sammenligner: større enn, raskere enn."
+};
+const QRULE={
+ A:w=>`«${w}» står først. Da kommer verbet på plass 2.`,
+ S:w=>`Etter «${w}» kommer en leddsetning. Der står «ikke» før verbet.`,
+ L:w=>`Leddsetningen («${w} …») står først. Da kommer verbet rett etter kommaet.`,
+ P:w=>`«${w}» står foran et substantiv. Vil du ha en hel setning, bruker du «fordi».`,
+ K:w=>`«${w}» er en konjunksjon. Etter den kommer vanlig rekkefølge: subjekt + verb.`
+};
+const QZB=[
+ [["Jeg bruker vernebriller ___ det kan komme sagflis i øynene.","fordi","derfor","men"],["Det var glatt på stillaset. ___ brukte vi brodder.","Derfor","Fordi","Selv om"],["Tre er lett, ___ betong er tungt.","mens","derfor","for eksempel"],["___ jeg hadde målt veggen, kuttet jeg platene.","Etter at","Så","Fordi"],["Det regnet hele dagen. ___ jobbet vi ute.","Likevel","Fordi","Hvis"],["Vi stoppet arbeidet ___ uværet.","på grunn av","fordi","derfor"],["Jeg trenger verktøy, ___ hammer, vater og tommestokk.","for eksempel","derimot","derfor"],["Jeg målte to ganger ___ kappe planken riktig.","for å","fordi","slik at"]],
+ [["Vi låser sikringen, ___ ingen kan slå på strømmen.","slik at","fordi","men"],["Strøm kan være livsfarlig. ___ måler vi alltid først.","Derfor","Fordi","Selv om"],["___ kursen er spenningsløs, kan du begynne å jobbe.","Når","Derfor","Men"],["LED-pærer bruker mindre strøm ___ glødepærer.","enn","som","fordi"],["___ du er usikker, må du spørre installatøren.","Hvis","Derfor","Likevel"],["Lyset virket ikke ___ en løs ledning.","på grunn av","fordi","derfor"],["___ slo jeg av strømmen, og så målte jeg.","Først","Til slutt","Selv om"],["Jobben var vanskelig. ___ ble jeg ferdig i tide.","Likevel","Fordi","Hvis"]],
+ [["Vi vasker hendene ___ vi vil hindre smitte.","fordi","derfor","men"],["Beboeren var svimmel. ___ fikk hun hjelp til å reise seg.","Derfor","Fordi","Selv om"],["___ jeg hadde målt blodtrykket, skrev jeg det i journalen.","Etter at","Så","Fordi"],["Barna lekte ute ___ det regnet.","selv om","likevel","derfor"],["Pasienten var sliten, ___ han ville gjerne gå en tur.","men","fordi","hvis"],["Jeg bruker hansker ___ beskytte meg selv og pasienten.","for å","fordi","slik at"],["Vi må ha god hygiene, ___ håndvask og rene uniformer.","for eksempel","derimot","derfor"],["Hun ble sykmeldt ___ ryggsmerter.","på grunn av","fordi","derfor"]],
+ [["Jeg bruker varmebeskyttelse ___ rettetangen er veldig varm.","fordi","derfor","men"],["Håret var veldig tørt. ___ anbefalte jeg en fuktighetskur.","Derfor","Fordi","Selv om"],["___ jeg hadde vasket håret, begynte jeg å klippe.","Etter at","Så","Fordi"],["Snittblomster varer kort, ___ potteplanter kan leve i mange år.","mens","derfor","for eksempel"],["Kunden var fornøyd, ___ jeg var ikke helt fornøyd selv.","men","fordi","hvis"],["Jeg kuttet stilkene skrått, ___ blomstene fikk mer vann.","slik at","fordi","men"],["___ du farger håret for ofte, kan det bli skadet.","Hvis","Derfor","Likevel"],["Kunden kom for sent ___ trafikken.","på grunn av","fordi","derfor"]],
+ [["Jeg vasker stoffet først ___ bomull krymper i vask.","fordi","derfor","men"],["Skinnet var tykt. ___ brukte jeg en sterkere nål.","Derfor","Fordi","Selv om"],["Maskinsøm er raskere ___ håndsøm.","enn","som","fordi"],["___ jeg hadde slipt fjøla, smurte jeg den med olje.","Etter at","Så","Fordi"],["Jeg brukte hørselvern ___ beskytte ørene.","for å","fordi","slik at"],["Puten ble fin, ___ glidelåsen ble litt skjev.","men","fordi","hvis"],["___ du syr for fort, blir sømmen skjev.","Hvis","Derfor","Likevel"],["Vi bruker mange materialer, ___ tre, metall og tekstil.","for eksempel","derimot","derfor"]],
+ [["Vi tar backup ___ en harddisk kan bli ødelagt.","fordi","derfor","men"],["Passordet var svakt. ___ byttet jeg det.","Derfor","Fordi","Selv om"],["___ noen stjeler passordet, trenger de også koden.","Selv om","Derfor","Likevel"],["Den stasjonære PC-en er kraftigere ___ den bærbare.","enn","som","fordi"],["Nettsiden var treg ___ store bilder.","på grunn av","fordi","derfor"],["Jeg komprimerte bildene, ___ siden lastet raskere.","slik at","fordi","men"],["___ installerte jeg programmet, og så testet jeg det.","Først","Til slutt","Selv om"],["Filmen ble bra, ___ lyden var litt svak.","men","fordi","hvis"]],
+ [["Bonden kalker jorda ___ den er for sur.","fordi","derfor","men"],["Kua var syk. ___ ringte vi veterinæren.","Derfor","Fordi","Selv om"],["En ku er større ___ en geit.","enn","som","fordi"],["___ jeg hadde fylt drivstoff, startet jeg traktoren.","Etter at","Så","Fordi"],["Vi jobbet i skogen ___ det snødde.","selv om","likevel","derfor"],["Jeg bruker hjelm med visir ___ beskytte ansiktet.","for å","fordi","slik at"],["Innhøstingen ble forsinket ___ regnet.","på grunn av","fordi","derfor"],["___ kjedebremsen ikke virker, må du ikke bruke sagen.","Hvis","Derfor","Men"]],
+ [["Vi holder maten kald ___ bakterier vokser fort i varme.","fordi","derfor","men"],["Suppen var for tynn. ___ jevnet jeg den.","Derfor","Fordi","Selv om"],["___ jeg hadde veid ingrediensene, eltet jeg deigen.","Etter at","Så","Fordi"],["Vi steker i fett, ___ vi koker i vann.","mens","derfor","for eksempel"],["Kjøkkenet var travelt. ___ ble alle rettene servert i tide.","Likevel","Fordi","Hvis"],["Jeg bruker hårnett ___ hindre hår i maten.","for å","fordi","slik at"],["Vi bruker lokale råvarer, ___ fisk og poteter.","for eksempel","derimot","derfor"],["___ kjøttet ikke er gjennomstekt, kan gjestene bli syke.","Hvis","Derfor","Men"]],
+ [["Jeg hilser på alle kundene, ___ de føler seg velkommen.","slik at","derfor","men"],["Kunden var usikker på størrelsen. ___ hentet jeg to størrelser.","Derfor","Fordi","Selv om"],["I butikken kan du prøve klærne, ___ på nettet må du bestille først.","mens","derfor","for eksempel"],["___ jeg hadde talt varene, satte jeg dem i hyllene.","Etter at","Så","Fordi"],["Kunden var sint, ___ jeg holdt meg rolig.","men","fordi","hvis"],["Butikken var full av folk. ___ fikk alle kundene hjelp.","Likevel","Fordi","Hvis"],["Flyet ble forsinket ___ tåke.","på grunn av","fordi","derfor"],["___ kunden vil bytte varen, må hun ha kvittering.","Hvis","Derfor","Men"]],
+ [["Vi bytter olje ___ gammel olje smører dårlig.","fordi","derfor","men"],["Bremseskivene var slitt. ___ byttet vi dem.","Derfor","Fordi","Selv om"],["___ jeg hadde løsnet hjulboltene, jekket jeg opp bilen.","Etter at","Så","Fordi"],["En sveis er permanent, ___ en skrue kan tas ut igjen.","mens","derfor","for eksempel"],["Jeg bruker sveisemaske ___ beskytte øynene.","for å","fordi","slik at"],["Akselen ble for tynn ___ en feil måling.","på grunn av","fordi","derfor"],["___ maskinen lager rare lyder, må du stoppe den.","Hvis","Derfor","Men"],["Det var mye arbeid. ___ ble bilen ferdig i tide.","Likevel","Fordi","Hvis"]]
+];
+const QZW=[
+ [["Derfor må vi bruke hjelm.","Derfor vi må bruke hjelm.","A","Derfor"],["Jeg bruker hørselvern fordi jeg ikke vil skade hørselen.","Jeg bruker hørselvern fordi jeg vil ikke skade hørselen.","S","fordi"],["Hvis det regner, dekker vi til materialene.","Hvis det regner, vi dekker til materialene.","L","Hvis"],["Først måler jeg veggen.","Først jeg måler veggen.","A","Først"],["Vi stoppet på grunn av vinden.","Vi stoppet på grunn av det blåste.","P","på grunn av"],["Jeg var sliten, men jeg fullførte veggen.","Jeg var sliten, men fullførte jeg veggen.","K","men"]],
+ [["Derfor er det viktig å måle først.","Derfor det er viktig å måle først.","A","Derfor"],["Jeg rører ikke ledningene fordi jeg ikke har målt ennå.","Jeg rører ikke ledningene fordi jeg har ikke målt ennå.","S","fordi"],["Når sikringen går, må vi finne feilen.","Når sikringen går, vi må finne feilen.","L","Når"],["Så kobler jeg til ledningene.","Så jeg kobler til ledningene.","A","Så"],["Anlegget stoppet på grunn av en feil.","Anlegget stoppet på grunn av det var en feil.","P","på grunn av"],["Til slutt testet jeg stikkontakten.","Til slutt jeg testet stikkontakten.","A","Til slutt"]],
+ [["Derfor spritet jeg hendene.","Derfor jeg spritet hendene.","A","Derfor"],["Jeg spør beboeren fordi jeg ikke vet hva hun ønsker.","Jeg spør beboeren fordi jeg vet ikke hva hun ønsker.","S","fordi"],["Hvis barnet er sykt, ringer vi foreldrene.","Hvis barnet er sykt, vi ringer foreldrene.","L","Hvis"],["Først forklarer jeg hva jeg skal gjøre.","Først jeg forklarer hva jeg skal gjøre.","A","Først"],["Likevel ble beboeren fornøyd.","Likevel beboeren ble fornøyd.","A","Likevel"],["Hun var trøtt, men hun ville spise frokost.","Hun var trøtt, men ville hun spise frokost.","K","men"]],
+ [["Derfor er det viktig å bruke varmebeskyttelse.","Derfor det er viktig å bruke varmebeskyttelse.","A","Derfor"],["Jeg viser kunden bilder fordi jeg ikke vil misforstå henne.","Jeg viser kunden bilder fordi jeg vil ikke misforstå henne.","S","fordi"],["Hvis kunden er usikker, viser jeg flere bilder.","Hvis kunden er usikker, jeg viser flere bilder.","L","Hvis"],["Først vasker jeg håret.","Først jeg vasker håret.","A","Først"],["Etter at jeg hadde bundet buketten, pakket jeg den inn.","Etter at jeg hadde bundet buketten, jeg pakket den inn.","L","Etter at"],["Til slutt sjekker jeg begge sidene i speilet.","Til slutt jeg sjekker begge sidene i speilet.","A","Til slutt"]],
+ [["Derfor vasker vi stoffet først.","Derfor vi vasker stoffet først.","A","Derfor"],["Jeg tester sømmen fordi jeg ikke vil ødelegge stoffet.","Jeg tester sømmen fordi jeg vil ikke ødelegge stoffet.","S","fordi"],["Hvis tråden ryker, må jeg tre nålen på nytt.","Hvis tråden ryker, jeg må tre nålen på nytt.","L","Hvis"],["Så sager jeg ut formen.","Så jeg sager ut formen.","A","Så"],["Sømmen ble skjev på grunn av det glatte stoffet.","Sømmen ble skjev på grunn av stoffet var glatt.","P","på grunn av"],["Likevel ble produktet bra.","Likevel produktet ble bra.","A","Likevel"]],
+ [["Derfor må vi ta backup hver dag.","Derfor vi må ta backup hver dag.","A","Derfor"],["Jeg starter PC-en på nytt fordi programmet ikke virker.","Jeg starter PC-en på nytt fordi programmet virker ikke.","S","fordi"],["Hvis skriveren ikke virker, installerer jeg en ny driver.","Hvis skriveren ikke virker, jeg installerer en ny driver.","L","Hvis"],["I tillegg må vi oppdatere programmene.","I tillegg vi må oppdatere programmene.","A","I tillegg"],["Nettet var nede på grunn av en feil.","Nettet var nede på grunn av det var en feil.","P","på grunn av"],["Til slutt publiserte vi filmen.","Til slutt vi publiserte filmen.","A","Til slutt"]],
+ [["Derfor må vi ta jordprøver.","Derfor vi må ta jordprøver.","A","Derfor"],["Vi slipper ikke ut kuene fordi gjerdet ikke er reparert.","Vi slipper ikke ut kuene fordi gjerdet er ikke reparert.","S","fordi"],["Når kua skal kalve, følger vi godt med.","Når kua skal kalve, vi følger godt med.","L","Når"],["Først sjekker jeg kjedebremsen.","Først jeg sjekker kjedebremsen.","A","Først"],["Etter hvert ble jeg tryggere i fjøset.","Etter hvert jeg ble tryggere i fjøset.","A","Etter hvert"],["Det var kaldt, men vi plantet alle trærne.","Det var kaldt, men plantet vi alle trærne.","K","men"]],
+ [["Derfor vasker vi hendene ofte.","Derfor vi vasker hendene ofte.","A","Derfor"],["Jeg smaker på sausen fordi jeg ikke vet om den er salt nok.","Jeg smaker på sausen fordi jeg vet ikke om den er salt nok.","S","fordi"],["Når gjestene kommer, må alt være klart.","Når gjestene kommer, alt må være klart.","L","Når"],["Så setter jeg brødene i ovnen.","Så jeg setter brødene i ovnen.","A","Så"],["Vi kastet maten på grunn av feil temperatur.","Vi kastet maten på grunn av temperaturen var feil.","P","på grunn av"],["Til slutt rydder vi kjøkkenet.","Til slutt vi rydder kjøkkenet.","A","Til slutt"]],
+ [["Derfor setter vi tilbudene ved døra.","Derfor vi setter tilbudene ved døra.","A","Derfor"],["Jeg spør kunden fordi jeg ikke vet hva hun trenger.","Jeg spør kunden fordi jeg vet ikke hva hun trenger.","S","fordi"],["Hvis kunden klager, lytter jeg først.","Hvis kunden klager, jeg lytter først.","L","Hvis"],["I tillegg kan vi tilby gaveinnpakning.","I tillegg vi kan tilby gaveinnpakning.","A","I tillegg"],["Hotellet var fullt på grunn av en konferanse.","Hotellet var fullt på grunn av det var en konferanse.","P","på grunn av"],["Likevel ble kunden fornøyd.","Likevel kunden ble fornøyd.","A","Likevel"]],
+ [["Derfor bruker vi momentnøkkel.","Derfor vi bruker momentnøkkel.","A","Derfor"],["Jeg starter ikke maskinen fordi jeg ikke har fått opplæring.","Jeg starter ikke maskinen fordi jeg har ikke fått opplæring.","S","fordi"],["Når bilen står på bukker, tar jeg av hjulet.","Når bilen står på bukker, jeg tar av hjulet.","L","Når"],["Først løsner jeg hjulboltene.","Først jeg løsner hjulboltene.","A","Først"],["Maskinen stoppet på grunn av overoppheting.","Maskinen stoppet på grunn av den ble for varm.","P","på grunn av"],["Bilen var gammel, men motoren gikk fint.","Bilen var gammel, men gikk motoren fint.","K","men"]]
+];
+function quizBO(){return QZB[progIndex()].map(q=>[q[0],[q[1],q[2],q[3]],0,QEXPL[q[1].toLowerCase()]||""])}
+function quizWO(){return QZW[progIndex()].map(q=>[q[0],q[1],QRULE[q[2]](q[3])])}
+
+
+
+
+const VERBS=[
+ ["beskriv","beskrive"],["presenter","beskrive"],["fortell om","beskrive"],
+ ["forklar","forklare"],["gjør rede for","forklare"],["redegjør for","forklare"],
+ ["sammenlign","sammenligne"],["finn likheter og forskjeller","sammenligne"],
+ ["drøft","drofte"],["diskuter","drofte"],["fordeler og ulemper","drofte"],
+ ["argumenter","argumentere"],["begrunn","argumentere"],["ta stilling til","argumentere"],["begrunn valget","argumentere"],
+ ["reflekter over","reflektere"],["tenk over","reflektere"],
+ ["vurder","vurdere"],["evaluer","vurdere"],
+ ["dokumenter","dokumentere"],["planlegg","dokumentere"],["lag arbeidslogg","dokumentere"]
+];
+VERBS.sort((x,y)=>FORDER.indexOf(x[1])-FORDER.indexOf(y[1]));
+
+const QUIZ_BO=[
+ ["Jeg bruker hansker ___ jeg vil beskytte huden mot kjemikalier.",["fordi","derfor","men"],0,"«Fordi» viser årsak og starter en leddsetning."],
+ ["Det var glatt på byggeplassen. ___ brukte vi brodder.",["Derfor","Fordi","Selv om"],0,"«Derfor» viser følge. Legg merke til ordstillingen: Derfor + verb (brukte) + subjekt (vi)."],
+ ["Tre er lett, ___ betong er tungt.",["mens","derfor","for eksempel"],0,"«Mens» viser en motsetning mellom to ting som skjer eller gjelder samtidig."],
+ ["___ jeg hadde tatt av hjulet, sjekket jeg bremseskivene.",["Etter at","Så","Fordi"],0,"«Etter at» starter en leddsetning. Etter kommaet kommer verbet først: sjekket jeg."],
+ ["Jeg var veldig sliten. ___ fullførte jeg jobben.",["Likevel","Fordi","Hvis"],0,"«Likevel» viser at noe skjer selv om noe annet taler imot."],
+ ["___ strømmen ikke er slått av, kan du få støt.",["Hvis","Derfor","Men"],0,"«Hvis» viser en betingelse."],
+ ["Tre er et fornybart materiale. ___ er det lett å jobbe med.",["Dessuten","Mens","Selv om"],0,"«Dessuten» legger til et nytt argument."],
+ ["Vi kom for sent ___ trafikken.",["på grunn av","fordi","derfor"],0,"«På grunn av» står foran et substantiv (trafikken). «Fordi» må ha en hel setning etter seg."],
+ ["___ det regnet, jobbet vi ute hele dagen.",["Selv om","Likevel","Derfor"],0,"«Selv om» starter en leddsetning og viser motsetning."],
+ ["Kunden var fornøyd, ___ jeg var ikke helt fornøyd selv.",["men","fordi","hvis"],0,"«Men» binder sammen to helsetninger med motsetning."],
+ ["Jeg trenger verneutstyr, ___ hjelm, hansker og vernesko.",["for eksempel","derimot","derfor"],0,"«For eksempel» viser konkrete eksempler."],
+ ["___ vasker jeg hendene, og så tar jeg på hansker.",["Først","Til slutt","Selv om"],0,"«Først» viser det første steget i en rekkefølge."],
+ ["Det er stor mangel på fagarbeidere. ___ er det lett å få jobb etter fagbrevet.",["Dermed","Fordi","Selv om"],0,"«Dermed» viser en følge, akkurat som «derfor»."],
+ ["Jeg leste instruksjonene nøye ___ gjøre jobben riktig.",["for å","fordi","slik at"],0,"«For å» + verb i infinitiv viser formålet."],
+ ["___ mener jeg at fordelene er større enn ulempene.",["Alt i alt","For eksempel","Mens"],0,"«Alt i alt» brukes når du konkluderer."],
+ ["Elbiler har ikke eksos. ___ må de lades ofte på lange turer.",["På den andre siden","Dessuten","For eksempel"],0,"«På den andre siden» viser et motargument når du drøfter."]
+];
+const QUIZ_WO=[
+ ["Derfor er det viktig å bruke hjelm.","Derfor det er viktig å bruke hjelm.","«Derfor» står først. Da kommer verbet (er) på plass 2."],
+ ["Jeg bruker hansker fordi jeg ikke vil bli skadet.","Jeg bruker hansker fordi jeg vil ikke bli skadet.","Etter «fordi» kommer en leddsetning. Der står «ikke» før verbet."],
+ ["Hvis det regner, jobber vi inne.","Hvis det regner, vi jobber inne.","Leddsetningen står først. Da kommer verbet rett etter kommaet."],
+ ["I tillegg må vi rydde verkstedet.","I tillegg vi må rydde verkstedet.","«I tillegg» står først. Verbet (må) kommer på plass 2."],
+ ["Vi kom for sent på grunn av køen.","Vi kom for sent på grunn av det var kø.","«På grunn av» står foran et substantiv. Vil du ha en hel setning, bruker du «fordi»."],
+ ["Først vasker jeg hendene.","Først jeg vasker hendene.","«Først» står først. Verbet (vasker) kommer på plass 2."],
+ ["Selv om jeg var sliten, fullførte jeg jobben.","Selv om jeg var sliten, jeg fullførte jobben.","Leddsetningen står først. Verbet (fullførte) kommer rett etter kommaet."],
+ ["Jeg var sliten, men jeg fullførte jobben.","Jeg var sliten, men fullførte jeg jobben.","«Men» er en konjunksjon. Etter den kommer vanlig rekkefølge: subjekt + verb."],
+ ["Likevel ble kunden fornøyd.","Likevel kunden ble fornøyd.","«Likevel» står først. Verbet (ble) kommer på plass 2."],
+ ["Til slutt kontrollerte jeg arbeidet.","Til slutt jeg kontrollerte arbeidet.","«Til slutt» står først. Verbet (kontrollerte) kommer på plass 2."]
+];
+
+/* ---------------- STATE ---------------- */
+const store={get(k,d){try{const v=localStorage.getItem("ordbro."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("ordbro."+k,JSON.stringify(v))}catch(e){}}};
+let settings=store.get("settings",{lang:"ar",prog:PROGS[0]});
+let bank=store.get("bank",[]);
+let sample=null, tts=null;
+if(window.claude&&window.claude.use){
+  window.claude.use("sample").then(s=>{sample=s}).catch(()=>{});
+  window.claude.use("tts").then(t=>{tts=t}).catch(()=>{});
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lang=()=>LANGS.find(l=>l[0]===settings.lang)||LANGS[0];
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
+
+/* ---------------- SETTINGS ---------------- */
+$("#lang").innerHTML=LANGS.map(l=>`<option value="${l[0]}">${esc(l[1])}</option>`).join("");
+$("#prog").innerHTML=PROGS.map(p=>`<option>${esc(p)}</option>`).join("");
+$("#lang").value=settings.lang;$("#prog").value=settings.prog;
+$("#lang").onchange=e=>{settings.lang=e.target.value;store.set("settings",settings);updateLangLabels()};
+$("#prog").onchange=e=>{settings.prog=e.target.value;store.set("settings",settings);F.forEach(renderFn);buildQuiz();renderQuizShell();updateLangLabels();toast("Tekster og øvelser: "+settings.prog)};
+function updateLangLabels(){document.querySelectorAll("[data-langname]").forEach(el=>el.textContent=lang()[0]==="nb-enkel"?"enkel norsk":lang()[1].replace(/\s*\(.*\)/,""))}
+
+/* ---------------- TABS ---------------- */
+const TABS=[{id:"start",name:"Start"}].concat(F.map(f=>({id:f.id,name:f.name,c:f.c}))).concat([{id:"bindeord",name:"Bindeord"},{id:"ov",name:"Øv"},{id:"ordbank",name:"Min ordbank"}]);
+$("#tabrow").innerHTML=TABS.map(t=>`<button class="tab" role="tab" id="tab-${t.id}" aria-selected="false" style="${t.c?`--c:${t.c}`:""}" data-go="${t.id}"><span class="dot"></span>${esc(t.name)}</button>`).join("");
+$("#main").innerHTML=TABS.map(t=>`<section class="view${FMAP[t.id]?" fnv":""}" id="v-${t.id}" role="tabpanel" aria-labelledby="tab-${t.id}" style="${t.c?`--c:${t.c}`:""}"></section>`).join("");
+
+function go(id,push){
+  if(!TABS.find(t=>t.id===id))id="start";
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.go===id));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+id));
+  const tb=$("#tab-"+id);if(tb)tb.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  if(id==="ordbank")renderBank();
+  if(push!==false&&location.hash!=="#"+id){try{history.replaceState(null,"","#"+id)}catch(e){location.hash=id}}
+  window.scrollTo({top:0});
+}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){go(g.dataset.go)}});
+window.addEventListener("hashchange",()=>go(location.hash.slice(1)||"start",false));
+
+/* ---------------- RENDER: START ---------------- */
+function renderStart(){
+  $("#v-start").innerHTML=`
+  <div class="card">
+    <h2>Si det du kan – på norsk</h2>
+    <p>Her øver du på <b>setningsstartere</b> og <b>bindeord</b> som hjelper deg å skrive og snakke om faget ditt. Trykk på et ord for å høre det, lagre det eller få det forklart på <b data-langname></b>.</p>
+  </div>
+  <div class="card">
+    <h3>Hva står i oppgaven?</h3>
+    <p class="muted small">Finn ordet i oppgaveteksten, og trykk på det.</p>
+    <div class="verbs">${VERBS.map(v=>`<button class="verb" style="--c:${FMAP[v[1]].c}" data-go="${v[1]}"><b>${esc(v[0])}</b><span>→ ${FMAP[v[1]].name}</span></button>`).join("")}</div>
+  </div>
+  <div class="card">
+    <h3>Språkfunksjoner</h3>
+    <div class="fgrid">${F.map(f=>`<button class="fcard${f.dark?" dark-text":""}" style="--c:${f.c}" data-go="${f.id}"><b>${f.name}</b><span>${esc(f.short)}</span></button>`).join("")}
+    <button class="fcard" style="--c:#13222E" data-go="bindeord"><b>Bindeord</b><span>Alle ord + ordstilling</span></button></div>
+  </div>
+  <div class="card">
+    <h3>Slik bruker du appen</h3>
+    <div class="recipe" style="--c:var(--accent)"><span>Velg språk og program øverst</span><i>→</i><span>Velg en fane</span><i>→</i><span>Trykk på ord og setninger</span><i>→</i><span>Skriv selv og få tilbakemelding</span></div>
+  </div>
+  <details class="lp">
+    <summary>Om læreplanen</summary>
+    <p class="small muted">Norsk Vg2 yrkesfag (NOR01-08). Målet er at du skal kunne:</p>
+    <div class="aim" style="--c:var(--accent)"><q>${AIM.a6}</q></div>
+    <div class="aim" style="--c:var(--accent)"><q>${AIM.a7}</q></div>
+    <div class="aim" style="--c:var(--accent)"><q>${AIM.a11}</q></div>
+    <p class="small muted">I programfagene skal du også ofte planlegge, gjennomføre, dokumentere og vurdere arbeidsprosesser.</p>
+  </details>`;
+}
+
+/* ---------------- RENDER: FUNCTION ---------------- */
+function modelHTML(t){return esc(t).replace(/\[\[(.+?)\]\]/g,'<mark class="bo">$1</mark>').replace(/\{\{(.+?)\}\}/g,'<span class="ss">$1</span>')}
+function chipBO(k,f){const b=BOMAP[k];if(!b)return"";return `<button class="chip${isSaved(b.word)?" saved":""}" data-bo="${esc(k)}" ${f?`data-fn="${f.id}"`:""}>${esc(b.word)}</button>`}
+function renderFn(f){
+  const v=$("#v-"+f.id);
+  const task0=0;const m=getModel(f);
+  v.innerHTML=`
+  <div class="card hero${f.dark?" dark-text":""}">
+    <span class="eyebrow">Språkfunksjon</span>
+    <h2>${f.name}</h2>
+    <p class="def">${esc(f.def)}</p>
+    <div class="facts">
+      <div class="fact"><b>Du svarer på</b>${esc(f.qs)}</div>
+      <div class="fact"><b>Ord i oppgaven</b>${esc(f.words)}</div>
+    </div>
+    <div class="row"><button class="btn white" data-explainfn="${f.id}">Forklar på <span data-langname></span></button></div>
+  </div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><div><span class="eyebrow">Modelltekst · ${esc(m.prog)} · nivå ${m.lvl}</span><h3 style="font-size:20px">${esc(m.title)}</h3></div>
+      <label class="row small"><input type="checkbox" id="hl-${f.id}" checked> Vis markering</label></div>
+    <div class="seg" role="group" aria-label="Velg nivå på modellteksten"><button type="button" data-lvl="A2" aria-pressed="${m.lvl==='A2'}">A2 · enklere</button><button type="button" data-lvl="B1" aria-pressed="${m.lvl==='B1'}">B1 · mer avansert</button></div>
+    <div class="legend"><span><i style="background:color-mix(in srgb,${f.c} 30%,transparent)"></i>setningsstarter</span><span><i style="background:#FFE066"></i>bindeord</span></div>
+    <p class="model hl" id="model-${f.id}">${modelHTML(m.t)}</p>
+    <div class="row"><button class="btn ghost" data-speak="${f.id}">Lytt</button><button class="btn ghost" data-explainmodel="${f.id}">Forklar teksten på <span data-langname></span></button></div>
+    <div class="ai" id="mai-${f.id}"></div>
+  </div>
+  <div class="card">
+    <h3>Oppskrift</h3>
+    <div class="recipe">${f.recipe.map((r,i)=>`<span>${esc(r)}</span>${i<f.recipe.length-1?"<i>→</i>":""}`).join("")}</div>
+  </div>
+  <div class="card">
+    <h3 style="font-size:20px">Setningsstartere</h3>
+    <p class="small muted">Trykk for å høre, lagre eller få forklaring.</p>
+    ${f.groups.map(g=>`<div class="group"><h3>${esc(g.t)}</h3><div class="chips">${g.i.map(s=>`<button class="chip ss${isSaved(s)?" saved":""}" data-ss="${esc(s)}" data-fn="${f.id}">${esc(s)}</button>`).join("")}</div></div>`).join("")}
+  </div>
+  <div class="card">
+    <h3 style="font-size:20px">Viktige bindeord</h3>
+    <div class="chips">${f.bo.map(k=>chipBO(k,f)).join("")}</div>
+    <p class="small muted">Trykk på et ord for å se eksempel og ordstilling. <a href="#bindeord" data-go="bindeord">Se reglene</a></p>
+  </div>
+  <div class="card">
+    <h3 style="font-size:20px">Skriv selv</h3>
+    <div class="tasks" id="tasks-${f.id}">${getTasks(f).map((t,i)=>`<button class="task" aria-pressed="${i===task0}" data-task="${i}">${esc(t)}</button>`).join("")}</div>
+    <p class="small muted">Trykk på en starter for å sette den inn. Skriv så over «…».</p>
+    <div class="insert">${f.groups.flatMap(g=>g.i).map(s=>`<button class="chip ss" data-ins="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+    <label for="txt-${f.id}" class="small muted">Teksten din</label>
+    <textarea id="txt-${f.id}" placeholder="Skriv her …"></textarea>
+    <div class="row">
+      <button class="btn ghost" data-check="${f.id}">Sjekk teksten</button>
+      <button class="btn" data-feedback="${f.id}">Få tilbakemelding (KI)</button>
+    </div>
+    <div class="result" id="res-${f.id}"></div>
+    <div class="ai" id="fb-${f.id}"></div>
+  </div>
+  <details class="lp"><summary>Om læreplanen</summary><p class="small muted">Norsk Vg2 yrkesfag (NOR01-08). Målet er at du skal kunne:</p>${f.aims.map(a=>`<div class="aim"><q>${AIM[a]}</q></div>`).join("")}</details>`;
+  const ta=$("#txt-"+f.id);ta.value=store.get("draft-"+f.id,"");
+  ta.addEventListener("input",()=>store.set("draft-"+f.id,ta.value));
+  $("#hl-"+f.id).onchange=e=>$("#model-"+f.id).classList.toggle("hl",e.target.checked);
+  v.querySelectorAll("[data-task]").forEach(b=>b.onclick=()=>{v.querySelectorAll("[data-task]").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true")});
+  v.querySelectorAll("[data-ins]").forEach(b=>b.onclick=()=>insertStarter(ta,b.dataset.ins));
+}
+function insertStarter(ta,s){
+  const pos=ta.selectionStart??ta.value.length;const before=ta.value.slice(0,pos);const after=ta.value.slice(pos);
+  const pre=before&&!/\s$/.test(before)?" ":"";
+  ta.value=before+pre+s+" "+after;
+  const start=before.length+pre.length;const idx=s.indexOf("…");
+  ta.focus();
+  if(idx>=0)ta.setSelectionRange(start+idx,start+idx+1);else ta.setSelectionRange(start+s.length+1,start+s.length+1);
+  store.set("draft-"+ta.id.slice(4),ta.value);
+}
+
+/* ---------------- RENDER: BINDEORD ---------------- */
+function renderBindeord(){
+  $("#v-bindeord").innerHTML=`
+  <div class="card hero" style="--c:#13222E">
+    <span class="eyebrow">Tekstbinding</span>
+    <h2>Bindeord</h2>
+    <p class="def">Bindeord binder setninger sammen og viser leseren hvordan tankene henger sammen. Husk ordstillingen!</p>
+  </div>
+  <div class="card">
+    <h3 style="font-size:20px">4 regler for ordstilling</h3>
+    <div class="rules">
+      <div class="rule"><b>1. Adverb først → verbet på plass 2</b><span class="ex">Derfor <span class="v">er</span> det viktig.</span><span class="ex bad">Derfor det er viktig.</span><span class="small muted">Gjelder: derfor, likevel, i tillegg, først, så, til slutt …</span></div>
+      <div class="rule"><b>2. Leddsetning: «ikke» før verbet</b><span class="ex">… fordi jeg ikke <span class="v">har</span> tid.</span><span class="ex bad">… fordi jeg har ikke tid.</span><span class="small muted">Gjelder: fordi, hvis, når, selv om, at …</span></div>
+      <div class="rule"><b>3. Leddsetning først → verbet etter kommaet</b><span class="ex">Hvis det regner, <span class="v">jobber</span> vi inne.</span><span class="ex bad">Hvis det regner, vi jobber inne.</span></div>
+      <div class="rule"><b>4. Preposisjon + substantiv</b><span class="ex">på grunn av <u>regnet</u></span><span class="ex bad">på grunn av det regner</span><span class="small muted">Vil du ha en hel setning, bruk «fordi».</span></div>
+    </div>
+  </div>
+  ${BO.map(c=>`<div class="card"><div><h3>${esc(c.cat)}</h3><p class="small muted">${esc(c.d)}</p></div><div class="chips">${c.w.map(w=>chipBO(w[3]||w[0])).join("")}</div></div>`).join("")}
+  <details class="lp"><summary>Om læreplanen</summary><p class="small muted">Norsk Vg2 yrkesfag (NOR01-08). Målet er at du skal kunne:</p><div class="aim" style="--c:var(--accent)"><q>${AIM.a11}</q></div></details>`;
+}
+
+/* ---------------- QUIZ ---------------- */
+let qmode="bo", qs={list:[],i:0,score:0,answered:false};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function buildQuiz(){
+  if(qmode==="bo"){qs.list=shuffle(quizBO()).slice(0,10).map(q=>{const opts=shuffle(q[1].map((o,i)=>({o,ok:i===q[2]})));return{type:"bo",q:q[0],opts,ex:q[3]}})}
+  else if(qmode==="wo"){qs.list=shuffle(quizWO()).slice(0,8).map(q=>({type:"wo",q:"Hvilken setning er riktig?",opts:shuffle([{o:q[0],ok:true},{o:q[1],ok:false}]),ex:q[2]}))}
+  else{
+    const all=[];F.forEach(f=>f.groups.forEach(g=>g.i.forEach(s=>{if(!f.noq.includes(s))all.push({s,f})})));
+    qs.list=shuffle(all).slice(0,10).map(x=>{const others=shuffle(F.filter(f=>f.id!==x.f.id)).slice(0,3);return{type:"fn",q:`«${x.s}»`,sub:"Hvilken språkfunksjon passer best?",opts:shuffle([{o:x.f.name,ok:true}].concat(others.map(o=>({o:o.name,ok:false})))),ex:`«${x.s}» er en typisk starter når du skal ${x.f.name.toLowerCase()}. ${x.f.def}`}})
+  }
+  qs.i=0;qs.score=0;qs.answered=false;
+}
+function renderQuizShell(){
+  $("#v-ov").innerHTML=`
+  <div class="card">
+    <h2>Øv</h2>
+    <p class="small muted">Setningene er hentet fra <b>${esc(settings.prog)}</b>. Bytt program øverst.</p>
+    <div class="seg" role="group" aria-label="Velg øvelse">
+      <button data-qm="bo" aria-pressed="${qmode==="bo"}">Velg bindeord</button>
+      <button data-qm="wo" aria-pressed="${qmode==="wo"}">Ordstilling</button>
+      <button data-qm="fn" aria-pressed="${qmode==="fn"}">Hvilken funksjon?</button>
+    </div>
+  </div>
+  <div class="card" id="qcard"></div>`;
+  document.querySelectorAll("[data-qm]").forEach(b=>b.onclick=()=>{qmode=b.dataset.qm;buildQuiz();renderQuizShell()});
+  renderQ();
+}
+function renderQ(){
+  const el=$("#qcard");const n=qs.list.length;
+  if(qs.i>=n){
+    el.innerHTML=`<h3 style="font-size:22px">Ferdig!</h3><p class="score" style="font-size:20px">${qs.score} av ${n} riktige</p><div class="bar"><i style="width:${qs.score/n*100}%"></i></div><p class="muted">${qs.score===n?"Helt perfekt. Sterkt jobbet!":qs.score>=n*.7?"Veldig bra! Prøv en gang til for å bli enda sikrere.":"God trening. Les reglene i Bindeord-fanen og prøv igjen."}</p><div class="row"><button class="btn" id="qagain">Prøv igjen</button></div>`;
+    $("#qagain").onclick=()=>{buildQuiz();renderQ()};return;
+  }
+  const q=qs.list[qs.i];
+  const qtext=q.type==="bo"?esc(q.q).replace("___",'<span class="blank">&nbsp;</span>'):esc(q.q);
+  el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="score small muted">Spørsmål ${qs.i+1} av ${n}</span><span class="score small">${qs.score} riktige</span></div>
+  <div class="bar"><i style="width:${qs.i/n*100}%"></i></div>
+  ${q.sub?`<p class="muted">${esc(q.sub)}</p>`:""}
+  <p class="q">${qtext}</p>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-opt="${i}">${esc(o.o)}</button>`).join("")}</div>
+  <div class="result" id="qfb"></div>`;
+  qs.answered=false;
+  el.querySelectorAll("[data-opt]").forEach(b=>b.onclick=()=>{
+    if(qs.answered)return;qs.answered=true;
+    const o=q.opts[+b.dataset.opt];
+    el.querySelectorAll("[data-opt]").forEach((x,i)=>{if(q.opts[i].ok)x.classList.add("right")});
+    if(o.ok)qs.score++;else b.classList.add("wrong");
+    $("#qfb").innerHTML=`<p class="${o.ok?"ok":"warn"}"><b>${o.ok?"Riktig!":"Ikke helt."}</b></p><p>${esc(q.ex)}</p><div class="row"><button class="btn" id="qnext">${qs.i+1<n?"Neste":"Se resultat"}</button>${!o.ok?`<button class="btn ghost" id="qhelp">Forklar på <span data-langname></span></button>`:""}</div><div class="ai" id="qai"></div>`;
+    updateLangLabels();
+    $("#qnext").onclick=()=>{qs.i++;renderQ()};
+    const h=$("#qhelp");if(h)h.onclick=()=>ask(`En elev på yrkesfag i videregående skole øver på norsk grammatikk. Oppgaven var: ${q.sub||""} ${q.q}. Riktig svar er: «${q.opts.find(x=>x.ok).o}». Eleven valgte: «${o.o}». Forklaring på norsk: ${q.ex}\nForklar kort og vennlig hvorfor svaret er riktig. ${langInstr()} Ren tekst uten markdown, maks 6 korte linjer.`,$("#qai"),"quick");
+  });
+}
+
+/* ---------------- ORDBANK ---------------- */
+function isSaved(t){return bank.some(b=>b.t===t)}
+function toggleSave(t,meta){if(isSaved(t)){bank=bank.filter(b=>b.t!==t);toast("Fjernet fra ordbanken")}else{bank.push(Object.assign({t},meta));toast("Lagret i ordbanken")}store.set("bank",bank);refreshSavedMarks()}
+function refreshSavedMarks(){document.querySelectorAll("[data-ss]").forEach(b=>b.classList.toggle("saved",isSaved(b.dataset.ss)));document.querySelectorAll("[data-bo]").forEach(b=>{const x=BOMAP[b.dataset.bo];b.classList.toggle("saved",x&&isSaved(x.word))})}
+function renderBank(){
+  const el=$("#v-ordbank");
+  el.innerHTML=`<div class="card"><h2>Min ordbank</h2><p class="muted">Ord og setningsstartere du har lagret. De lagres bare på denne enheten.</p>
+  ${bank.length?`<div class="bank">${bank.map((b,i)=>`<div class="bitem" style="--c:${b.c||"var(--accent)"}"><div><b>${esc(b.t)}</b><div class="small muted">${esc(b.label||"")}</div></div><div class="row"><button data-open="${i}">Åpne</button><button data-del="${i}">Fjern</button></div></div>`).join("")}</div>
+  <div class="row"><button class="btn ghost" id="copyall">Kopier alle</button></div>`:`<div class="result"><p>Ordbanken er tom. Trykk på en setningsstarter eller et bindeord, og velg <b>Lagre</b>.</p></div>`}</div>`;
+  el.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{bank.splice(+b.dataset.del,1);store.set("bank",bank);renderBank();refreshSavedMarks()});
+  el.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const x=bank[+b.dataset.open];if(x.kind==="bo")openBO(x.key);else openSS(x.t,x.fn)});
+  const ca=$("#copyall");if(ca)ca.onclick=()=>copy(bank.map(b=>b.t).join("\n"));
+}
+
+/* ---------------- SHEET ---------------- */
+function openSheet(html){$("#sheetBody").innerHTML=html;$("#sheet").classList.add("on");$("#sheet").setAttribute("aria-hidden","false");updateLangLabels();const f=$("#sheet .close");if(f)f.focus()}
+function closeSheet(){$("#sheet").classList.remove("on");$("#sheet").setAttribute("aria-hidden","true");try{if(tts)tts.stop();else if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeSheet);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+function gt(text){const g=lang()[3];if(!g)return"";return `<a class="btn ghost" href="https://translate.google.com/?sl=no&tl=${g}&text=${encodeURIComponent(text)}&op=translate" target="_blank" rel="noopener">Google Oversetter</a>`}
+function sheetActions(text){return `<div class="row"><button class="btn ghost" id="sh-speak">Lytt</button><button class="btn ghost" id="sh-save">${isSaved(text)?"Fjern fra ordbank":"Lagre"}</button><button class="btn ghost" id="sh-copy">Kopier</button></div>
+<div class="row"><button class="btn" id="sh-ai">Forklar på <span data-langname></span></button>${gt(text.replace(/…/g,"..."))}</div><div class="ai" id="sh-out"></div>`}
+const SEQ="Først … . Så … . Til slutt … .";
+const SEQEX=["Først måler jeg veggen. Så kutter jeg platene. Til slutt skrur jeg dem fast.","Først slår jeg av strømmen. Så måler jeg at kursen er spenningsløs. Til slutt kobler jeg til ledningene.","Først vasker jeg hendene. Så forklarer jeg beboeren hva jeg skal gjøre. Til slutt skriver jeg i journalen.","Først vasker jeg håret. Så klipper jeg. Til slutt sjekker jeg resultatet i speilet.","Først tegner jeg mønsteret. Så klipper jeg ut stoffet. Til slutt syr jeg delene sammen.","Først lager vi et manus. Så filmer vi. Til slutt redigerer vi filmen.","Først sjekker jeg kjedebremsen. Så fyller jeg drivstoff. Til slutt starter jeg motorsagen.","Først veier jeg ingrediensene. Så elter jeg deigen. Til slutt steker jeg brødene.","Først teller jeg varene. Så sjekker jeg at ingenting er skadet. Til slutt setter jeg varene i hyllene.","Først løsner jeg hjulboltene. Så jekker jeg opp bilen. Til slutt tar jeg av hjulet."];
+function seqBox(){const ex=SEQEX[progIndex()];return `<div class="result"><p><b>Eksempel fra ${esc(settings.prog)}:</b></p><p>${esc(ex).replace(/(Først|Så|Til slutt) (\S+)/g,'$1 <span class="v">$2</span>')}</p><p class="small"><b>Husk:</b> Etter «først», «så» og «til slutt» kommer verbet på plass 2.</p></div>`}
+function openSS(s,fid){
+  const f=FMAP[fid];
+  openSheet(`<span class="eyebrow" style="color:${f?f.c:"inherit"}">Setningsstarter${f?" · "+f.name:""}</span><p class="big">${esc(s)}</p>${s===SEQ?seqBox():(f?`<p class="muted">Brukes når du skal <b>${f.name.toLowerCase()}</b>: ${esc(f.def)}</p>`:"")}${sheetActions(s)}`);
+  wireSheet(s,{kind:"ss",fn:fid,c:f&&f.c,label:f?f.name:""},()=>`Forklar setningsstarteren «${s}»${f?`, som brukes når man skal ${f.name.toLowerCase()} (${f.def})`:""}.`,s===SEQ?SEQEX[progIndex()]:null);
+}
+function openBO(k){
+  const b=BOMAP[k];if(!b)return;const T=TYPES[b.type];
+  openSheet(`<span class="eyebrow">Bindeord · ${esc(b.cat)}</span><p class="big">${esc(b.word)}</p>
+  <div class="result"><p><b>Eksempel:</b> ${esc(b.ex)}</p><p><b>${T.n} – ${T.s}:</b> ${esc(T.r)}</p><p class="small">${T.ex}</p></div>${sheetActions(b.word)}`);
+  wireSheet(b.word,{kind:"bo",key:k,label:"Bindeord · "+b.cat},()=>`Forklar bindeordet «${b.word}» (kategori: ${b.cat}; ordklasse: ${T.n}). Eksempel: «${b.ex}».`,b.ex);
+}
+function wireSheet(text,meta,promptFn,speakText){
+  $("#sh-speak").onclick=()=>speak(speakText?text.replace(/…/g,"")+". "+speakText:text.replace(/…/g,""));
+  $("#sh-save").onclick=e=>{toggleSave(text,meta);e.target.textContent=isSaved(text)?"Fjern fra ordbank":"Lagre"};
+  $("#sh-copy").onclick=()=>copy(text);
+  $("#sh-ai").onclick=()=>ask(`Du hjelper en minoritetsspråklig elev på yrkesfag i videregående skole i Norge. Utdanningsprogram: ${settings.prog}. ${promptFn()}
+${langInstr()}
+Format: ren tekst uten markdown, korte linjer:
+1) Oversettelse eller kort betydning.
+2) Når bruker vi det? (1–2 setninger)
+3) To eksempelsetninger på norsk fra ${settings.prog}, hver fulgt av oversettelse.
+4) Ett kort tips om ordstilling hvis det er viktig.`,$("#sh-out"),"quick");
+}
+document.addEventListener("click",e=>{
+  const ss=e.target.closest("[data-ss]");if(ss){openSS(ss.dataset.ss,ss.dataset.fn);return}
+  const bo=e.target.closest("[data-bo]");if(bo){openBO(bo.dataset.bo);return}
+  const ef=e.target.closest("[data-explainfn]");if(ef){const f=FMAP[ef.dataset.explainfn];openSheet(`<span class="eyebrow" style="color:${f.c}">Språkfunksjon</span><p class="big">${f.name}</p><p>${esc(f.def)}</p><div class="ai" id="sh-out"></div>`);
+    ask(`Du hjelper en minoritetsspråklig elev på yrkesfag (${settings.prog}) i videregående skole i Norge. Forklar hva det betyr å «${f.name.toLowerCase()}» i en skoleoppgave. Norsk forklaring: ${f.def} Eleven svarer på: ${f.qs} Oppskrift: ${f.recipe.join(" → ")}.
+${langInstr()}
+Format: ren tekst uten markdown, korte linjer. Ta med: hva ordet betyr, hvordan teksten bygges opp (oppskriften), og tre nyttige norske setningsstartere med oversettelse. Gi ett kort eksempel fra ${settings.prog}.`,$("#sh-out"),"default");return}
+  const em=e.target.closest("[data-explainmodel]");if(em){const f=FMAP[em.dataset.explainmodel];const md=getModel(f);const plain=md.t.replace(/\[\[|\]\]|\{\{|\}\}/g,"");
+    ask(`En minoritetsspråklig elev på yrkesfag leser denne norske modellteksten om «${md.title}» (utdanningsprogram: ${md.prog}, språknivå ${md.lvl}) (språkfunksjon: ${f.name}):\n"${plain}"\n${langInstr()}\nGi først en kort oversettelse av hele teksten. Forklar så 4–6 vanskelige ord (norsk ord = forklaring). Ren tekst uten markdown, korte linjer.`,$("#mai-"+f.id),"default");return}
+  const lv=e.target.closest("[data-lvl]");if(lv){settings.level=lv.dataset.lvl;store.set("settings",settings);const cur=location.hash.slice(1);F.forEach(renderFn);updateLangLabels();const mc=document.getElementById("model-"+cur);if(mc)mc.scrollIntoView({block:"center"});toast("Modelltekster på nivå "+settings.level);return}
+  const sp=e.target.closest("[data-speak]");if(sp){const f=FMAP[sp.dataset.speak];speak(getModel(f).t.replace(/\[\[|\]\]|\{\{|\}\}/g,""));return}
+  const ck=e.target.closest("[data-check]");if(ck){checkText(FMAP[ck.dataset.check]);return}
+  const fb=e.target.closest("[data-feedback]");if(fb){feedback(FMAP[fb.dataset.feedback]);return}
+});
+$("#fab").onclick=()=>{
+  const cur=(location.hash.slice(1))||"start";const f=FMAP[cur];
+  openSheet(`<span class="eyebrow">Hjelp på mitt språk</span><p class="big">Spør om hva du vil</p><p class="muted small">Skriv på ditt eget språk eller på norsk. Du får svar på <b data-langname></b>.</p>
+  <label for="helpq" class="small muted">Spørsmålet ditt</label><textarea id="helpq" style="min-height:90px" placeholder="F.eks.: Hva er forskjellen på «fordi» og «derfor»?"></textarea>
+  <div class="row"><button class="btn" id="helpgo">Send</button></div><div class="ai" id="sh-out"></div>`);
+  $("#helpgo").onclick=()=>{const q=$("#helpq").value.trim();if(!q){toast("Skriv et spørsmål først");return}
+    ask(`Du er en vennlig og tålmodig norsklærer for minoritetsspråklige elever på yrkesfag i videregående skole i Norge (utdanningsprogram: ${settings.prog}). Eleven øver på setningsstartere og bindeord${f?`, nå med språkfunksjonen «${f.name}»`:""}.
+Elevens spørsmål: """${q}"""
+${langInstr()} Bruk norske eksempler der det hjelper, med oversettelse. Ren tekst uten markdown, maks 12 korte linjer. Skriv aldri hele oppgaver for eleven; gi hjelp og eksempler slik at eleven kan skrive selv.`,$("#sh-out"),"default")};
+};
+
+/* ---------------- AI ---------------- */
+function langInstr(){const l=lang();return l[0]==="nb-enkel"?"Skriv svaret på veldig enkel norsk (nivå A2), med korte setninger.":`Skriv forklaringen på ${l[2]} (${l[1]}). Behold norske ord og eksempelsetninger på norsk, og sett oversettelsen til ${l[2]} under hver av dem.`}
+function renderAI(el,text){el.innerHTML=text.split(/\n+/).filter(x=>x.trim()).map(l=>`<p dir="auto">${esc(l).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^#+\s*/,"")}</p>`).join("")}
+let aiBusy=false;
+async function ask(prompt,el,tier){
+  if(!sample){el.innerHTML=`<p>KI-hjelp er ikke tilgjengelig her akkurat nå.</p><p class="small muted">Bruk «Google Oversetter»-knappen, eller spør læreren din.</p>`;return}
+  if(aiBusy){toast("Vent litt – jeg svarer på forrige spørsmål");return}
+  aiBusy=true;el.innerHTML=`<p class="muted">Tenker …</p>`;
+  try{
+    const r=await sample(prompt,{modelTier:tier||"quick",onText:({text})=>{if(text&&text!=="Thinking...")renderAI(el,text)}});
+    renderAI(el,r.text||"");
+  }catch(err){
+    if(err&&err.code==="not_granted")el.innerHTML=`<p>KI-hjelp er slått av. Du kan bruke «Google Oversetter» i stedet.</p>`;
+    else if(err&&err.code==="rate_limited")el.innerHTML=`<p>For mange spørsmål på kort tid. Vent et minutt og prøv igjen.</p>`;
+    else el.innerHTML=`<p>Noe gikk galt. Prøv igjen om litt.</p>`;
+  }finally{aiBusy=false}
+}
+
+/* ---------------- SPEAK / COPY ---------------- */
+async function speak(text){
+  if(tts){try{await tts.speak(text,{language:"nb"});return}catch(e){if(e&&e.code==="busy")return}}
+  try{
+    if(!window.speechSynthesis)throw 0;
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang="nb-NO";u.rate=.9;
+    const v=speechSynthesis.getVoices().find(v=>/^(nb|no|nn)/i.test(v.lang));if(v)u.voice=v;
+    speechSynthesis.speak(u);
+  }catch(e){toast("Opplesning er ikke tilgjengelig her")}
+}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast("Kopiert")}catch(e){toast("Kunne ikke kopiere")}}
+
+/* ---------------- TEXT CHECK (offline) ---------------- */
+const L="A-Za-zÆØÅæøåÉéÜüÖöÄä";
+function hasWord(text,w){
+  if(w.includes("…")){const [a,b]=w.split("…").map(x=>x.trim());return new RegExp(`(^|[^${L}])${a}[^${L}].*[^${L}]${b}([^${L}]|$)`,"i").test(text)}
+  return new RegExp(`(^|[^${L}])${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}([^${L}]|$)`,"i").test(text);
+}
+function checkText(f){
+  const text=$("#txt-"+f.id).value.trim();const out=$("#res-"+f.id);
+  if(!text){out.innerHTML=`<p>Skriv litt først, så sjekker jeg teksten.</p>`;return}
+  const words=text.split(/\s+/).length;const sents=text.split(/[.!?]+/).filter(s=>s.trim()).length;
+  const bos=[...new Set(Object.values(BOMAP).filter(b=>hasWord(text,b.word)).map(b=>b.word))];
+  const starters=[];const low=text.toLowerCase();
+  F.forEach(fn=>fn.groups.forEach(g=>g.i.forEach(s=>{const seg=s.split("…").map(x=>x.trim()).sort((a,b)=>b.length-a.length)[0];if(seg.length>=5&&low.includes(seg.toLowerCase())&&!starters.includes(s))starters.push(s)})));
+  const own=f.groups.flatMap(g=>g.i).filter(s=>starters.includes(s));
+  const warns=[];
+  const advs="Derfor|Dessuten|I tillegg|Likevel|Først|Så|Etterpå|Til slutt|Dermed|Heldigvis|Dessverre|Samtidig|Etter hvert|Alt i alt|Samlet sett|Kort sagt|Neste gang|Underveis|For eksempel|Med andre ord|På den ene siden|På den andre siden|For det første|For det andre|Egentlig|Altså";
+  const re=new RegExp(`(^|[.!?]\\s+)(${advs})\\s+(jeg|du|han|hun|vi|dere|de|det|den|man|kunden|eleven|bilen|arbeidet)\\s+([${L}]+)`,"g");
+  let m;while((m=re.exec(text))){warns.push(`«${m[2]} ${m[3]} ${m[4]}» → «${m[2]} ${m[4]} ${m[3]}». Etter «${m[2]}» skal verbet stå på plass 2.`)}
+  const re2=new RegExp(`(fordi|hvis|når|selv om|at|siden|ettersom|om)\\s+(jeg|du|han|hun|vi|dere|de|det|man)\\s+(er|har|vil|kan|skal|må|var|hadde|kunne|ville|skulle|måtte|liker|vet)\\s+ikke`,"gi");
+  while((m=re2.exec(text))){warns.push(`«${m[1]} ${m[2]} ${m[3]} ikke» → «${m[1]} ${m[2]} ikke ${m[3]}». I leddsetninger står «ikke» før verbet.`)}
+  const re3=/på grunn av\s+(jeg|du|han|hun|vi|de|det|man)\s+([a-zæøå]+)/gi;
+  while((m=re3.exec(text))){warns.push(`«på grunn av ${m[1]} ${m[2]}»: etter «på grunn av» kommer et substantiv. Bruk «fordi» foran en hel setning.`)}
+  out.innerHTML=`<p><b>${words} ord · ${sents} setninger</b></p>
+  <p>${own.length?`<span class="ok"><b>Setningsstartere for ${f.name.toLowerCase()}:</b></span> ${own.map(esc).join(" · ")}`:`<span class="warn"><b>Du har ikke brukt startere for ${f.name.toLowerCase()} ennå.</b></span> Prøv for eksempel «${esc(f.groups[0].i[0])}».`}</p>
+  <p>${bos.length?`<span class="ok"><b>Bindeord (${bos.length}):</b></span> ${bos.map(esc).join(", ")}`:`<span class="warn"><b>Ingen bindeord funnet.</b></span> Prøv: ${f.bo.slice(0,4).map(k=>BOMAP[k]?BOMAP[k].word:k).join(", ")}.`}</p>
+  ${warns.length?`<p class="warn"><b>Sjekk ordstillingen:</b></p>${warns.map(w=>`<p>${esc(w)}</p>`).join("")}`:`<p class="ok">Jeg fant ingen vanlige ordstillingsfeil.</p>`}
+  ${bos.length<3?`<p class="small muted">Mål: minst 3 forskjellige bindeord.</p>`:""}`;
+}
+function feedback(f){
+  const text=$("#txt-"+f.id).value.trim();const el=$("#fb-"+f.id);
+  if(!text){el.innerHTML=`<p>Skriv litt først, så kan du få tilbakemelding.</p>`;return}
+  const ti=+(document.querySelector(`#tasks-${f.id} [aria-pressed="true"]`)||{dataset:{task:0}}).dataset.task;
+  const l=lang();
+  ask(`Du er en vennlig norsklærer for minoritetsspråklige elever på yrkesfag i videregående skole i Norge. Utdanningsprogram: ${settings.prog}.
+Eleven øver på språkfunksjonen «${f.name}» (${f.def}) og på setningsstartere og bindeord.
+Oppgave: ${getTasks(f)[ti]}
+Elevens tekst: """${text}"""
+Eleven øver på nivå ${level()}. Gi tilbakemelding på enkel norsk tilpasset nivå ${level()}, ren tekst uten markdown, korte linjer:
+1) To ting som er bra.
+2) Setningsstartere og bindeord: hvilke eleven brukte, og to nye forslag som passer til «${f.name}».
+3) Inntil tre språkfeil, særlig ordstilling. Vis: feil → riktig.
+4) Ett råd for å gjøre teksten mer lik en god «${f.name.toLowerCase()}»-tekst.
+Skriv ikke om hele teksten.${l[0]!=="nb-enkel"?`\nTil slutt: skriv «På ${l[2]}:» og gi en kort oppsummering av rådene på ${l[2]}.`:""}`,el,"default");
+}
+
+/* ---------------- INIT ---------------- */
+renderStart();F.forEach(renderFn);renderBindeord();buildQuiz();renderQuizShell();renderBank();
+updateLangLabels();
+go((location.hash.slice(1))||"start",false);
+</script>
+</body>
+</html>

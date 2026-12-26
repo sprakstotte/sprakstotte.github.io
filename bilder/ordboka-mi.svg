@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="320" viewBox="0 0 560 320">
+  <rect width="560" height="320" rx="20" fill="#ffd23f"/>
+  <rect x="40" y="40" width="72" height="72" rx="16" fill="#14213d"/>
+  <text x="76" y="94" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#ffd23f" text-anchor="middle">Å</text>
+  <text x="40" y="178" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="700" fill="#14213d">Ordboka mi</text>
+  <text x="40" y="218" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#14213d" opacity="0.85">Si eller skriv ordet på morsmålet – få det</text>
+  <text x="40" y="246" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="21" fill="#14213d" opacity="0.85">norske ordet med alle bøyningsformer.</text>
+  <rect x="40" y="268" width="128" height="1" fill="#14213d" opacity="0"/>
+  <text x="520" y="88" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2" fill="#14213d" opacity="0.6" text-anchor="end">ORDBOK</text>
+  <g transform="translate(436,256)">
+    <rect width="84" height="36" rx="18" fill="#14213d"/>
+    <text x="34" y="24" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#ffffff" text-anchor="middle">Åpne</text>
+    <path d="M58 18h14M66 12l6 6-6 6" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

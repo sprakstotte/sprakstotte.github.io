@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f4c5c"/>
+      <stop offset="1" stop-color="#16697a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="20" fill="url(#bg)"/>
+  <!-- dekorative bokser til høyre, som lapper på en tavle -->
+  <g opacity="0.95">
+    <rect x="845" y="48" width="130" height="92" rx="12" fill="#ffd23f"/>
+    <rect x="990" y="48" width="160" height="92" rx="12" fill="#ffffff" opacity="0.16"/>
+    <rect x="845" y="155" width="90" height="92" rx="12" fill="#ffffff" opacity="0.16"/>
+    <rect x="950" y="155" width="200" height="92" rx="12" fill="#ff7a59"/>
+    <text x="910" y="108" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="44" font-weight="800" fill="#14213d" text-anchor="middle">Å</text>
+    <rect x="1012" y="78" width="80" height="8" rx="4" fill="#ffffff" opacity="0.55"/>
+    <rect x="1012" y="96" width="115" height="8" rx="4" fill="#ffffff" opacity="0.35"/>
+    <rect x="972" y="186" width="120" height="8" rx="4" fill="#ffffff" opacity="0.8"/>
+    <rect x="972" y="204" width="150" height="8" rx="4" fill="#ffffff" opacity="0.55"/>
+    <rect x="868" y="186" width="44" height="8" rx="4" fill="#ffffff" opacity="0.5"/>
+    <rect x="868" y="204" width="30" height="8" rx="4" fill="#ffffff" opacity="0.35"/>
+  </g>
+  <text x="64" y="82" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="3" fill="#ffd23f">LÆRINGSRESSURSER</text>
+  <text x="62" y="158" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="68" font-weight="700" fill="#ffffff">Språkstøtte</text>
+  <text x="64" y="206" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#d7e8ec">Verktøy og ressurser for elever som trenger</text>
+  <text x="64" y="238" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" fill="#d7e8ec">ekstra støtte i norsk. Trykk på en boks for å åpne.</text>
+</svg>
