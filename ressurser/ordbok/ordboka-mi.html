@@ -511,12 +511,15 @@ const EN_LIKT={eight:'ate',one:'won',red:'read',new:'knew',blue:'blew',through:'
 // Engelske ord som høres like ut (ate/eight): mikrofonen kan ikke skille dem, så vis det andre som «Mente du»
 // Motsatt vei: «ate» kan også være «eight», «won» kan være «one» osv.
 const EN_LIKT_BAK={ate:'eight',won:'one',read:'red',knew:'new',blew:'blue',threw:'through',wore:'war',heard:'herd',rode:'road',write:'right',led:'lead',sent:'cent',passed:'past',missed:'mist',bored:'board',caught:'court',guessed:'guest',allowed:'aloud'};
+// Flere ord med lik uttale. Alle i samme gruppe foreslås for hverandre
+const EN_LYD=['buy bye by','see sea','meet meat','son sun','week weak','hear here','know no','our hour','two too to','four for','flour flower','wait weight','wood would','tail tale','sale sail','eye i','pair pear','plane plain','steel steal','brake break','hole whole','piece peace','wear where','male mail','bean been','cell sell','dear deer','hair hare','heel heal','stairs stares','waist waste','which witch'].map(g=>g.split(' '));
+const likLyd=h=>EN_LYD.filter(g=>g.includes(h)).flatMap(g=>g.filter(x=>x!==h));
 let hort=[];
 async function search(raw,alts,keep,mik){
   hort=[];
   if(mik&&src!=='no'&&lang==='en'){
     let h=nopunct(String(raw||'').trim()).toLowerCase(); if(/^\d+$/.test(h)&&EN_TALL[+h])raw=h=EN_TALL[+h];
-    hort=[...new Set([EN_LIKT[h]||EN_LIKT_BAK[h],...(alts||[]).map(a=>String(a||'').toLowerCase()).filter(a=>avstand(a,h)<=(h.length>=7?2:1))])].filter(a=>a&&a!==h&&/^[a-z]{2,}$/.test(a)).slice(0,3);
+    hort=[...new Set([...likLyd(h),EN_LIKT[h],EN_LIKT_BAK[h],...(alts||[]).map(a=>String(a||'').toLowerCase()).filter(a=>avstand(a,h)<=(h.length>=7?2:1))])].filter(a=>a&&a!==h&&/^[a-z]{2,}$/.test(a)).slice(0,3);
   }
   clearTimeout(autoT);
   alts=(alts||[]).filter(Boolean);
