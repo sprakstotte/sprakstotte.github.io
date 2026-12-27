@@ -564,10 +564,26 @@ const GLANG={fa:'fa-AF','rw-kb':'rw',tl:'tl',ku:'ku',kyk:'ceb'};
 const gcode=l=>GLANG[l]||l;
 // Oversettelse: Google først. Hvis Google er sperret eller ikke svarer (skjer på noen nettverk), brukes MyMemory.
 let googleOK=true, googleVent=0;
+// Husk svarene, så samme ord ikke spør på nytt. Google-svar lagres på enheten i 60 dager (høyst 400), MyMemory-svar bare til siden lukkes.
+const HUSK_TID=60*864e5, HUSK_MAKS=400, underveis=new Map(), huskNaa=new Map();
+const husk=new Map((l=>Array.isArray(l)?l.filter(x=>Array.isArray(x)&&x[1]&&x[1].r&&Date.now()-x[1].d<HUSK_TID):[])(store.get('ob-husk',[])));
 async function gtrans(text,sl,tl){
+  const k=sl+'|'+tl+'|'+text, h=husk.get(k)||huskNaa.get(k);
+  if(h)return h.r;
+  if(underveis.has(k))return underveis.get(k);
+  const lov=gtransHent(text,sl,tl).then(({r,google})=>{
+    if(r&&r.main){
+      if(google){husk.set(k,{r,d:Date.now()});while(husk.size>HUSK_MAKS)husk.delete(husk.keys().next().value);store.set('ob-husk',[...husk])}
+      else huskNaa.set(k,{r});
+    }
+    return r}).finally(()=>underveis.delete(k));
+  underveis.set(k,lov);
+  return lov;
+}
+async function gtransHent(text,sl,tl){
   if(!googleOK&&Date.now()>googleVent)googleOK=true;
-  if(googleOK){try{return await gtransGoogle(text,sl==='nn'?'no':sl,tl==='nn'?'no':tl)}catch(e){if(!/gt 400/.test(e&&e.message)){googleOK=false;googleVent=Date.now()+60000}}}
-  return mmtrans(text,sl,tl);
+  if(googleOK){try{return {r:await gtransGoogle(text,sl==='nn'?'no':sl,tl==='nn'?'no':tl),google:true}}catch(e){if(!/gt 400/.test(e&&e.message)){googleOK=false;googleVent=Date.now()+60000}}}
+  return {r:await mmtrans(text,sl,tl),google:false};
 }
 async function mmtrans(text,sl,tl){
   const c=x=>x==='auto'?'autodetect':x==='no'?'nb':String(x).split('-')[0];
@@ -914,12 +930,7 @@ async function apiSearch(word,alts,my){
         if(o&&word===word.toLowerCase())o=o.charAt(0).toLowerCase()+o.slice(1);
         x.oversettelse=o;
       }
-      if(x.eksempel){
-        let out='';
-        const r3=await gtrans(x.eksempel,tl,ml).catch(()=>null); out=r3?r3.main:'';
-        if(out&&x.oversettelse&&!x.vis){const kj=invis(x.oversettelse).toLowerCase().replace(/^(to|a|an|the)\s+/,'');const st=kj.length>4?kj.slice(0,kj.length-2):kj;if(st&&!out.toLowerCase().includes(st))out+=' ('+x.ord+' = '+x.oversettelse+')'}
-        x.eksempel_oversatt=out;
-      }
+      x._oversett={fra:tl,til:ml}; // eksempelsetningen oversettes først når treffet vises
     }));
     if(gammel())return;
     const sortert=etterFrekvens(treff,x=>x.ord);if(!fromNorsk){const hoved=t&&t.main?clean(t.main):'';const nær=x=>{const o=x.ord.toLowerCase();return o===hoved?0:x.ordklasse==='verb'&&o===verbHoved?1:begge&&x.ordklasse==='substantiv'&&o===nnOrd(begge.s)?1:2};sortert.sort((a,b)=>(!!b.vis-!!a.vis)||(nær(a)-nær(b)))}if(fromNorsk){const w0=clean(word),onsk=/^(en|ei|et|ein|eit)\s/i.test(word)?'substantiv':/^å\s/i.test(word)?'verb':'',p=x=>onsk&&x.ordklasse===onsk&&x.ord.toLowerCase()===w0?-1:x.ord.toLowerCase()===w0?(x.a2||!/^(substantiv|verb|adjektiv)$/.test(x.ordklasse)?0:2):x.vis&&(x.a2||rangOrd(x.ord)<300)?1:3;sortert.sort((a,b)=>p(a)-p(b))}
@@ -965,6 +976,17 @@ const kNavn=k=>KNAVN[k]||(k?k.charAt(0).toUpperCase()+k.slice(1):'Annet');
 const ogListe=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
 const liten=o=>{o=String(o||'');return lang==='de'?o:o.charAt(0).toLocaleLowerCase()+o.slice(1)};
 const visOrd=x=>{const k=klasse(x);if(k==='verb')return /^å\s/.test(x.ord)?x.ord:'å '+x.ord;if(k==='substantiv'&&x.boying&&x.boying.entall_ubestemt)return x.boying.entall_ubestemt;return x.ord};
+// Oversett eksempelsetningen når eleven ser treffet, ikke for alle treff på forhånd
+async function oversettEksempel(x){
+  if(!x||!x.eksempel||x.eksempel_oversatt||!x._oversett||x._henter)return;
+  x._henter=true;
+  const r3=await gtrans(x.eksempel,x._oversett.fra,x._oversett.til).catch(()=>null);
+  x._henter=false;
+  let out=r3?r3.main:''; if(!out)return;
+  if(x.oversettelse&&!x.vis){const kj=invis(x.oversettelse).toLowerCase().replace(/^(to|a|an|the)\s+/,'');const st=kj.length>4?kj.slice(0,kj.length-2):kj;if(st&&!out.toLowerCase().includes(st))out+=' ('+x.ord+' = '+x.oversettelse+')'}
+  x.eksempel_oversatt=out;
+  if(result&&result.treff[pick]===x){const p=document.querySelector('#main .ex .t');if(p)p.textContent=out}
+}
 function render(){
   const T=result.treff, kl=[...new Set(T.map(klasse))], flere=kl.length>1;
   if(kv&&!kl.includes(kv))kv=null;
@@ -1002,6 +1024,7 @@ function render(){
       <span>${result.kildeOrdbok?(t.a2?(mal==='nn'?(t.egetEks?'Forklaringa og dømet er skrivne på A2-nivå. Bøyinga er frå Nynorskordboka.':'Forklaringa er skriven på A2-nivå. Bøying og døme er frå Nynorskordboka.')+' Omsettinga er frå '+(googleOK?'Google Omsetjar':'MyMemory')+'.':(t.egetEks?'Forklaringen og eksempelet er skrevet på A2-nivå. Bøyningen er fra Bokmålsordboka.':'Forklaringen er skrevet på A2-nivå. Bøyning og eksempel er fra Bokmålsordboka.')+' Oversettelsen er fra '+(googleOK?'Google Oversetter':'MyMemory')+'.'):'Bøyning, forklaring og eksempel er fra Bokmålsordboka/Nynorskordboka. Oversettelsen er fra '+(googleOK?'Google Oversetter':'MyMemory')+'.'):'Svarene er laget av KI og kan ha feil.'} <a href="https://ordbokene.no/nob/${mal}/${encodeURIComponent(t.ord)}" target="_blank" rel="noopener">Sjekk i Ordbøkene</a></span>
     </div>
   </article>${tabs}`;
+  oversettEksempel(t);
 }
 $('main').addEventListener('keydown',e=>{const f=e.target.closest('td[data-say]');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();say(f.dataset.say)}});
 $('main').addEventListener('click',e=>{
