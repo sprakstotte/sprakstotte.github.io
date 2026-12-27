@@ -470,6 +470,12 @@ const EN_FORTID=new Set('used went gone bought brought wrote written ate eaten d
 const EN_BASE=Object.fromEntries('saw:see seen:see went:go gone:go ate:eat eaten:eat bought:buy brought:bring wrote:write written:write drank:drink spoke:speak spoken:speak knew:know known:know took:take taken:take gave:give given:give came:come became:become began:begin begun:begin broke:break broken:break chose:choose chosen:choose did:do done:do drove:drive driven:drive flew:fly flown:fly forgot:forget forgotten:forget got:get had:have heard:hear kept:keep learnt:learn lost:lose made:make met:meet paid:pay ran:run said:say sang:sing sat:sit sent:send slept:sleep sold:sell stole:steal stolen:steal swam:swim taught:teach threw:throw thrown:throw told:tell understood:understand was:be were:be woke:wake won:win wore:wear worn:wear felt:feel found:find fell:fall thought:think stood:stand built:build caught:catch drew:draw drawn:draw grew:grow grown:grow held:hold hid:hide rode:ride rose:rise shot:shoot spent:spend blew:blow'.split(' ').map(p=>p.split(':')));
 const EN_TVETYDIG=new Set(['saw','felt','rose','shot','spoke','thought']);
 const BM_NN={se:'sjå',være:'vere',gjøre:'gjere',komme:'kome',spise:'ete',si:'seie',vite:'vite',jobbe:'jobbe',kjøpe:'kjøpe',lese:'lese',begynne:'byrje',velge:'velje',selge:'selje',fortelle:'fortelje',høre:'høyre',kjøre:'køyre',sove:'sove',miste:'miste',bli:'bli',leke:'leike',lage:'lage',svømme:'symje',stjele:'stele',våkne:'vakne',glemme:'gløyme',tenke:'tenkje',like:'like',elske:'elske',hete:'heite',vise:'vise',trenge:'trenge',reise:'reise',bruke:'bruke'};
+// Vanlige engelske ord som er både substantiv og verb: ord:substantiv:verb. Sikrer at begge vises (train -> et tog / å trene), også når oversettelsen gir få forslag
+const EN_BEGGE=Object.fromEntries('train:tog:trene practice:praksis:øve work:arbeid:jobbe help:hjelp:hjelpe answer:svar:svare question:spørsmål:spørre drink:drikke:drikke dream:drøm:drømme dance:dans:danse walk:tur:gå visit:besøk:besøke travel:reise:reise call:samtale:ringe smoke:røyk:røyke rain:regn:regne snow:snø:snø paint:maling:male cook:kokk:lage love:kjærlighet:elske hope:håp:håpe order:bestilling:bestille change:endring:endre cut:kutt:kutte wash:vask:vaske repair:reparasjon:reparere measure:mål:måle'.split(' ').map(p=>{const [e,s,v]=p.split(':');return [e,{s,v}]}));
+const BM_NN_EKSTRA={drøm:'draum',drømme:'drøyme',kjærlighet:'kjærleik',spørre:'spørje',måle:'måle'};
+const nnOrd=w=>mal==='nn'?(BM_NN[w]||BM_NN_EKSTRA[w]||w):w;
+// Antall bokstaver som skiller to ord (train/brain = 1, train/friend = 4)
+function avstand(a,b){let f=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(f[j]+1,n[j-1]+1,f[j-1]+(a[i-1]===b[j-1]?0:1));f=n}return f[b.length]}
 // Hvilken bøyd form er w av oppslagsordet? (gikk -> preteritum, biler -> ubestemt form flertall, større -> komparativ)
 function formNavn(x,w,utenImp){
   if(!w||w===x.ord.toLowerCase())return '';
@@ -500,7 +506,7 @@ async function search(raw,alts,keep,mik){
   hort=[];
   if(mik&&src!=='no'&&lang==='en'){
     let h=nopunct(String(raw||'').trim()).toLowerCase(); if(/^\d+$/.test(h)&&EN_TALL[+h])raw=h=EN_TALL[+h];
-    hort=[...new Set([EN_LIKT[h]||EN_LIKT_BAK[h],...(alts||[]).map(a=>String(a||'').toLowerCase())])].filter(a=>a&&a!==h&&/^[a-z]{2,}$/.test(a)).slice(0,3);
+    hort=[...new Set([EN_LIKT[h]||EN_LIKT_BAK[h],...(alts||[]).map(a=>String(a||'').toLowerCase()).filter(a=>avstand(a,h)<=(h.length>=7?2:1))])].filter(a=>a&&a!==h&&/^[a-z]{2,}$/.test(a)).slice(0,3);
   }
   clearTimeout(autoT);
   alts=(alts||[]).filter(Boolean);
@@ -739,6 +745,9 @@ async function apiSearch(word,alts,my){
     // 1. Hvilket språk? Oversett til norsk.
     let cands=[], fromNorsk=false;
     let t=kilde==='no'?null:await gtrans(word,ml,tl).catch(()=>null);
+    const begge=kilde!=='no'&&ml==='en'?EN_BEGGE[word.toLowerCase()]:null;
+    if(begge&&(!t||!t.main||clean(t.main)===clean(word)))t={main:nnOrd(begge.s),alts:[],src:'en',fix:''};
+    let verbHoved='';
     // Hvis Google ikke oversatte (ordet er kanskje på et annet språk, f.eks. engelsk): la Google finne språket selv
     // Ordet ble ikke oversatt: er det kanskje et norsk ord (f.eks. fagord som «bunnsvill» skrevet med engelsk valgt)?
     if(kilde!=='no'&&(!t||!t.main||clean(t.main)===clean(word))){
@@ -756,6 +765,8 @@ async function apiSearch(word,alts,my){
     if(kilde!=='no'&&!fromNorsk&&ml==='en'&&!/\s/.test(word)){
       const tv=await gtrans('to '+word,'en',tl).catch(()=>null);
       if(tv)[tv.main,...tv.alts].map(clean).filter(c=>c&&!c.includes(' ')).reverse().forEach(c=>{cands.splice(1,0,c)});
+      if(tv&&!erEnFortid(word)&&!clean(tv.main).includes(' '))verbHoved=nnOrd(clean(tv.main));
+      if(begge){verbHoved=nnOrd(begge.v);cands.splice(1,0,verbHoved,nnOrd(begge.s))}
     }
     // Nynorsk: Google gir ofte feil ord for engelske fortidsformer. Gå via bokmål (worked -> jobbet -> jobbe)
     let baseLem='';
@@ -911,7 +922,7 @@ async function apiSearch(word,alts,my){
       }
     }));
     if(gammel())return;
-    const sortert=etterFrekvens(treff,x=>x.ord);if(!fromNorsk){const hoved=t&&t.main?clean(t.main):'';sortert.sort((a,b)=>(!!b.vis-!!a.vis)||((b.ord.toLowerCase()===hoved)-(a.ord.toLowerCase()===hoved)))}if(fromNorsk){const w0=clean(word),onsk=/^(en|ei|et|ein|eit)\s/i.test(word)?'substantiv':/^å\s/i.test(word)?'verb':'',p=x=>onsk&&x.ordklasse===onsk&&x.ord.toLowerCase()===w0?-1:x.ord.toLowerCase()===w0?(x.a2||!/^(substantiv|verb|adjektiv)$/.test(x.ordklasse)?0:2):x.vis&&(x.a2||rangOrd(x.ord)<300)?1:3;sortert.sort((a,b)=>p(a)-p(b))}
+    const sortert=etterFrekvens(treff,x=>x.ord);if(!fromNorsk){const hoved=t&&t.main?clean(t.main):'';const nær=x=>{const o=x.ord.toLowerCase();return o===hoved?0:x.ordklasse==='verb'&&o===verbHoved?1:begge&&x.ordklasse==='substantiv'&&o===nnOrd(begge.s)?1:2};sortert.sort((a,b)=>(!!b.vis-!!a.vis)||(nær(a)-nær(b)))}if(fromNorsk){const w0=clean(word),onsk=/^(en|ei|et|ein|eit)\s/i.test(word)?'substantiv':/^å\s/i.test(word)?'verb':'',p=x=>onsk&&x.ordklasse===onsk&&x.ord.toLowerCase()===w0?-1:x.ord.toLowerCase()===w0?(x.a2||!/^(substantiv|verb|adjektiv)$/.test(x.ordklasse)?0:2):x.vis&&(x.a2||rangOrd(x.ord)<300)?1:3;sortert.sort((a,b)=>p(a)-p(b))}
     result={fraNorsk:fromNorsk,kilde:word,treff:sortert,kildeOrdbok:true,sug:(usedSug&&usedSug.toLowerCase()!==clean(word)?usedSug:''),forslag:[...new Set([...hort,...a2Sug.slice(0,2),...(ekstra.length?[]:etterFrekvens(sugList.filter(x=>x!==usedSug&&!hort.includes(x)&&x.toLowerCase()!==word.toLowerCase())))])].slice(0,4)};pick=0;render();
   }catch(e){if(!gammel())showOffline(word,true)}
 }
