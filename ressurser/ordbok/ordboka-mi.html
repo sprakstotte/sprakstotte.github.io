@@ -470,6 +470,14 @@ const EN_FORTID=new Set('used went gone bought brought wrote written ate eaten d
 const EN_BASE=Object.fromEntries('saw:see seen:see went:go gone:go ate:eat eaten:eat bought:buy brought:bring wrote:write written:write drank:drink spoke:speak spoken:speak knew:know known:know took:take taken:take gave:give given:give came:come became:become began:begin begun:begin broke:break broken:break chose:choose chosen:choose did:do done:do drove:drive driven:drive flew:fly flown:fly forgot:forget forgotten:forget got:get had:have heard:hear kept:keep learnt:learn lost:lose made:make met:meet paid:pay ran:run said:say sang:sing sat:sit sent:send slept:sleep sold:sell stole:steal stolen:steal swam:swim taught:teach threw:throw thrown:throw told:tell understood:understand was:be were:be woke:wake won:win wore:wear worn:wear felt:feel found:find fell:fall thought:think stood:stand built:build caught:catch drew:draw drawn:draw grew:grow grown:grow held:hold hid:hide rode:ride rose:rise shot:shoot spent:spend blew:blow'.split(' ').map(p=>p.split(':')));
 const EN_TVETYDIG=new Set(['saw','felt','rose','shot','spoke','thought']);
 const BM_NN={se:'sjå',være:'vere',gjøre:'gjere',komme:'kome',spise:'ete',si:'seie',vite:'vite',jobbe:'jobbe',kjøpe:'kjøpe',lese:'lese',begynne:'byrje',velge:'velje',selge:'selje',fortelle:'fortelje',høre:'høyre',kjøre:'køyre',sove:'sove',miste:'miste',bli:'bli',leke:'leike',lage:'lage',svømme:'symje',stjele:'stele',våkne:'vakne',glemme:'gløyme',tenke:'tenkje',like:'like',elske:'elske',hete:'heite',vise:'vise',trenge:'trenge',reise:'reise',bruke:'bruke'};
+// Uttrykk på flere ord («ha det», «god morgen») vises samlet. Del bare når det er ett innholdsord pluss småord («øve på» -> øve)
+const SMAAORD=new Set('på i av til opp ned ut inn med om for over fra ved seg'.split(' '));
+const TOMME=new Set('ha være vere få ta gjøre gjere gå stå komme kome bli det den de som så vær ver en ei et ein eit min mi mitt'.split(' '));
+const deler=c=>{const o=c.split(/\s+/);if(o.length<2)return [];const inn=o.filter(w=>!SMAAORD.has(w));return inn.length===1&&inn[0]===o[0]&&!TOMME.has(o[0])&&o[0].length>2?[o[0]]:[]};
+const FRASER={'ha det':'noe vi sier når vi går fra noen','ha det bra':'noe vi sier når vi går fra noen','god morgen':'noe vi sier når vi møter noen om morgenen','god kveld':'noe vi sier når vi møter noen om kvelden','god natt':'noe vi sier før vi skal sove','vær så snill':'noe vi sier når vi ber om noe på en høflig måte','vær så god':'noe vi sier når vi gir noe til noen','tusen takk':'noe vi sier når vi er veldig glade for hjelp eller en gave'};
+const FRASER_NN={'ha det':'noko vi seier når vi går frå nokon','ha det bra':'noko vi seier når vi går frå nokon','god morgon':'noko vi seier når vi møter nokon om morgonen','god kveld':'noko vi seier når vi møter nokon om kvelden','god natt':'noko vi seier før vi skal sove','ver så snill':'noko vi seier når vi bed om noko på ein høfleg måte','ver så god':'noko vi seier når vi gir noko til nokon','tusen takk':'noko vi seier når vi er veldig glade for hjelp eller ei gåve'};
+const NN_FRASE={'god morgen':'god morgon','vær så snill':'ver så snill','vær så god':'ver så god'};
+const fraseTreff=f=>{if(mal==='nn')f=NN_FRASE[f]||f;return {ord:f,ordklasse:'uttrykk',kjonn:'',forklaring:(mal==='nn'?FRASER_NN:FRASER)[f]||'',boying:{grunnform:f},eksempel:'',eksempel_oversatt:'',oversettelse:'',valgfrie_former:false}};
 // Vanlige engelske ord som er både substantiv og verb: ord:substantiv:verb. Sikrer at begge vises (train -> et tog / å trene), også når oversettelsen gir få forslag
 const EN_BEGGE=Object.fromEntries('train:tog:trene practice:praksis:øve work:arbeid:jobbe help:hjelp:hjelpe answer:svar:svare question:spørsmål:spørre drink:drikke:drikke dream:drøm:drømme dance:dans:danse walk:tur:gå visit:besøk:besøke travel:reise:reise call:samtale:ringe smoke:røyk:røyke rain:regn:regne snow:snø:snø paint:maling:male cook:kokk:lage love:kjærlighet:elske hope:håp:håpe order:bestilling:bestille change:endring:endre cut:kutt:kutte wash:vask:vaske repair:reparasjon:reparere measure:mål:måle'.split(' ').map(p=>{const [e,s,v]=p.split(':');return [e,{s,v}]}));
 const BM_NN_EKSTRA={drøm:'draum',drømme:'drøyme',kjærlighet:'kjærleik',spørre:'spørje',måle:'måle'};
@@ -605,7 +613,11 @@ async function mmtrans(text,sl,tl){
   const det=sl==='auto'?String(m0&&m0.source||'').split('-')[0].toLowerCase():sl;
   return {main,alts:alts.slice(0,4),src:det,fix:''};
 }
+// Prøv én gang til ved kortvarig nettfeil, men ikke når Google har sagt nei
 async function gtransGoogle(text,sl,tl){
+  try{return await gtransGoogle1(text,sl,tl)}catch(e){if(/^gt /.test(e&&e.message))throw e;await new Promise(r=>setTimeout(r,500));return gtransGoogle1(text,sl,tl)}
+}
+async function gtransGoogle1(text,sl,tl){
   const u='https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&dt=bd&dt=qca&sl='+encodeURIComponent(sl)+'&tl='+encodeURIComponent(tl)+'&q='+encodeURIComponent(text);
   const res=await fetch(u); if(!res.ok)throw new Error('gt '+res.status);
   const d=await res.json();
@@ -674,7 +686,7 @@ function buildTreff(a){
   const aa=t=>wc==='verb'&&t&&!/^å\s/i.test(t)?'å '+t:t;
   let synT=syn&&syn.t?(wc==='verb'?syn.t.split(/,\s*/).map(aa).join(', '):syn.t):'';
   // Ordbokas forklaringer er ofte for vanskelige for A2: vis bare korte forklaringer, ellers bare synonym
-  let base=main?aa(main.t):''; if(base.split(' ').length>(base.includes(',')?6:8))base='';
+  let base=main&&/\p{L}{2}/u.test(main.t)?aa(main.t):''; if(base.split(' ').length>(base.includes(',')?6:8))base='';
   const erMots=t=>/^(motsatt|jf\.?)\s/i.test(t);
   const synListe=e=>(wc==='verb'?e.t.split(/,\s*/).map(aa):e.t.split(/,\s*/)).map(x=>x.trim()).filter(Boolean);
   const refs=o.expl.filter(e=>e.refs&&e.t);
@@ -796,7 +808,7 @@ async function apiSearch(word,alts,my){
     }catch(e){}}
     const oversatt=kilde==='no'||!!(t&&t.main);
     // Flere ord i svaret fra Google: prøv også hvert ord
-    cands=cands.flatMap(c=>c.includes(' ')?[c,...c.split(' ').filter(w=>w.length>2)]:[c]);
+    cands=cands.flatMap(c=>c.includes(' ')?[c,...deler(c)]:[c]);
     cands=[...new Set(cands.filter(Boolean))].slice(0,8);
     // 2. Slå opp i Ordbøkene
     const ids=[];
@@ -811,7 +823,7 @@ async function apiSearch(word,alts,my){
     // Prøv automatisk språkgjenkjenning hvis ingenting ble funnet
     if(!ids.length){
       const ta=await gtrans(word,'auto',tl).catch(()=>null);
-      if(ta&&(kilde!=='no'||!/^(no|nb|nn)$/.test(ta.src))){if(kilde==='no')fromNorsk=false; for(const c of [ta.main,...ta.alts].map(clean).flatMap(c=>c.includes(' ')?[c,...c.split(' ').filter(w=>w.length>2)]:[c]).filter(Boolean)){ try{(await ordbok(dict,c)).forEach(id=>{if(ids.length<3&&!ids.includes(id))ids.push(id)})}catch(e){} if(ids.length)break } }
+      if(ta&&(kilde!=='no'||!/^(no|nb|nn)$/.test(ta.src))){if(kilde==='no')fromNorsk=false; for(const c of [ta.main,...ta.alts].map(clean).flatMap(c=>c.includes(' ')?[c,...deler(c)]:[c]).filter(Boolean)){ try{(await ordbok(dict,c)).forEach(id=>{if(ids.length<3&&!ids.includes(id))ids.push(id)})}catch(e){} if(ids.length)break } }
     }
     // Morsmål: prøv de andre forslagene fra mikrofonen
     if(!ids.length && kilde!=='no'){
@@ -833,6 +845,8 @@ async function apiSearch(word,alts,my){
     }catch(e){} }
     // Ikke gjett norske ord ut fra stavemåten til et ord på et annet språk (f.eks. «work» -> «workshop»)
     const ekstra=ids.length?[]:a2Treff([...new Set([clean(word),...cands])]);
+    const frase=!fromNorsk&&kilde!=='no'&&t&&t.main?clean(t.main):'';
+    if(/\s/.test(frase)&&frase.split(/\s+/).length<=5&&!deler(frase).length&&!ekstra.some(x=>x.ord===frase))ekstra.unshift(fraseTreff(frase));
     if(!ids.length&&!ekstra.length&&(kilde==='no'||fromNorsk||oversatt)){
       for(const c of cands.slice(0,2)){ try{
         const sr=await fetch('https://ord.uib.no/api/suggest?q='+encodeURIComponent(c)+'&dict='+dict+'&n=3&include=efis'); const sj=await sr.json();
@@ -840,7 +854,7 @@ async function apiSearch(word,alts,my){
         for(const sgg of list.slice(0,2)){ const got=await ordbok(dict,sgg).catch(()=>[]); if(got.length){got.slice(0,3).forEach(id=>ids.push(id));usedSug=sgg;break} }
       }catch(e){} if(ids.length)break }
     }
-    if(!ids.length && !fromNorsk){ try{(await ordbok(dict,clean(word))).slice(0,3).forEach(id=>ids.push(id));if(ids.length)fromNorsk=true}catch(e){} }
+    if(!ids.length && !ekstra.length && !fromNorsk){ try{(await ordbok(dict,clean(word))).slice(0,3).forEach(id=>ids.push(id));if(ids.length)fromNorsk=true}catch(e){} }
     if(gammel())return;
     if(!ids.length&&!ekstra.length&&!oversatt){showOffline(word);return}
     if(!ids.length&&!ekstra.length){notFound(word,[...new Set([...hort,...sugList])]);return}
@@ -918,7 +932,7 @@ async function apiSearch(word,alts,my){
     const visElevord=!fromNorsk&&!usedSug&&!/\s/.test(word);
     // 3. Oversett tilbake til morsmålet
     await Promise.all(treff.map(async(x,i)=>{
-      if((x.vis&&!fromNorsk)||((i===0||visElevord)&&!fromNorsk&&!(fortid&&x.ordklasse==='verb')))x.oversettelse=word;
+      if(x.ordklasse==='uttrykk'||(x.vis&&!fromNorsk)||((i===0||visElevord)&&!fromNorsk&&!(fortid&&x.ordklasse==='verb')))x.oversettelse=word;
       else{
         const pre=x.ordklasse==='verb'?'å ':x.ordklasse==='substantiv'?((x.boying.entall_ubestemt||'').split(' ')[0]+' '):'';
         const ctx=(x.forklaring||'').replace(/\s*\(synonym.*$/,'').slice(0,90);
@@ -933,7 +947,7 @@ async function apiSearch(word,alts,my){
       x._oversett={fra:tl,til:ml}; // eksempelsetningen oversettes først når treffet vises
     }));
     if(gammel())return;
-    const sortert=etterFrekvens(treff,x=>x.ord);if(!fromNorsk){const hoved=t&&t.main?clean(t.main):'';const nær=x=>{const o=x.ord.toLowerCase();return o===hoved?0:x.ordklasse==='verb'&&o===verbHoved?1:begge&&x.ordklasse==='substantiv'&&o===nnOrd(begge.s)?1:2};sortert.sort((a,b)=>(!!b.vis-!!a.vis)||(nær(a)-nær(b)))}if(fromNorsk){const w0=clean(word),onsk=/^(en|ei|et|ein|eit)\s/i.test(word)?'substantiv':/^å\s/i.test(word)?'verb':'',p=x=>onsk&&x.ordklasse===onsk&&x.ord.toLowerCase()===w0?-1:x.ord.toLowerCase()===w0?(x.a2||!/^(substantiv|verb|adjektiv)$/.test(x.ordklasse)?0:2):x.vis&&(x.a2||rangOrd(x.ord)<300)?1:3;sortert.sort((a,b)=>p(a)-p(b))}
+    const sortert=etterFrekvens(treff,x=>x.ord);if(!fromNorsk){const hoved=t&&t.main?clean(t.main):'';const nær=x=>{const o=x.ord.toLowerCase();return o===hoved||x.ordklasse==='uttrykk'?0:x.ordklasse==='verb'&&o===verbHoved?1:begge&&x.ordklasse==='substantiv'&&o===nnOrd(begge.s)?1:2};sortert.sort((a,b)=>(!!b.vis-!!a.vis)||(nær(a)-nær(b)))}if(fromNorsk){const w0=clean(word),onsk=/^(en|ei|et|ein|eit)\s/i.test(word)?'substantiv':/^å\s/i.test(word)?'verb':'',p=x=>onsk&&x.ordklasse===onsk&&x.ord.toLowerCase()===w0?-1:x.ord.toLowerCase()===w0?(x.a2||!/^(substantiv|verb|adjektiv)$/.test(x.ordklasse)?0:2):x.vis&&(x.a2||rangOrd(x.ord)<300)?1:3;sortert.sort((a,b)=>p(a)-p(b))}
     result={fraNorsk:fromNorsk,kilde:word,treff:sortert,kildeOrdbok:true,sug:(usedSug&&usedSug.toLowerCase()!==clean(word)?usedSug:''),forslag:[...new Set([...hort,...a2Sug.slice(0,2),...(ekstra.length?[]:etterFrekvens(sugList.filter(x=>x!==usedSug&&!hort.includes(x)&&x.toLowerCase()!==word.toLowerCase())))])].slice(0,4)};pick=0;render();
   }catch(e){if(!gammel())showOffline(word,true)}
 }
@@ -1017,11 +1031,11 @@ function render(){
     ${t.vis?`<p class="def"><b>${esc(t.visForm)}</b> av <b>${esc(visOrd(t))}</b></p>`:''}
     ${t.forklaring?`<p class="def">${esc(/^verb/i.test(t.ordklasse||'')&&!/^(å|samme som:?|motsatt av|se også)\s/i.test(t.forklaring)?'å '+t.forklaring.charAt(0).toLowerCase()+t.forklaring.slice(1):t.forklaring)}</p>`:''}
     <div class="meta"><span class="chip">${esc(t.ordklasse)}</span>${t.kjonn?`<span class="chip alt">${esc(t.kjonn)}</span>`:''}<span class="chip alt">${malNavn()}</span></div>
-    <div class="boy"><h3>Bøyning</h3>${forms}<p class="tip">Trykk på en form for å høre den.</p>${t.valgfrie_former===true?`<p class="opt">Ordet har <b>flere riktige former</b>. <a href="https://ordbokene.no/nob/${mal}/${encodeURIComponent(t.ord)}" target="_blank" rel="noopener">Se alle</a></p>`:''}</div>
+    <div class="boy"><h3>${t.ordklasse==='uttrykk'?'Uttrykk':'Bøyning'}</h3>${forms}<p class="tip">Trykk på en form for å høre den.</p>${t.valgfrie_former===true?`<p class="opt">Ordet har <b>flere riktige former</b>. <a href="https://ordbokene.no/nob/${mal}/${encodeURIComponent(t.ord)}" target="_blank" rel="noopener">Se alle</a></p>`:''}</div>
     ${t.eksempel?`<div class="ex"><p><b>${esc(t.eksempel)}</b></p><p class="t" dir="auto">${esc(t.eksempel_oversatt||'')}</p></div>`:''}
     <div class="foot">
       <button class="save" id="save">${saved?'✓ Lagret':'+ Lagre i ordene mine'}</button>
-      <span>${result.kildeOrdbok?(t.a2?(mal==='nn'?(t.egetEks?'Forklaringa og dømet er skrivne på A2-nivå. Bøyinga er frå Nynorskordboka.':'Forklaringa er skriven på A2-nivå. Bøying og døme er frå Nynorskordboka.')+' Omsettinga er frå '+(googleOK?'Google Omsetjar':'MyMemory')+'.':(t.egetEks?'Forklaringen og eksempelet er skrevet på A2-nivå. Bøyningen er fra Bokmålsordboka.':'Forklaringen er skrevet på A2-nivå. Bøyning og eksempel er fra Bokmålsordboka.')+' Oversettelsen er fra '+(googleOK?'Google Oversetter':'MyMemory')+'.'):'Bøyning, forklaring og eksempel er fra Bokmålsordboka/Nynorskordboka. Oversettelsen er fra '+(googleOK?'Google Oversetter':'MyMemory')+'.'):'Svarene er laget av KI og kan ha feil.'} <a href="https://ordbokene.no/nob/${mal}/${encodeURIComponent(t.ord)}" target="_blank" rel="noopener">Sjekk i Ordbøkene</a></span>
+      <span>${result.kildeOrdbok?(t.ordklasse==='uttrykk'?(mal==='nn'?'Omsettinga er frå ':'Oversettelsen er fra ')+(googleOK?(mal==='nn'?'Google Omsetjar':'Google Oversetter'):'MyMemory')+'.':t.a2?(mal==='nn'?(t.egetEks?'Forklaringa og dømet er skrivne på A2-nivå. Bøyinga er frå Nynorskordboka.':'Forklaringa er skriven på A2-nivå. Bøying og døme er frå Nynorskordboka.')+' Omsettinga er frå '+(googleOK?'Google Omsetjar':'MyMemory')+'.':(t.egetEks?'Forklaringen og eksempelet er skrevet på A2-nivå. Bøyningen er fra Bokmålsordboka.':'Forklaringen er skrevet på A2-nivå. Bøyning og eksempel er fra Bokmålsordboka.')+' Oversettelsen er fra '+(googleOK?'Google Oversetter':'MyMemory')+'.'):'Bøyning, forklaring og eksempel er fra Bokmålsordboka/Nynorskordboka. Oversettelsen er fra '+(googleOK?'Google Oversetter':'MyMemory')+'.'):'Svarene er laget av KI og kan ha feil.'} <a href="https://ordbokene.no/nob/${mal}/${encodeURIComponent(t.ord)}" target="_blank" rel="noopener">Sjekk i Ordbøkene</a></span>
     </div>
   </article>${tabs}`;
   oversettEksempel(t);
