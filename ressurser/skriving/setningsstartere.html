@@ -200,8 +200,34 @@ if(window.claude&&window.claude.use){
 const INTRO="Hva skal du gjøre i oppgaven? Velg en boks, så får du setningsstartere som hjelper deg å skrive og snakke.";
 
 /* ---------- oversettelse ---------- */
+// Oversett én tekst med Google Translate, uten å forlate appen (samme løsning som i Skrivestøtte i yrkesfag)
+async function fetchGoogle(text,l){
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),10000);
+  try{
+    const r=await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=no&tl=${encodeURIComponent(GT[l]||l)}&dt=t&q=${encodeURIComponent(text)}`,{signal:ctl.signal});
+    if(!r.ok)throw new Error("HTTP "+r.status);
+    return (await r.json())[0].map(x=>x[0]||"").join("").trim();
+  }finally{clearTimeout(timer)}
+}
+let gFailed=false;
+async function translateGoogle(list){
+  if(busy)return false;
+  const l=lang,need=[...new Set(list)].filter(s=>!trRaw(s));
+  gFailed=false;
+  if(!need.length)return true;
+  busy=true;setStatus(true);
+  const queue=[...need];let failed=0;
+  const worker=async()=>{while(queue.length){const s=queue.shift();
+    try{const v=await fetchGoogle(s,l);if(!v)throw new Error("tom");(cache[l]=cache[l]||{})[s]=v}catch(e){failed++;if(failed>=3)queue.length=0}}};
+  await Promise.all([worker(),worker(),worker(),worker()]);
+  store.set("tr",cache);busy=false;setStatus(false);
+  if(lang!==l)return false;
+  if(failed){gFailed=true;toast("Noe ble ikke oversatt. Prøv igjen.")}
+  return need.some(s=>trRaw(s));
+}
 async function translate(list){
-  if(!lang||!sample)return false;
+  if(!lang)return false;
+  if(!sample)return translateGoogle(list);
   const need=[...new Set(list)].filter(s=>!trRaw(s));
   if(!need.length)return true;
   if(busy)return false;busy=true;setStatus(true);
@@ -218,8 +244,7 @@ function setStatus(on){document.querySelectorAll(".trbtn").forEach(b=>{b.disable
 function langShort(){return L()[1].replace(/\s*\(.*\)/,"")}
 function trBar(list){
   const on=showTr[vid()];
-  if(!sample){return `<div class="trbar"><a class="btn ghost trbtn" href="${lang?gurl(list.join("\n")):"#"}" ${lang?'target="_blank" rel="noopener"':'data-needlang'}>${svg(IC.globe)} Oversett${lang?" til "+esc(langShort()):""}</a>${lang?'<span class="small">Åpner Google Oversetter</span>':""}</div>`}
-  return `<div class="trbar"><button class="btn ${on?"ghost":""} trbtn" type="button" data-tr>${svg(IC.globe)} ${on?"Skjul oversettelse":"Oversett"+(lang?" til "+esc(langShort()):"")}</button>${on?'<span class="small">Oversatt med KI. Kan ha feil.</span>':""}</div>`;
+  return `<div class="trbar"><button class="btn ${on?"ghost":""} trbtn" type="button" data-tr>${svg(IC.globe)} ${on?"Skjul oversettelse":"Oversett"+(lang?" til "+esc(langShort()):"")}</button>${on?`<span class="small">Oversatt med ${sample?"KI":"Google"}. Kan ha feil.</span>`:""}${gFailed&&lang&&!sample?`<a class="small" href="${gurl(list.join("\n"))}" target="_blank" rel="noopener">Åpne i Google Oversetter</a>`:""}</div>`;
 }
 function gurl(t){return`https://translate.google.com/?sl=no&tl=${GT[lang]||lang}&text=${encodeURIComponent(t.replace(/…/g,"..."))}&op=translate`}
 
@@ -306,14 +331,13 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-rec]")){toggleRec();return}
   const dl=e.target.closest("[data-del]");if(dl){const i=+dl.dataset.del;URL.revokeObjectURL(takes[i].url);takes.splice(i,1);$("#takes").innerHTML=takesHTML();return}
   if(e.target.closest("[data-tr]")){toggleTr();return}
-  const nl=e.target.closest("[data-needlang]");if(nl){e.preventDefault();toast("Velg språket ditt øverst først");$("#lang").focus();return}
   const s=e.target.closest("[data-say]");if(s){say(s.dataset.say);return}
   const c=e.target.closest("[data-copy]");if(c){copy(c.dataset.copy);return}
 });
 window.addEventListener("hashchange",()=>go(location.hash.slice(1)));
 $("#lang").innerHTML=LANGS.map(l=>`<option value="${l[0]}">${esc(l[1])}</option>`).join("");
 $("#lang").value=lang;
-$("#lang").onchange=e=>{lang=e.target.value;store.set("lang",lang);showTr={};rerender()};
+$("#lang").onchange=e=>{lang=e.target.value;store.set("lang",lang);showTr={};gFailed=false;rerender()};
 go(location.hash.slice(1));
 </script>
 </body>
