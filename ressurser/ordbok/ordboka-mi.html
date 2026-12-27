@@ -416,7 +416,7 @@ ${src==='no'?'Ordet er på NORSK (bokmål eller nynorsk). Tolk det som et norsk 
 VIKTIG: Les ordet bokstav for bokstav. Ikke bland det med norske ord som ligner (f.eks. «male» ≠ «måle», «lese» ≠ «løse», «for» ≠ «får», «sove» ≠ «søve»). Hvert treff skal være nøyaktig dette ordet (eller grunnformen av det), og "oversettelse" skal være oversettelsen av akkurat den betydningen som står i "forklaring" (f.eks. «male»: ett treff med betydningen «å gi farge med pensel» = paint, og et eget treff med betydningen «å knuse til pulver», som å male kaffe = grind. Aldri «measure», som er «måle»).
 Hvis ordet ikke finnes på ${langName()}, men er et ord på et annet språk (f.eks. engelsk «work»), bruk det likevel og finn det norske ordet. Svar aldri med tom treffliste hvis ordet finnes på et hvilket som helst språk.
 Ordet kan være litt feilstavet, eller feil gjenkjent av mikrofonen (f.eks. «bunsvil» = «bunnsvill»). Finn da det mest sannsynlige riktige ordet.
-Uansett hvilket språk ordet er på: "ord" skal være den norske grunnformen på ${malNavn()}, og "oversettelse" skal alltid være på ${langName()}. Hvis eleven skrev et norsk ord, er det dette ordet (i grunnform) som skal være første treff.
+Uansett hvilket språk ordet er på: "ord" skal være den norske grunnformen på ${malNavn()}, og "oversettelse" skal alltid være på ${langName()}. Hvis eleven skrev ordet på ${langName()}, skal "oversettelse" være nøyaktig ordet eleven skrev («${word}»), ikke et synonym. Hvis eleven skrev et norsk ord, er det dette ordet (i grunnform) som skal være første treff.
 
 Oppgave: Finn det vanligste norske ordet på ${malNavn()} (offisiell rettskriving fra Språkrådet, slik som i Bokmålsordboka/Nynorskordboka). Hvis ordet kan bety flere ting, gi inntil 4 treff med ulike betydninger eller ordklasser, det vanligste først. Hvis ordet kan være både substantiv og verb, SKAL du gi minst ett treff for hver (f.eks. engelsk «work»: «et arbeid» / «en jobb» som substantiv og «å jobbe» / «å arbeide» som verb). Ta med det vanligste hverdagsordet, også når det finnes et mer formelt synonym (f.eks. både «jobbe» og «arbeide»).
 
@@ -886,9 +886,12 @@ async function apiSearch(word,alts,my){
     }
     const enKlasse=new Set(treff.map(x=>x.ordklasse)).size===1;
     if(!treff.length)throw new Error('none');
+    // Ordet eleven sa eller skrev skal alltid stå på skjermen (train -> «train», ikke «to learn»).
+    // Oversett bare tilbake når treffet er gjettet ut fra stavemåten eller bare er en del av uttrykket.
+    const visElevord=!fromNorsk&&!usedSug&&!/\s/.test(word);
     // 3. Oversett tilbake til morsmålet
     await Promise.all(treff.map(async(x,i)=>{
-      if((x.vis&&!fromNorsk)||(i===0&&!fromNorsk&&!(fortid&&x.ordklasse==='verb')))x.oversettelse=word;
+      if((x.vis&&!fromNorsk)||((i===0||visElevord)&&!fromNorsk&&!(fortid&&x.ordklasse==='verb')))x.oversettelse=word;
       else{
         const pre=x.ordklasse==='verb'?'å ':x.ordklasse==='substantiv'?((x.boying.entall_ubestemt||'').split(' ')[0]+' '):'';
         const ctx=(x.forklaring||'').replace(/\s*\(synonym.*$/,'').slice(0,90);
