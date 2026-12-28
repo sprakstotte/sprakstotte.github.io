@@ -507,6 +507,10 @@ function settForm(x,w,utenImp){
 }
 const EN_PARTISIPP=new Set('gone written eaten spoken known taken given begun broken chosen done driven flown forgotten seen stolen thrown worn'.split(' '));
 const erEnFortid=w=>{w=w.toLowerCase();return EN_FORTID.has(w)||/^[a-z]{2,}[^e\W]ed$/.test(w)};
+// Ord på -ed som ikke er fortid av et verb
+const EN_IKKE_FORTID=new Set('hundred sacred naked wicked hatred kindred crooked rugged'.split(' '));
+// Mulige grunnformer: pressed -> press, stopped -> stop, tried -> try, used -> use
+const enStammer=w=>{w=w.toLowerCase();if(!/ed$/.test(w))return [];const a=w.slice(0,-2);return [...new Set([/i$/.test(a)?a.slice(0,-1)+'y':'',/([bdgmnprt])\1$/.test(a)?a.slice(0,-1):'',a,w.slice(0,-1)].filter(x=>x.length>1))]};
 const EN_TALL=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
 const EN_LIKT={eight:'ate',one:'won',red:'read',new:'knew',blue:'blew',through:'threw',war:'wore',maid:'made',herd:'heard',cent:'sent',scent:'sent',road:'rode',mist:'missed',past:'passed',aloud:'allowed',board:'bored',court:'caught',guest:'guessed',lead:'led',right:'write',sore:'saw'};
 // Engelske ord som høres like ut (ate/eight): mikrofonen kan ikke skille dem, så vis det andre som «Mente du»
@@ -850,6 +854,16 @@ async function apiSearch(word,alts,my){
     const arts=await Promise.all(ids.map(id=>article(dict,id).catch(()=>null)));
     const treff=arts.filter(Boolean).map(buildTreff).filter(Boolean).filter(x=>!(svak.has(x._id)&&rangOrd(x.ord)>=rangOrd(svak.get(x._id)))).filter(x=>!norskForm.has(x._id)||(/^(verb|adjektiv)$/.test(x.ordklasse)&&rangOrd(x.ord)<4000&&/^(presens|preteritum|perfektum|komparativ|superlativ)/.test(formNavn(x,clean(word),true)))||(x.ordklasse==='verb'&&rangOrd(x.ord)<2000&&/imperativ/.test(formNavn(x,clean(word),false))));
     treff.push(...ekstra);
+    // Engelsk fortid (pressed -> trykket): ta alltid med verbet, også når oversettelsen bare ga adjektiv eller substantiv
+    if(!fromNorsk&&ml==='en'&&erEnFortid(word)&&!EN_IKKE_FORTID.has(word.toLowerCase())&&!treff.some(x=>x.ordklasse==='verb')){
+      const taVerb=async(liste,ok)=>{for(const id of liste.slice(0,8)){if(ids.includes(id))continue;const a=await article(dict,id).catch(()=>null),x=a&&buildTreff(a);
+        if(x&&x.ordklasse==='verb'&&ok(x)){treff.push(x);ids.push(id);return true}}return false};
+      let funnet=false;
+      for(const c of cands){if(/\s/.test(c))continue;if(await taVerb(await ordbokGrunnform(dict,c),x=>/preteritum|perfektum/.test(formNavn(x,c,true)))){funnet=true;break}}
+      if(!funnet)for(const st of enStammer(word)){const tb=await gtrans('to '+st,'en',tl).catch(()=>null);const v=tb?nnOrd(clean(tb.main)):'';
+        if(!v||/\s/.test(v)||v===st)continue;if(await taVerb(await ordbok(dict,v).catch(()=>[]),x=>x.ord.toLowerCase()===v))break}
+      if(gammel())return;
+    }
     // Skjul sjeldne ordklasser når A2-lista bare har ordet i én ordklasse (f.eks. «spise» som verb, ikke det sjeldne substantivet «en spise»)
     {const L=mal==='nn'?A2NN:A2;const ok=x=>{const ks=['s','v','a'].filter(k=>L[x.ord.toLowerCase()+'|'+k]);return !ks.length||ks.includes(A2K[x.ordklasse])};
      const f=treff.filter(ok);if(f.length&&f.length<treff.length){treff.length=0;treff.push(...f)}}
@@ -911,7 +925,10 @@ async function apiSearch(word,alts,my){
     if(!treff.some(x=>x.vis)){
       const PRON=/^(jeg|eg|du|han|hun|ho|den|det|vi|me|dere|de|dei)\s+/;
       const w=fromNorsk?clean(word):t&&t.main?clean(t.main).replace(PRON,''):'';
-      if(w&&!/\s/.test(w)&&(fromNorsk||!treff.some(x=>x.ord.toLowerCase()===w&&(x.a2||!treff.some(y=>y.a2&&formNavn(y,w,true))))))treff.forEach(x=>settForm(x,w,!fromNorsk));
+      if(w&&!/\s/.test(w)&&(fromNorsk||!treff.some(x=>x.ord.toLowerCase()===w&&(x.a2||!treff.some(y=>y.a2&&formNavn(y,w,true))))))treff.forEach(x=>{
+        // «press» skal gi «press», ikke «pressen», selv om oversettelsen kom i bestemt form
+        if(!fromNorsk&&ml==='en'&&x.ordklasse==='substantiv'&&/^bestemt form (entall|eintal)/.test(formNavn(x,w,true)))return;
+        settForm(x,w,!fromNorsk)});
     }
     const enKlasse=new Set(treff.map(x=>x.ordklasse)).size===1;
     if(!treff.length)throw new Error('none');
