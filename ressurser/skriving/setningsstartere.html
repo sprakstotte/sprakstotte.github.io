@@ -84,14 +84,14 @@ main{padding:20px 0 40px}
 .trbar .small{font-size:14px;color:var(--muted)}
 .trbtn svg{width:18px;height:18px}
 .btn{white-space:nowrap}.btn svg{width:18px;height:18px;flex:none}
-.recrow{display:flex;gap:12px;align-items:center}
-.btn.live{background:#D9483B}
-.rectime{font-variant-numeric:tabular-nums;color:#D9483B;font-weight:700}
-.recmsg{font-size:14px;color:var(--muted)}.recmsg:empty{display:none}
-.takes{display:flex;flex-direction:column;gap:8px}
-.take{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:8px 10px}
-.take .tn{font-weight:700;font-size:14px;min-width:110px}
-.take audio{flex:1;min-width:180px;height:38px}
+.rec{display:grid;gap:10px}.rec h3{margin-bottom:0}
+.recrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn.live{background:#C0392B}
+.recnote{font-size:15px;color:var(--muted)}.recnote.hl{background:var(--soft);color:var(--ink);padding:8px 10px;border-radius:8px}
+.recpick{cursor:pointer;position:relative}.recpick input{position:absolute;width:1px;height:1px;opacity:0}.recpick:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.reclive{display:flex;align-items:center;gap:8px;font-weight:700;color:#C0392B;font-variant-numeric:tabular-nums}
+.recdot{width:12px;height:12px;border-radius:50%;background:#E53935;animation:p 1s infinite alternate}
+.recout{display:grid;gap:10px}.recout audio{width:100%}
 .btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:p 1s infinite alternate}
 @keyframes p{from{opacity:.3}to{opacity:1}}
@@ -283,6 +283,7 @@ async function toggleTr(){
   rerender();
 }
 function go(id){
+  if(id!=="dokumentere")stopRec();
   cur=FMAP[id]?id:null;
   $("#v-start").classList.toggle("on",!cur);$("#v-fn").classList.toggle("on",!!cur);
   if(cur)renderFn(FMAP[cur]);else renderStart();
@@ -291,37 +292,57 @@ function go(id){
 }
 
 
-/* ---------- lydopptak (arbeidslogg) ---------- */
-let mr=null,chunks=[],takes=[],recT0=0,recTimer=null,recStream=null;
-function recCard(){return `<div class="card" id="rec"><h3>Lydopptak: Fortell hvordan du gjorde jobben</h3>
-  <p style="color:var(--muted);font-size:15px">Trykk på «Ta opp» og fortell med egne ord. Bruk setningsstarterne over. Hør på opptaket etterpå.</p>
-  <div class="row recrow"><button class="btn" type="button" id="recbtn" data-rec>${svg('<circle cx="12" cy="12" r="6" fill="currentColor"/>')} Ta opp</button><span id="rectime" class="rectime"></span></div>
-  <p id="recmsg" class="recmsg"></p>
-  <div id="takes" class="takes">${takesHTML()}</div></div>`}
-function takesHTML(){return takes.map((t,i)=>`<div class="take"><span class="tn">Opptak ${i+1} · ${t.len}</span><audio controls src="${t.url}"></audio><a class="ib" href="${t.url}" download="arbeidslogg-opptak-${i+1}.${t.ext}" aria-label="Last ned opptak ${i+1}">${svg('<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>')}</a><button class="ib" data-del="${i}" aria-label="Slett opptak ${i+1}">${svg('<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>')}</button></div>`).join("")}
-const fmt=ms=>{const s=Math.round(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+/* ---------- lydopptak (arbeidslogg), samme løsning som i Skrivestøtte i yrkesfag ---------- */
+let mediaRec=null,recFile=null,recURL="",recTimer=null,recStream=null,recT0=0,recWait=false,recTip=false;
+const recOn=()=>!!mediaRec&&mediaRec.state==="recording";
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function recCard(){return `<div class="card rec" id="rec"><h3>Lydopptak: Fortell hvordan du gjorde jobben</h3>
+  <p class="recnote">Trykk på «Ta opp» og fortell med egne ord. Bruk setningsstarterne over. Hør på opptaket etterpå.</p>
+  <div class="recrow"><button class="btn${recOn()?" live":""}" type="button" data-rec${recWait?" disabled":""}>${svg('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')} ${recOn()?"Stopp opptaket":recFile?"Ta opp på nytt":"Ta opp"}</button>
+    ${recOn()?"":`<label class="btn ghost recpick">Velg lydfil<input type="file" id="recfile" accept="audio/*,video/mp4,video/webm,.m4a,.mp3,.wav,.aac,.ogg,.3gp,.amr"></label>`}</div>
+  ${recTip?`<p class="recnote hl">Virker ikke «Ta opp»? Ta opp med Taleopptak (iPhone) eller Lydopptaker (Android), og trykk «Velg lydfil».</p>`:""}
+  ${recOn()?`<div class="reclive"><span class="recdot"></span><span id="rectime">${fmt(Date.now()-recT0)}</span> Tar opp … Fortell om jobben.</div>`:""}
+  ${recFile&&!recOn()?`<div class="recout"><audio controls preload="metadata" src="${recURL}"></audio>
+    <p class="recnote" role="status">Opptaket er klart. Lytt til deg selv, og trykk «Last ned opptaket» når du er fornøyd. Opptaket forsvinner når du lukker siden.</p>
+    <div class="recrow"><button class="btn" type="button" data-recsave>Last ned opptaket</button><button class="btn ghost" type="button" data-recdel>Slett opptaket</button></div></div>`:""}</div>`}
+function drawRec(){const r=$("#rec");if(r)r.outerHTML=recCard()}
+function setRec(f){if(recURL)URL.revokeObjectURL(recURL);recFile=f;recURL=f?URL.createObjectURL(f):"";drawRec()}
+function recBase(){const d=new Date(),p=n=>String(n).padStart(2,"0");return`opptak-arbeidslogg-${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`}
+function recExt(f){const t=(f.type||"").toLowerCase();return/mp4|m4a|aac/.test(t)?"m4a":/ogg/.test(t)?"ogg":/webm/.test(t)?"webm":((f.name||"").match(/\.([a-z0-9]+)$/i)||[,"m4a"])[1]}
+function pickMime(){return["audio/mp4","audio/webm;codecs=opus","audio/webm","audio/ogg"].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}})||""}
+function fallbackRec(){recTip=true;toast("Mikrofonen er ikke tilgjengelig her.")}
+function stopTracks(){if(recStream)recStream.getTracks().forEach(t=>t.stop());recStream=null}
+function stopRec(){if(recOn())mediaRec.stop()}
 async function toggleRec(){
-  const btn=$("#recbtn"),msg=$("#recmsg");
-  if(mr&&mr.state==="recording"){mr.stop();return}
-  if(!navigator.mediaDevices||!window.MediaRecorder){msg.textContent="Lydopptak virker ikke i denne nettleseren.";return}
-  try{recStream=await navigator.mediaDevices.getUserMedia({audio:true})}
-  catch(e){msg.innerHTML=e&&e.name==="NotAllowedError"&&!/claude\.ai|claudeusercontent/.test(location.host)?"Du må gi appen lov til å bruke mikrofonen. Sjekk innstillingene i nettleseren.":"Mikrofonen er ikke tilgjengelig her. Lydopptak virker når appen åpnes fra skolens nettside (GitHub) i en vanlig nettleser.";return}
-  const type=["audio/webm","audio/mp4","audio/ogg"].find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||"";
-  mr=new MediaRecorder(recStream,type?{mimeType:type}:undefined);chunks=[];
-  mr.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  mr.onstop=()=>{clearInterval(recTimer);recStream.getTracks().forEach(t=>t.stop());
-    const blob=new Blob(chunks,{type:mr.mimeType||type||"audio/webm"});
-    const ext=/mp4/.test(blob.type)?"m4a":/ogg/.test(blob.type)?"ogg":"webm";
-    takes.push({url:URL.createObjectURL(blob),len:fmt(Date.now()-recT0),ext});
-    const b=$("#recbtn");if(b){b.classList.remove("live");b.innerHTML=svg('<circle cx="12" cy="12" r="6" fill="currentColor"/>')+" Ta opp igjen"}
-    const tm=$("#rectime");if(tm)tm.textContent="";const tk=$("#takes");if(tk)tk.innerHTML=takesHTML();
-    msg.textContent="Opptakene forsvinner når du lukker siden. Last ned de du vil ta vare på.";};
-  mr.start();recT0=Date.now();msg.textContent="";
-  btn.classList.add("live");btn.innerHTML=svg('<rect x="7" y="7" width="10" height="10" rx="1" fill="currentColor"/>')+" Stopp";
-  recTimer=setInterval(()=>{const tm=$("#rectime");if(tm)tm.textContent="● "+fmt(Date.now()-recT0)},250);
+  if(recOn()){stopRec();return}
+  if(recWait)return;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){fallbackRec();drawRec();return}
+  recWait=true;try{speechSynthesis.cancel()}catch(e){}
+  const old=document.querySelector("#rec audio");if(old)old.pause();
+  try{
+    recStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(cur!=="dokumentere"){stopTracks();recWait=false;return}
+    const mime=pickMime(),chunks=[],r=mime?new MediaRecorder(recStream,{mimeType:mime}):new MediaRecorder(recStream);
+    r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+    r.onstop=()=>{
+      clearInterval(recTimer);stopTracks();
+      const type=r.mimeType||mime||"audio/webm",blob=new Blob(chunks,{type});
+      if(blob.size){const f=new File([blob],"opptak",{type});setRec(f)}else{toast("Opptaket ble tomt. Prøv igjen.");drawRec()}
+    };
+    r.start(1000);mediaRec=r;recT0=Date.now();recTip=false;
+    recTimer=setInterval(()=>{const t=$("#rectime");if(t)t.textContent=fmt(Date.now()-recT0)},500);
+  }catch(e){stopTracks();fallbackRec()}
+  recWait=false;drawRec();
 }
+function saveRec(){
+  if(!recFile)return;
+  const a=document.createElement("a"),u=URL.createObjectURL(recFile);a.href=u;a.download=recBase()+"."+recExt(recFile);document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},2000);
+  toast("Opptaket er lastet ned. Du finner det i Nedlastinger.");
+}
+document.addEventListener("change",e=>{if(e.target.id==="recfile"&&e.target.files[0])setRec(e.target.files[0])});
 /* ---------- lyd og kopi ---------- */
-async function say(t){t=t.replace(/…/g," ").replace(/\s+/g," ").trim();
+async function say(t){if(recOn()){toast("Stopp opptaket først");return}t=t.replace(/…/g," ").replace(/\s+/g," ").trim();
   if(tts){try{await tts.speak(t,{language:"nb"});return}catch(e){}}
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="nb-NO";u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/^(nb|no|nn)/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){toast("Opplesning virker ikke her")}}
 async function copy(t){try{await navigator.clipboard.writeText(t);toast("Kopiert")}catch(e){toast("Kunne ikke kopiere")}}
@@ -329,7 +350,8 @@ async function copy(t){try{await navigator.clipboard.writeText(t);toast("Kopiert
 document.addEventListener("click",e=>{
   const g=e.target.closest("[data-go]");if(g){go(g.dataset.go);return}
   if(e.target.closest("[data-rec]")){toggleRec();return}
-  const dl=e.target.closest("[data-del]");if(dl){const i=+dl.dataset.del;URL.revokeObjectURL(takes[i].url);takes.splice(i,1);$("#takes").innerHTML=takesHTML();return}
+  if(e.target.closest("[data-recsave]")){saveRec();return}
+  if(e.target.closest("[data-recdel]")){setRec(null);return}
   if(e.target.closest("[data-tr]")){toggleTr();return}
   const s=e.target.closest("[data-say]");if(s){say(s.dataset.say);return}
   const c=e.target.closest("[data-copy]");if(c){copy(c.dataset.copy);return}
